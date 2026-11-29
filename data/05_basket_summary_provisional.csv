@@ -1,0 +1,9 @@
+﻿basket,country,lines_comparable_here,lines_in_common_basket,weekly_cost_eur,annual_cost_eur,price_index,median_income_eur,income_burden_pct,income_reference,provisional_cells_used
+economy,es,22,17,22.41,1165.32,85.2,20367,5.72,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",17
+economy,fr,21,17,33.45,1739.31,114.2,26459,6.57,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",17
+economy,it,20,17,35.87,1865.17,113.5,22062,8.45,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",17
+economy,ro,19,17,23.02,1196.82,90.5,8187,14.62,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",17
+brand,es,20,15,40.01,2080.37,109.3,20367,10.21,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",15
+brand,fr,20,15,35.04,1822.23,104.3,26459,6.89,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",15
+brand,it,20,15,37.45,1947.49,100.8,22062,8.83,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",15
+brand,ro,18,15,35.65,1853.74,87.0,8187,22.64,"Eurostat ilc_di03, EU-SILC 2025 (income year 2024)",15

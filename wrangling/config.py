@@ -161,3 +161,33 @@ KNOWN_GAPS = {
     ("mineral_water", "it"): "All Italian water rows come from the site category 'acqua_frizzante' (sparkling); "
                              "still water was not collected. Collection gap, not unavailability.",
 }
+
+
+# ---------------------------------------------------------------------------
+# Step 5 - basket cost and affordability
+# ---------------------------------------------------------------------------
+# ASSUMPTION (illustrative, to be agreed by the team): weekly quantity of each
+# basket line for ONE adult equivalent, in the unit of its price (kg, l, unit).
+# The weekly cost is unit price x quantity, so pack sizes do not distort it.
+WEEKLY_QTY = {
+    "spaghetti": (0.5, "kg"), "rice": (0.5, "kg"), "olive_oil": (0.25, "l"), "wheat_flour": (0.25, "kg"),
+    "white_sugar": (0.25, "kg"), "ground_coffee": (0.1, "kg"), "crushed_tomato": (0.4, "kg"),
+    "tuna_in_oil": (0.16, "kg"), "whole_milk": (2.0, "l"), "plain_yogurt": (0.5, "kg"), "butter": (0.1, "kg"),
+    "corn_flakes": (0.25, "kg"), "mineral_water": (6.0, "l"), "chicken_breast": (0.5, "kg"), "tomato": (1.0, "kg"),
+    "potato": (1.0, "kg"), "apple": (1.0, "kg"), "banana": (0.5, "kg"), "eggs": (6, "unit"),
+    "sliced_bread": (0.5, "kg"), "coca_cola": (1.0, "l"), "nutella": (0.1, "kg"),
+}
+
+# Two baskets, each built from ONE profile per basket line (the same in every country):
+#   economy : private_label, except brand-defined lines (Coca-Cola, Nutella)  -> leading_brand
+#   brand   : leading_brand, except unbranded fresh produce                     -> private_label
+BRAND_DEFINED = {"coca_cola", "nutella"}
+FRESH_PRODUCE = {"tomato", "potato", "apple", "banana"}
+
+# Median equivalised net income, total population, EUR per year. Eurostat ilc_di03,
+# EU-SILC 2025 (income reference year 2024; Eurostat converts RON to EUR).
+# Retrieved 2026-11-29 from the WKO reproduction of the Eurostat table (update Nov 2026),
+# because the Eurostat API was not reachable from the build environment; FR and EU-27
+# cross-checked with INSEE (Eurostat extraction of 7 July 2026). VERIFY in ilc_di03 before submitting.
+MEDIAN_INCOME = {"es": 20367, "fr": 26459, "it": 22062, "ro": 8187}
+INCOME_REFERENCE = "Eurostat ilc_di03, EU-SILC 2025 (income year 2024)"
