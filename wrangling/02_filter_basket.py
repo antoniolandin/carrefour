@@ -70,7 +70,7 @@ def main():
     def write(name, data, extra):
         fields = list(rows[0].keys()) + extra
         with open(DATA / name, "w", newline="", encoding="utf-8-sig") as f:
-            w = csv.DictWriter(f, fields)
+            w = csv.DictWriter(f, fields, lineterminator="\n")
             w.writeheader()
             w.writerows(data)
 
@@ -93,7 +93,7 @@ def main():
     counts = Counter((r["basket_item"], r["country"]) for r in kept)
     sized = Counter((r["basket_item"], r["country"]) for r in kept if r["unit_price_eur"])
     with open(DATA / "02_coverage.csv", "w", newline="", encoding="utf-8-sig") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["basket_id", "basket_item"] + [f"{c}_n" for c in COUNTRIES] + [f"{c}_with_unit_price" for c in COUNTRIES])
         print(f"{'item':16}" + "".join(f"{c:>6}" for c in COUNTRIES))
         for rule in BASKET:

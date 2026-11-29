@@ -1,0 +1,4 @@
+﻿level,basket_item,profile,country,excel_row,issue
+warning,butter,leading_brand,it,319,"identical, but no other country in this group selected the same barcode"
+warning,corn_flakes,private_label,it,333,"identical, but no other country in this group selected the same barcode"
+warning,corn_flakes,leading_brand,it,349,"identical, but no other country in this group selected the same barcode"

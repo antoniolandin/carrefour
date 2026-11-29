@@ -22,8 +22,8 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from config import (BASKET, DATA, ROOT, norm, GENERIC_AVOID, KNOWN_GAPS, NOT_A_BRAND, PRIVATE_LABEL, PRIVATE_PREMIUM,
-                    PROFILE)
+from config import (BASKET, DATA, GENERIC_AVOID, KNOWN_GAPS, NOT_A_BRAND, PRIVATE_BASIC, PRIVATE_LABEL,
+                    PRIVATE_PREMIUM, PROFILE, ROOT, norm)
 
 COUNTRIES = ("es", "fr", "it", "ro")
 with open(ROOT / "cesta.csv", encoding="utf-8") as _f:
@@ -50,14 +50,17 @@ def similarity(qty, target):
     return max(0.0, 1 - abs(math.log2(qty / target)) / 2)
 
 
+def close(a, b):
+    return bool(a and b) and abs(math.log2(a / b)) <= 0.2  # within about +-15 %
+
+
 def prepare(rows):
-    """Add private-label flag, brand key and format/specification scores to every row."""
+    """Add own-brand tier, brand key, per-unit size and specification checks to every row."""
     by_item = defaultdict(list)
     for r in rows:
         by_item[r["basket_item"]].append(r)
     for item, group in by_item.items():
         prof = PROFILE[item]
-        # brand vocabulary from the countries that have a brand field
         vocab = {r["brand_norm"] for r in group if r["brand_norm"] not in NOT_A_BRAND
                  and not re.search(PRIVATE_LABEL, r["brand_norm"]) and len(r["brand_norm"]) >= 3}
         vocab -= GENERIC_WORDS  # e.g. 'pollo', 'riso': category words stored in the brand field
@@ -66,8 +69,14 @@ def prepare(rows):
         for r in group:
             text = f"{r['brand_norm']} {r['name_norm']}"
             r["is_pl"] = bool(re.search(PRIVATE_LABEL, text))
-            tier_text = r["brand_norm"] or " ".join(re.findall(r"carrefour \w+|reflets de france|terre d.?italia", r["name_norm"]))
-            r["pl_premium"] = bool(re.search(PRIVATE_PREMIUM, tier_text))
+            # own-brand tier: basic line (Classic / Simpl) > plain Carrefour > special lines (Bio, Extra, Original...)
+            line_text = r["brand_norm"] + " " + " ".join(re.findall(
+                r"carrefour \w+|\w+ carrefour|reflets de france|terre d.?italia|\bsimpl\b", r["name_norm"]))
+            special = re.search(PRIVATE_PREMIUM, r["brand_norm"]) or re.search(
+                r"carrefour (bio|eco|extra|selection|sensations?|original|kids)|reflets de france|terre d.?italia", r["name_norm"])
+            r["tier"] = 1.0
+            if r["is_pl"]:
+                r["tier"] = 0.3 if special else 1.0 if re.search(PRIVATE_BASIC, line_text) else 0.9
             if prof.get("brand"):
                 r["brand_key"] = item.replace("_", "-") if re.search(prof["brand"], text) else ""
             elif r["is_pl"]:
@@ -77,40 +86,84 @@ def prepare(rows):
             else:  # no brand field (Romania): look for a known brand inside the name
                 found = [b for b in set(canon.values()) if len(b) >= 4 and re.search(rf"\b{re.escape(b)}\b", r["name_norm"])]
                 r["brand_key"] = max(found, key=len) if found else ""
-            # format similarity against the standard format of the item
-            basis, unit_target, total_target = prof["target"]
             total, packs = num(r["total_qty"]), num(r["pack_count"]) or 1
-            derived = r["size_source"] == "derived_from_displayed_unit_price"
-            if total and r["qty_basis"] == basis:
-                sims = [similarity(total / packs, unit_target)]
-                # single_only items (bottled drinks) are compared per bottle; the pack-total target is
-                # used for the other items, or when the pack structure is unknown (size derived in FR)
-                if derived or not prof.get("single_only"):
-                    sims.append(similarity(total, total_target))
-                r["size_sim"] = round(max(sims), 2)
-            else:
-                r["size_sim"] = 0.0
+            r["derived"] = r["size_source"] == "derived_from_displayed_unit_price"
+            if r["qty_basis"] == "unit":  # eggs: the box is the unit of sale, not a multipack of 1-egg units
+                packs = 1
+            r["packs"] = int(packs)
+            r["unit_qty"] = round(total / packs, 4) if total and r["qty_basis"] == prof["target"][0] else None
             issues = []
             if re.search(GENERIC_AVOID, r["name_norm"]) or re.search(GENERIC_AVOID, r["brand_norm"]):
-                issues.append("non-standard variant (organic/free-from/light...)")
+                issues.append("special variant (organic/free-from/light/dietetic...)")
             if prof.get("avoid") and re.search(prof["avoid"], r["name_norm"]):
-                issues.append(f"non-standard variant ('{re.search(prof['avoid'], r['name_norm']).group(0)}')")
+                issues.append(f"special variant ('{re.search(prof['avoid'], r['name_norm']).group(0)}')")
             if prof.get("require") and not re.search(prof["require"], r["name_norm"]):
                 issues.append("required specification not found in name")
             r["spec_issues"] = issues
-            r["standard"] = not issues and r["size_sim"] >= 0.5 and bool(r["unit_price_eur"])
+            # plain = the normal, basic variant with a usable size (format is judged later, per group)
+            r["plain"] = not issues and bool(r["unit_qty"]) and bool(r["unit_price_eur"])
     return by_item
 
 
-def score(r, profile, shared):
-    tier = 1.0
-    if profile == "private_label" and r["is_pl"] and r["pl_premium"]:
-        tier = 0.6
-    s = 0.5 * r["size_sim"] + 0.3 * (0 if r["spec_issues"] else 1) + 0.2 * tier
-    if shared.get(r["row_id"]) and r["standard"] and tier == 1.0:
+def choose_format(item, lead_rows, shared):
+    """Common format of a group = the per-unit size (and single vs multipack) that the plain
+    candidates of MOST countries can offer. Ties: single units first, then closeness to the
+    standard size in config.PROFILE. Returns (unit_qty, is_multipack, typical_pack_count)."""
+    basis, unit_target, _ = PROFILE[item]["target"]
+    plain = [r for r in lead_rows if r["plain"] and r["tier"] >= 0.9]
+    exact = [r for r in plain if not r["derived"]]
+    single_only = PROFILE[item].get("single_only")  # bottled drinks: compared per bottle
+    if PROFILE[item].get("produce"):
+        return unit_target, False, 1  # fresh produce is compared per kg; pack size is secondary
+    formats = {(r["unit_qty"], r["packs"] > 1 and not single_only) for r in exact}
+    # only formats reasonably close to the standard size in config.PROFILE can become the common format
+    formats = {f for f in formats if similarity(f[0], unit_target) >= 0.6}
+    if not formats:
+        return unit_target, False, 1
+
+    def coverage(fmt):
+        unit, multi = fmt
+        return len({r["country"] for r in plain if
+                    (r["derived"] and (close(r["unit_qty"], unit) or (multi and r["unit_qty"] > 1.5 * unit)))
+                    or (not r["derived"] and (r["packs"] > 1) == multi and close(r["unit_qty"], unit))})
+
+    def barcode_anchor(fmt):  # a format in which the same barcode is sold in several countries
+        return any(shared.get(r["row_id"]) and close(r["unit_qty"], fmt[0]) and (r["packs"] > 1) == fmt[1] for r in exact)
+    unit, multi = max(formats, key=lambda f: (coverage(f), not f[1], barcode_anchor(f), similarity(f[0], unit_target), -f[0]))
+    if single_only:
+        return unit, False, 1
+    packs = sorted(r["packs"] for r in exact if (r["packs"] > 1) == multi and close(r["unit_qty"], unit))
+    return unit, multi, packs[len(packs) // 2] if packs else 1
+
+
+def apply_format(r, fmt, prof, has_same_kind):
+    unit, multi, typical = fmt
+    if not r["unit_qty"]:
+        sim = 0.0
+    elif r["derived"]:  # FR size derived from the shown unit price: pack structure unknown
+        sim = max(similarity(r["unit_qty"], unit), similarity(r["unit_qty"], unit * typical))
+    else:
+        sim = similarity(r["unit_qty"], unit)
+        if (r["packs"] > 1) != multi:
+            # multipack where the common format is a single unit (or the reverse). Milder for bottled
+            # drinks ONLY when this country sells no single bottle of that size (price per litre stays comparable)
+            sim -= 0.25 if has_same_kind or not prof.get("single_only") else 0.1
+        elif multi and typical and r["packs"] >= 2 * typical:
+            sim -= 0.15  # much larger multipack than the usual one
+    if prof.get("produce") and r["unit_qty"]:
+        sim = max(sim, 0.7)
+    r["size_sim"] = round(max(sim, 0.0), 2)
+    r["standard"] = r["plain"] and r["size_sim"] >= 0.5
+
+
+def score(r, shared, median_price):
+    s = 0.5 * r["size_sim"] + 0.3 * (0 if r["spec_issues"] else 1) + 0.2 * r["tier"]
+    if shared.get(r["row_id"]) and r["standard"] and r["tier"] >= 0.9:
         s += 0.15  # same barcode sold in another country: best anchor for an identical match
     if r["unit_price_outlier"] == "yes":
         s -= 0.25
+    if median_price and r["unit_price_eur"] and float(r["unit_price_eur"]) > 2 * median_price:
+        s -= 0.1  # speciality pricing: more than twice the median of the plain candidates
     if "es_decimal_restored" in r["size_flags"]:
         s -= 0.05
     if r["promo_flag"] == "yes":
@@ -137,10 +190,12 @@ def suggest(r, shared, by_id):
     if r["spec_issues"]:
         return "unmatched", "low", "; ".join(r["spec_issues"])
     if r["size_sim"] < 0.5:
-        return "unmatched", "low", "format too far from the standard format"
+        return "unmatched", "low", "format too far from the common format of the group"
     alerts = r["unit_price_outlier"] == "yes" or "es_decimal_restored" in r["size_flags"]
-    conf = "high" if r["size_sim"] >= 0.85 and not alerts else "medium"
-    reason = "same basket function, standard variant, comparable format"
+    conf = "high" if r["size_sim"] >= 0.85 and not alerts and r["tier"] >= 0.9 else "medium"
+    reason = "same basket function, basic variant, comparable format"
+    if r["tier"] < 0.9:
+        reason += "; special own-brand line (not the basic tier)"
     if r["country"] == "ro":
         conf, reason = ("medium" if conf == "high" else conf), reason + "; RO has no barcode (cannot be identical)"
     if alerts:
@@ -157,14 +212,13 @@ def pack_text(r):
     return f"{r['pack_count']} x {size}" if num(r["pack_count"]) and float(r["pack_count"]) > 1 else size
 
 
-def line(rule, profile, country, rank, r, shared, by_id, note):
-    basis, unit_t, total_t = PROFILE[rule["item"]]["target"]
-    target = f"{unit_t:g} {basis}" + (f" (or {total_t:g} {basis} pack)" if total_t != unit_t else "")
+def line(rule, profile, country, rank, r, shared, by_id, note, target):
     out = dict.fromkeys(COLS, "")
     out.update(group_id=f"{rule['id']:02d}_{rule['item']}|{profile}", basket_id=rule["id"], basket_item=rule["item"],
                profile=profile, country=country, rank=rank, target_format=target, candidate_note=note)
     if r is None:
-        out.update(role="no_candidate", rank="", suggested_label="unmatched", suggested_confidence="high")
+        out.update(role="no_candidate", rank="", suggested_label="unmatched", suggested_confidence="high",
+                   suggestion_reason=note)
         return out
     label, conf, reason = suggest(r, shared, by_id)
     other = [f for f in (r["size_flags"].split("|") + r["assignment_flag"].split("|"))
@@ -186,11 +240,47 @@ def line(rule, profile, country, rank, r, shared, by_id, note):
     return out
 
 
+NO_DATA = ("No product of this family in the collected data. Availability was not observed, "
+           "so 'not sold' cannot be told apart from 'not collected'.")
+BRAND_ITEM = ("Brand-defined basket item: own-brand equivalents were not collected "
+              "(the search term was the brand name).")
+
+
+def build_pool(profile, prof, country, local, ranking, presence, plain_in):
+    """Candidate rows of one country for one profile: (lead rows, filler rows, notes)."""
+    notes = {}
+    if profile == "private_label":
+        lead = [r for r in local if r["is_pl"]]
+        filler = sorted((r for r in local if r["plain"] and not r["is_pl"]), key=lambda r: float(r["unit_price_eur"]))[:TOP_N]
+        notes = {r["row_id"]: "economy fallback: not a Carrefour own brand, cheapest basic product" for r in filler}
+        return lead, filler, notes
+    # brands that sell the basic variant in this country come first, then cross-country presence
+    brands = sorted((b for b in ranking if country in presence[b]),
+                    key=lambda b: (country not in plain_in[b], ranking.index(b)))
+    if not brands:
+        lead = [r for r in local if not r["is_pl"]]
+        return lead, [], {r["row_id"]: "brand not available in the data for this country: verify the brand by hand" for r in lead}
+    top = brands[0]
+    if len(presence[top]) == 1:  # no cross-country brand: local leader = brand with most BASIC products here
+        top = max(brands, key=lambda b: (sum(r["brand_key"] == b and r["plain"] for r in local),
+                                         sum(r["brand_key"] == b for r in local)))
+    tag = (f"brand '{top}' present in {', '.join(c.upper() for c in sorted(presence[top]))}" if len(presence[top]) > 1
+           else f"local leader fallback: '{top}' only found in {country.upper()}")
+    lead = [r for r in local if r["brand_key"] == top]
+    notes = {r["row_id"]: tag for r in lead}
+    filler = []
+    for b in brands:
+        if b != top:
+            extra = [r for r in local if r["brand_key"] == b]
+            notes.update({r["row_id"]: f"other brand '{b}' (in {len(presence[b])} countries)" for r in extra})
+            filler += extra
+    return lead, filler, notes
+
+
 def build(rows):
     by_item = prepare(rows)
     by_id = {r["row_id"]: r for r in rows}
-    # barcodes present in more than one country (only real GTINs count)
-    by_ean = defaultdict(list)
+    by_ean = defaultdict(list)  # barcodes present in more than one country (only real GTINs count)
     for r in rows:
         if r["ean_status"] == "valid_gtin":
             by_ean[r["ean"]].append(r)
@@ -201,74 +291,59 @@ def build(rows):
     for rule in BASKET:
         item, prof = rule["item"], PROFILE[rule["item"]]
         group = by_item.get(item, [])
-        # cross-country ranking of brands for this item
-        presence, standard, volume = defaultdict(set), defaultdict(set), Counter()
+        presence, plain_in, volume = defaultdict(set), defaultdict(set), Counter()
         for r in group:
             if r["brand_key"]:
                 presence[r["brand_key"]].add(r["country"])
                 volume[r["brand_key"]] += 1
-                if r["standard"]:
-                    standard[r["brand_key"]].add(r["country"])
-        # brands that sell the STANDARD variant in most countries come first
-        ranking = sorted(presence, key=lambda b: (-len(standard[b]), -len(presence[b]), -volume[b], b))
+                if r["plain"]:
+                    plain_in[r["brand_key"]].add(r["country"])
+        ranking = sorted(presence, key=lambda b: (-len(plain_in[b]), -len(presence[b]), -volume[b], b))
         for profile in ("private_label", "leading_brand"):
             if profile == "leading_brand" and prof.get("produce"):
                 continue  # unbranded fresh produce: a brand profile is not meaningful
+            pools = {}
             for country in COUNTRIES:
                 local = [r for r in group if r["country"] == country]
+                if local and not (profile == "private_label" and prof.get("brand")):
+                    pools[country] = build_pool(profile, prof, country, local, ranking, presence, plain_in)
+            # one common format for the whole group, so the four countries are compared like for like
+            fmt = choose_format(item, [r for lead, _, _ in pools.values() for r in lead], shared)
+            if not any(r["plain"] for lead, _, _ in pools.values() for r in lead):
+                fmt = choose_format(item, [r for lead, filler, _ in pools.values() for r in lead + filler], shared)
+            basis = prof["target"][0]
+            target = f"{fmt[2]} x {fmt[0]:g} {basis}" if fmt[1] else f"{fmt[0]:g} {basis} (single unit)"
+            for country in COUNTRIES:
                 gap = KNOWN_GAPS.get((item, country))
-                if not local:
-                    note = gap or ("No product of this family in the collected data. Availability was not observed, "
-                                   "so 'not sold' cannot be told apart from 'not collected'.")
-                    out.append(line(rule, profile, country, "", None, shared, by_id, note))
-                    continue
-                notes = {}
-                if profile == "private_label":
-                    if prof.get("brand"):
-                        out.append(line(rule, profile, country, "", None, shared, by_id,
-                                        "Brand-defined basket item: own-brand equivalents were not collected "
-                                        "(the search term was the brand name)."))
-                        continue
-                    pool = [r for r in local if r["is_pl"]]
-                    if len(pool) < TOP_N:  # economy fallback: cheapest standard products of other brands
-                        cheap = sorted((r for r in local if r["standard"] and not r["is_pl"]),
-                                       key=lambda r: float(r["unit_price_eur"]))[:TOP_N - len(pool)]
-                        notes = {r["row_id"]: "economy fallback: not a Carrefour own brand, cheapest standard product" for r in cheap}
-                        pool = pool + cheap
-                else:
-                    local_brands = sorted((b for b in ranking if country in presence[b]),
-                                          key=lambda b: (country not in standard[b], ranking.index(b)))
-                    if not local_brands:
-                        pool = [r for r in local if not r["is_pl"]]
-                        notes = {r["row_id"]: "brand not available in the data for this country: verify the brand by hand" for r in pool}
-                    else:
-                        lead = local_brands[0]
-                        if len(presence[lead]) == 1:  # no cross-country brand here: local leader by assortment size
-                            lead = max(local_brands, key=lambda b: (country in standard[b], sum(r["brand_key"] == b for r in local)))
-                        tag = (f"brand '{lead}' present in {', '.join(c.upper() for c in sorted(presence[lead]))}"
-                               if len(presence[lead]) > 1 else f"local leader fallback: '{lead}' only found in {country.upper()}")
-                        pool = [r for r in local if r["brand_key"] == lead]
-                        notes = {r["row_id"]: tag for r in pool}
-                        if len(pool) < TOP_N:  # complete the alternatives with the next brands
-                            for b in local_brands:
-                                if b != lead:
-                                    extra = [r for r in local if r["brand_key"] == b]
-                                    notes.update({r["row_id"]: f"other brand '{b}' (in {len(presence[b])} countries)" for r in extra})
-                                    pool += extra
-                for r in pool:
-                    r["_score"] = score(r, profile, shared)
-                    r["_lead"] = 1 if notes.get(r["row_id"], "").startswith(("other brand", "economy fallback")) else 0
-                pool.sort(key=lambda r: (r["_lead"], -r["_score"], num(r["unit_price_eur"]) or 9e9))
-                if not pool:
+                if country not in pools:
+                    local = any(r["country"] == country for r in group)
                     out.append(line(rule, profile, country, "", None, shared, by_id,
-                                    "No candidate for this profile in the collected data."))
-                for rank, r in enumerate(pool[:TOP_N], 1):
-                    out.append(line(rule, profile, country, rank, r, shared, by_id, notes.get(r["row_id"], "")))
-    for o in out:  # known collection gaps are stated wherever the item has no candidate
-        if o["role"] == "no_candidate" and (o["basket_item"], o["country"]) in KNOWN_GAPS:
-            o["candidate_note"] = KNOWN_GAPS[(o["basket_item"], o["country"])]
-        if o["role"] == "no_candidate":
-            o["suggestion_reason"] = o["candidate_note"]
+                                    gap or (BRAND_ITEM if local else NO_DATA), target))
+                    continue
+                lead, filler, notes = pools[country]
+                same_kind = any(r["plain"] and not r["derived"] and (r["packs"] > 1) == fmt[1] and close(r["unit_qty"], fmt[0])
+                                for r in lead)
+                for r in lead + filler:
+                    apply_format(r, fmt, prof, same_kind)
+                prices = sorted(float(r["unit_price_eur"]) for r in lead + filler if r["standard"])
+                median = prices[len(prices) // 2] if prices else None
+                for r in lead + filler:
+                    r["_score"] = score(r, shared, median)
+                # basic variants always rank before special ones; fillers only complete the list
+                order = lambda r: (bool(r["spec_issues"]), -r["_score"], num(r["unit_price_eur"]) or 9e9)
+                ranked = sorted(lead, key=order)
+                if not any(r["standard"] for r in lead):  # nothing usable in the lead pool: let fillers compete
+                    ranked = sorted(lead + filler, key=order)
+                else:
+                    ranked += sorted(filler, key=order)
+                if not ranked:
+                    out.append(line(rule, profile, country, "", None, shared, by_id,
+                                    gap or "No candidate for this profile in the collected data.", target))
+                for rank, r in enumerate(ranked[:TOP_N], 1):
+                    note = notes.get(r["row_id"], "")
+                    if gap:
+                        note = (note + " | " + gap).strip(" |")
+                    out.append(line(rule, profile, country, rank, r, shared, by_id, note, target))
     return out
 
 
@@ -296,17 +371,17 @@ LEGEND = [
     ("profile", "private_label = Carrefour own brand, standard tier preferred (economy fallback if none). leading_brand = brand present in most countries for that item (local leader fallback if none)."),
     ("pack / total_qty / qty_basis", "Standardised size: total quantity in kg, l or units."),
     ("price_eur / unit_price_eur", "Shelf price in EUR and price per kg / l / unit. RON converted at the ECB reference rate of the collection date (see data/01_standardized.csv: fx_rate, fx_date)."),
-    ("target_format / size_similarity", "Standard format used for ranking; 1 = same size, 0 = 4x bigger/smaller or unknown."),
+    ("target_format / size_similarity", "Common format of the group: the per-unit size (single unit or multipack) that most countries can offer in the basic variant. similarity 1 = same size; multipack vs single unit is penalised."),
     ("flag_es_decimal_restored", "Spanish names lost the decimal comma ('1,5 L' -> '15 L'). Size was reconstructed by rule: verify."),
     ("flag_unit_price_outlier", "Unit price more than 4x away from the median of its basket item and country."),
     ("flag_promotion", "ES: promotion label shown on the product. RO: promotion text found in the name. not_observed: the scraper did not collect promotions (FR, IT, most RO). Regular vs promotional price is NOT separated in any country."),
     ("other_flags", "variable_weight (sold by weight / approx.), size_overridden_by_displayed_unit_price (FR), found_under_other_query."),
     ("ean_also_in", "Countries where the same barcode appears among the basket products."),
-    ("score", "Ranking aid only: 0.5 format similarity + 0.3 standard variant + 0.2 tier, +0.15 shared barcode, minus alert penalties."),
+    ("score", "Ranking aid only: 0.5 format similarity + 0.3 basic variant + 0.2 own-brand tier (Classic/Simpl > plain Carrefour > special lines), +0.15 shared barcode, minus alert and speciality-price penalties. Basic variants always rank before special ones."),
     ("LIMITATIONS", ""),
     ("availability", "Not observed in any country: a missing product cannot be classified as out of stock vs. not collected."),
-    ("collection date", "Date of the last git commit of each country's result file (ES, IT 2026-11-11; FR, RO 2026-11-13). No timestamp was scraped."),
-    ("Italy", "it/main_it.py kept only the majority category of each search. Known effect: no Nutella spread. Possible effects: only fresh milk, only sparkling-water category, few corn flakes."),
+    ("collection date", "Date of the last git commit of each country's result file (see collected_date in data/01_standardized.csv). No timestamp was scraped."),
+    ("Italy", "Source is the unfiltered it/products_it.json (collected 2026-11-14). All water rows still come from the sparkling-water category: still water was not collected."),
     ("Romania", "No brand field and no barcode. Brands are detected only when a brand known from ES/FR/IT appears in the product name; otherwise verify by hand."),
     ("fresh produce", "Tomato, potato, apple and banana have no leading_brand profile (unbranded produce)."),
 ]
@@ -410,7 +485,7 @@ def main():
         rows = list(csv.DictReader(f))
     lines = build(rows)
     with open(DATA / "03_candidates.csv", "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, COLS)
+        writer = csv.DictWriter(f, COLS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(lines)
     write_xlsx(lines)

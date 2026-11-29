@@ -196,7 +196,7 @@ def main():
         rows += [standardise(country, i, r, date, date_src) for i, r in enumerate(records)]
         print(f"{country}: {len(records)} rows, collected_date={date}")
     with open(DATA / "01_standardized.csv", "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.DictWriter(f, FIELDS)
+        writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"-> {DATA / '01_standardized.csv'} ({len(rows)} rows)")
