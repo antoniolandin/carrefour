@@ -1,0 +1,701 @@
+﻿unit,set,basket_item,seed_role,seed_row_id,seed_ean,target_country,letter,candidate_row_id,candidate_name,candidate_ean,candidate_ean_status,same_ean,candidate_is_own_brand,candidate_standard_variant,candidate_unit_price_eur,candidate_qty_basis
+P001,pilot,white_sugar,pilot,es-02658,8410714107353,fr,A,fr-00139,Sucre Poudre DADDY,3165433714010,valid_gtin,,,yes,2.8667,kg
+P001,pilot,white_sugar,pilot,es-02658,8410714107353,fr,B,fr-00140,Sucre Poudre Extra Fin BEGHIN SAY,3174660031913,valid_gtin,,,yes,3.86,kg
+P001,pilot,white_sugar,pilot,es-02658,8410714107353,fr,C,fr-00136,Sucre en Poudre SIMPL,3560070339617,valid_gtin,,yes,yes,1.95,kg
+P001,pilot,white_sugar,pilot,es-02658,8410714107353,fr,D,fr-00141,Sucre Blond en Poudre LA PERRUCHE,3174660024991,valid_gtin,,,yes,2.67,kg
+P001,pilot,white_sugar,pilot,es-02658,8410714107353,fr,E,fr-00138,Sucre en Poudre CARREFOUR CLASSIC',3560071462833,valid_gtin,,yes,yes,2.8,kg
+P002,pilot,white_sugar,pilot,es-02658,8410714107353,it,A,it-00145,Carrefour Classic Zucchero Semolato Bianco 100 x 5 g,8012666020324,valid_gtin,,yes,yes,3.58,kg
+P002,pilot,white_sugar,pilot,es-02658,8410714107353,it,B,it-00144,Italia Zuccheri - zucchero semolato 100% italiano da agricoltura sostenibile 1kg,8032605211002,valid_gtin,,,yes,1.25,kg
+P002,pilot,white_sugar,pilot,es-02658,8410714107353,it,C,it-00143,Carrefour Classic Zucchero Semolato Bianco 1 Kg,8012666009879,valid_gtin,,yes,yes,1.09,kg
+P003,pilot,white_sugar,pilot,es-02658,8410714107353,ro,A,ro-00415,Baghete Zahar Alb Diamant 1Kg,,missing,,,,3.0826,kg
+P003,pilot,white_sugar,pilot,es-02658,8410714107353,ro,B,ro-00412,Baghete Zahar Alb Pfeifer & Langen 50x5g,,missing,,,,3.7312,kg
+P003,pilot,white_sugar,pilot,es-02658,8410714107353,ro,C,ro-00413,Diamant Zahar Cubic Alb 500G,,missing,,,,1.3422,kg
+P003,pilot,white_sugar,pilot,es-02658,8410714107353,ro,D,ro-01563,San Pellegrino Portocale Rosii 0 Zahar Adaugat 0.33L,,missing,,,,4.5827,l
+P003,pilot,white_sugar,pilot,es-02658,8410714107353,ro,E,ro-00414,Zahar Alb Stick 400G C Clasic,,missing,,,yes,2.7527,kg
+P004,pilot,corn_flakes,pilot,es-03090,5900020023797,fr,A,fr-00248,Céréales Corn Flakes Original CARREFOUR CLASSIC',3560071016074,valid_gtin,,yes,yes,5.56,kg
+P004,pilot,corn_flakes,pilot,es-03090,5900020023797,fr,B,fr-00255,Barnhouse 136220 Céréales Pour Petit-déjeuner 375 G Corn Flakes BARNHOUSE,4021234402336,valid_gtin,,,yes,13.0667,kg
+P004,pilot,corn_flakes,pilot,es-03090,5900020023797,fr,C,fr-00250,Corn Flakes Bio En Vrac 250g VRACBIO,9506347840428,valid_gtin,,,,16.32,kg
+P004,pilot,corn_flakes,pilot,es-03090,5900020023797,fr,D,fr-00249,Corn Flakes Bio En Vrac 500g VRACBIO,9638159074538,valid_gtin,,,,13.68,kg
+P004,pilot,corn_flakes,pilot,es-03090,5900020023797,fr,E,fr-00253,Corn Flakes Bio En Vrac 1 Kg VRACBIO,4721466872166,valid_gtin,,,,11.44,kg
+P005,pilot,corn_flakes,pilot,es-03090,5900020023797,it,A,it-00464,Carrefour Bio Fiocchi di Mais con Quinoa bianca 200 g,8012666049110,valid_gtin,,yes,,9.95,kg
+P005,pilot,corn_flakes,pilot,es-03090,5900020023797,it,B,it-00466,GO FREE Corn Flakes Fiocchi di mais senza glutine 375 g,5900020023797,valid_gtin,yes,,yes,6.5333,kg
+P005,pilot,corn_flakes,pilot,es-03090,5900020023797,it,C,it-00463,Carrefour Bio Fiocchi di Mais e grano saraceno 200 g,8012666070336,valid_gtin,,yes,,8.95,kg
+P005,pilot,corn_flakes,pilot,es-03090,5900020023797,it,D,it-00465,Carrefour Bio Corn Flakes Fiocchi tostati a base di mais 300 g,8012666039357,valid_gtin,,yes,,5.1667,kg
+P006,pilot,corn_flakes,pilot,es-03090,5900020023797,ro,A,ro-00736,Fulgi De Porumb Fara Adaos De Zahar Solaris 250G,,missing,,,yes,7.844,kg
+P006,pilot,corn_flakes,pilot,es-03090,5900020023797,ro,B,ro-00739,Fulgi De Porumb Cu Zahar 375G Carrefour,,missing,,yes,yes,4.4816,kg
+P006,pilot,corn_flakes,pilot,es-03090,5900020023797,ro,C,ro-00725,Fulgi De Porumb 1Kg Carrefour Classic,,missing,,yes,yes,2.0544,kg
+P006,pilot,corn_flakes,pilot,es-03090,5900020023797,ro,D,ro-00730,Fulgi De Porumb Rommac 250 G,,missing,,,yes,4.5536,kg
+P006,pilot,corn_flakes,pilot,es-03090,5900020023797,ro,E,ro-00738,"Corn Flakes, Fulgi De Porumb Fara Gluten X 250 G",,missing,,,yes,10.0872,kg
+P007,pilot,banana,pilot,es-06161,2901568000007,fr,A,fr-00414,Bananes Cavendish vrac,3000000033272,valid_gtin,,,yes,1.99,kg
+P007,pilot,banana,pilot,es-06161,2901568000007,fr,B,fr-00413,Bananes Max Havelaar CARREFOUR BIO,3523680438224,valid_gtin,,yes,,1.99,unit
+P008,pilot,banana,pilot,es-06161,2901568000007,it,A,it-00618,Banane Chiquita Sfuse,2131100000000,invalid_checksum,,,,,
+P008,pilot,banana,pilot,es-06161,2901568000007,it,B,it-00617,Banane,8445509171943,valid_gtin,,,,,
+P008,pilot,banana,pilot,es-06161,2901568000007,it,C,it-00620,Banane Bio Vassoio,2856852000000,invalid_checksum,,,,,
+P008,pilot,banana,pilot,es-06161,2901568000007,it,D,it-00619,Banane Chiquita Vassoio,2620404000000,internal_code,,,,,
+P009,pilot,banana,pilot,es-06161,2901568000007,ro,A,ro-02352,W Banane Bio Per Bucata,,missing,,,,,
+P009,pilot,banana,pilot,es-06161,2901568000007,ro,B,ro-02351,W Banane Vrac Per Bucata,,missing,,,,,
+P009,pilot,banana,pilot,es-06161,2901568000007,ro,C,ro-02355,Baby Banane Dole Per Bucata,,missing,,,,,
+P010,pilot,sliced_bread,pilot,es-04801,8410087713731,fr,A,fr-00432,Pain de mie extra moelleux longue conservation nature HARRYS,3228850006035,valid_gtin,,,yes,4.2,kg
+P010,pilot,sliced_bread,pilot,es-04801,8410087713731,fr,B,fr-00426,Pain de mie American sandwich nature sans sucres ajoutés sans additifs HARRYS,3228857002184,valid_gtin,,,,3.6545,kg
+P010,pilot,sliced_bread,pilot,es-04801,8410087713731,fr,C,fr-00430,Pain de Mie Nature Maxi Tranches CARREFOUR CLASSIC',3560071472726,valid_gtin,,yes,yes,2.5455,kg
+P010,pilot,sliced_bread,pilot,es-04801,8410087713731,fr,D,fr-00427,Pain de mie Extra Moelleux nature CARREFOUR CLASSIC',3270190021070,valid_gtin,,yes,yes,2.2,kg
+P010,pilot,sliced_bread,pilot,es-04801,8410087713731,fr,E,fr-00428,Pain de mie American sandwich complet sans sucres ajoutés sans additifs HARRYS,3228857002344,valid_gtin,,,,3.6833,kg
+P011,pilot,sliced_bread,pilot,es-04801,8410087713731,it,A,it-00686,Mulino Bianco Pan Carrè Pane Ideale per Toast 24 fette 430g,8076809582162,valid_gtin,,,yes,3.2326,kg
+P011,pilot,sliced_bread,pilot,es-04801,8410087713731,it,B,it-00688,Carrefour Classic Pan Carrè 330 g,8012666010141,valid_gtin,,yes,yes,2.2727,kg
+P011,pilot,sliced_bread,pilot,es-04801,8410087713731,it,C,it-00725,Sapori & Piaceri Pane tipo Pugliese a fette 450 g,8029404008117,valid_gtin,,,yes,5.4444,kg
+P011,pilot,sliced_bread,pilot,es-04801,8410087713731,it,D,it-00719,il Buon Pane il Filone Grano Duro 500 g,8005221301983,valid_gtin,,,yes,3.98,kg
+P011,pilot,sliced_bread,pilot,es-04801,8410087713731,it,E,it-00728,Stagnati Pan morbidi Sandwich Italiano 450 g,8032774401969,valid_gtin,,,yes,5.2222,kg
+P012,pilot,sliced_bread,pilot,es-04801,8410087713731,ro,A,ro-02689,Toast Cu Graham Carrefour Extra 600G,,missing,,yes,,1.9597,kg
+P012,pilot,sliced_bread,pilot,es-04801,8410087713731,ro,B,ro-02682,Paine Toast Cu Faina De Secara Carrefour Extra 600 G,,missing,,yes,,1.9597,kg
+P012,pilot,sliced_bread,pilot,es-04801,8410087713731,ro,C,ro-02681,Paine Toast Seminte 600G Vel Pitar,,missing,,,,3.2683,kg
+P012,pilot,sliced_bread,pilot,es-04801,8410087713731,ro,D,ro-02690,Toast Hipoglucidi 500G Dobrogea,,missing,,,,3.9594,kg
+P012,pilot,sliced_bread,pilot,es-04801,8410087713731,ro,E,ro-02679,Paine Toast Clasic 600G Vel Pitar,,missing,,,yes,3.1125,kg
+P013,pilot,nutella,pilot,es-03523,8000500082379,fr,A,fr-00476,Pâte à Tartiner Noisettes Cacao NUTELLA,3017620422003,valid_gtin,,,yes,10.875,kg
+P013,pilot,nutella,pilot,es-03523,8000500082379,fr,B,fr-00477,Pâte à Tartiner Noisettes et Cacao NUTELLA,3017620429484,valid_gtin,,,yes,9.2121,kg
+P013,pilot,nutella,pilot,es-03523,8000500082379,fr,C,fr-00496,"Zero Isolate Advanced (1,8kg) | Nutella | Whey Isolate",3760369591768,valid_gtin,,,yes,55.5,kg
+P013,pilot,nutella,pilot,es-03523,8000500082379,fr,D,fr-00493,"Mass Advanced (2,5kg) | Nutella | Gainers",3760369590242,valid_gtin,,,yes,22.36,kg
+P013,pilot,nutella,pilot,es-03523,8000500082379,fr,E,fr-00490,Pâte À Tartiner Noisettes/cacao Nutella (750g) FERRERO,4008400404127,valid_gtin,,,yes,75.9333,kg
+P014,pilot,nutella,pilot,es-03523,8000500082379,it,A,it-00774,nutella 750 g,8000500398418,valid_gtin,,,yes,8.6533,kg
+P014,pilot,nutella,pilot,es-03523,8000500082379,it,B,it-00773,nutella 950 g,8000500415573,valid_gtin,,,yes,7.3579,kg
+P014,pilot,nutella,pilot,es-03523,8000500082379,it,C,it-00780,nutella 600 g,8000500179864,valid_gtin,,,yes,9.8167,kg
+P014,pilot,nutella,pilot,es-03523,8000500082379,it,D,it-00770,nutella 400 g,0000080135876,valid_gtin,,,yes,9.975,kg
+P014,pilot,nutella,pilot,es-03523,8000500082379,it,E,it-00785,nutella 450 g,0000080050865,valid_gtin,,,yes,11.0889,kg
+P015,pilot,nutella,pilot,es-03523,8000500082379,ro,A,ro-02818,Crema De Alune Cu Cacao Nutella 750G,,missing,,,yes,9.5437,kg
+P015,pilot,nutella,pilot,es-03523,8000500082379,ro,B,ro-02822,Nutella Vegana 350G,,missing,,,,16.2849,kg
+P015,pilot,nutella,pilot,es-03523,8000500082379,ro,C,ro-02819,Nutella Crema De Alune De Padure Cu Cacao 15G,,missing,,,yes,24.8,kg
+P015,pilot,nutella,pilot,es-03523,8000500082379,ro,D,ro-02817,Nutella Crema De Alune De Padure Cu Cacao 200G,,missing,,,yes,13.076,kg
+P015,pilot,nutella,pilot,es-03523,8000500082379,ro,E,ro-02816,Nutella Crema De Alune De Padure Cu Cacao 630G,,missing,,,yes,7.8781,kg
+U001,main,spaghetti,own_brand,es-00006,3560070468782,fr,A,fr-00006,Pâtes spaghetti n° 5 RUMMO,8008343200059,valid_gtin,,,yes,5.18,kg
+U001,main,spaghetti,own_brand,es-00006,3560070468782,fr,B,fr-00002,Pâtes spaghetti CARREFOUR,3560070328888,valid_gtin,,yes,yes,1.35,kg
+U001,main,spaghetti,own_brand,es-00006,3560070468782,fr,C,fr-00000,pâtes alimentaires spaghetti CARREFOUR CLASSIC',3560070328970,valid_gtin,,yes,yes,1.84,kg
+U001,main,spaghetti,own_brand,es-00006,3560070468782,fr,D,fr-00003,Pâtes spaghetti PANZANI,3038350015006,valid_gtin,,,yes,2.38,kg
+U001,main,spaghetti,own_brand,es-00006,3560070468782,fr,E,fr-00001,Pâtes spaghetti n°5 BARILLA,8076800195057,valid_gtin,,,yes,2.42,kg
+U002,main,spaghetti,own_brand,es-00006,3560070468782,it,A,it-00042,Terre d'Italia Pasta di Gragnano Spaghetti 500 g,8012666507894,valid_gtin,,yes,yes,2.58,kg
+U002,main,spaghetti,own_brand,es-00006,3560070468782,it,B,it-00023,Carrefour Spaghetti No Gluten!* 500 g,3560070425204,valid_gtin,,yes,yes,3.3,kg
+U002,main,spaghetti,own_brand,es-00006,3560070468782,it,C,it-00010,Corticella Spaghetti n 4 1 kg,8030705018378,valid_gtin,,,yes,0.89,kg
+U002,main,spaghetti,own_brand,es-00006,3560070468782,it,D,it-00022,Carrefour Classic Spaghettini N.3 500 g,8012666007691,valid_gtin,,yes,yes,1.3,kg
+U002,main,spaghetti,own_brand,es-00006,3560070468782,it,E,it-00000,Pezzullo Spaghetti 5 500 g,8030705008072,valid_gtin,,,yes,1.18,kg
+U003,main,spaghetti,own_brand,es-00006,3560070468782,ro,A,ro-02674,Spaghete Cu Oua 250G Reflets De France,,missing,,yes,yes,6.0492,kg
+U003,main,spaghetti,own_brand,es-00006,3560070468782,ro,B,ro-00010,Antonio Di Vaio Spaghette Grau Dur 500G,,missing,,,yes,1.7534,kg
+U003,main,spaghetti,own_brand,es-00006,3560070468782,ro,C,ro-00002,Baneasa Spaghette 500G,,missing,,,yes,1.6786,kg
+U003,main,spaghetti,own_brand,es-00006,3560070468782,ro,D,ro-00003,La Molisana Nr. 1 Spaghetti Quadrato 500 G,,missing,,,yes,2.763,kg
+U003,main,spaghetti,own_brand,es-00006,3560070468782,ro,E,ro-00000,"Paste Lungi Spaghetti N5 Barilla, 500G",,missing,,,yes,1.8282,kg
+U004,main,spaghetti,leading_brand,es-00036,8076800195057,fr,A,fr-00008,Pâtes spaghetti sans gluten BARILLA,8076809545440,valid_gtin,,,,6.25,kg
+U004,main,spaghetti,leading_brand,es-00036,8076800195057,fr,B,fr-00001,Pâtes spaghetti n°5 BARILLA,8076800195057,valid_gtin,yes,,yes,2.42,kg
+U004,main,spaghetti,leading_brand,es-00036,8076800195057,fr,C,fr-00009,Pâtes spaghetti bio BARILLA,8076809570657,valid_gtin,,,,5.2,kg
+U004,main,spaghetti,leading_brand,es-00036,8076800195057,fr,D,fr-00000,pâtes alimentaires spaghetti CARREFOUR CLASSIC',3560070328970,valid_gtin,,yes,yes,1.84,kg
+U004,main,spaghetti,leading_brand,es-00036,8076800195057,fr,E,fr-00002,Pâtes spaghetti CARREFOUR,3560070328888,valid_gtin,,yes,yes,1.35,kg
+U005,main,spaghetti,leading_brand,es-00036,8076800195057,it,A,it-00022,Carrefour Classic Spaghettini N.3 500 g,8012666007691,valid_gtin,,yes,yes,1.3,kg
+U005,main,spaghetti,leading_brand,es-00036,8076800195057,it,B,it-00020,Barilla Pasta Spaghetti Grossi n.7 500g,8076800195071,valid_gtin,,,yes,1.98,kg
+U005,main,spaghetti,leading_brand,es-00036,8076800195057,it,C,it-00010,Corticella Spaghetti n 4 1 kg,8030705018378,valid_gtin,,,yes,0.89,kg
+U005,main,spaghetti,leading_brand,es-00036,8076800195057,it,D,it-00006,Barilla Pasta Spaghetti n.5 500g,8076800195057,valid_gtin,yes,,yes,1.98,kg
+U005,main,spaghetti,leading_brand,es-00036,8076800195057,it,E,it-00018,Barilla Pasta Spaghettini n.3 500g,8076800195033,valid_gtin,,,yes,1.98,kg
+U006,main,spaghetti,leading_brand,es-00036,8076800195057,ro,A,ro-02674,Spaghete Cu Oua 250G Reflets De France,,missing,,yes,yes,6.0492,kg
+U006,main,spaghetti,leading_brand,es-00036,8076800195057,ro,B,ro-00011,"Paste Lungi Spaghetti N5 Barilla, 1000G",,missing,,,yes,1.9984,kg
+U006,main,spaghetti,leading_brand,es-00036,8076800195057,ro,C,ro-00006,"Paste Lungi Bio Spaghetti N5 Barilla, 500G",,missing,,,,4.4304,kg
+U006,main,spaghetti,leading_brand,es-00036,8076800195057,ro,D,ro-00002,Baneasa Spaghette 500G,,missing,,,yes,1.6786,kg
+U006,main,spaghetti,leading_brand,es-00036,8076800195057,ro,E,ro-00000,"Paste Lungi Spaghetti N5 Barilla, 500G",,missing,,,yes,1.8282,kg
+U007,main,rice,own_brand,es-00195,8431876344745,fr,A,fr-00037,Riz Thaï Long CARREFOUR EXTRA,3270190124153,valid_gtin,,yes,,3.25,kg
+U007,main,rice,own_brand,es-00195,8431876344745,fr,B,fr-00040,Riz Long Blanc SIMPL,3560070924011,valid_gtin,,yes,yes,1.75,kg
+U007,main,rice,own_brand,es-00195,8431876344745,fr,C,fr-00038,Riz Long Incollable 10min CARREFOUR,3560070822270,valid_gtin,,yes,,2.4,kg
+U007,main,rice,own_brand,es-00195,8431876344745,fr,D,fr-00065,Riz Long Parfumé TAUREAU AILE,3760341070557,valid_gtin,,,yes,5.5,kg
+U007,main,rice,own_brand,es-00195,8431876344745,fr,E,fr-00045,Riz Basmati long grain de qualité supérieure et agriculture biologique CARREFOUR,3560071272555,valid_gtin,,yes,,3.72,kg
+U008,main,rice,own_brand,es-00195,8431876344745,it,A,it-00081,Carrefour Classic Riso Roma 1 kg,8012666006533,valid_gtin,,yes,yes,2.59,kg
+U008,main,rice,own_brand,es-00195,8431876344745,it,B,it-00090,Carrefour Classic Riso Originario 1 kg,8012666011223,valid_gtin,,yes,yes,2.25,kg
+U008,main,rice,own_brand,es-00195,8431876344745,it,C,it-00084,Carrefour Classic Riso Ribe 1 kg,8012666006526,valid_gtin,,yes,yes,2.09,kg
+U008,main,rice,own_brand,es-00195,8431876344745,it,D,it-00072,Simpl Riso Originario 1 Kg,8012666061877,valid_gtin,,yes,yes,1.49,kg
+U008,main,rice,own_brand,es-00195,8431876344745,it,E,it-00073,Flora il Classico 1 Kg,8017759647914,valid_gtin,,,yes,2.29,kg
+U009,main,rice,own_brand,es-00195,8431876344745,ro,A,ro-00033,Riso Scotti Orez Cu Bob Mare 1 Kg,,missing,,,yes,2.2414,kg
+U009,main,rice,own_brand,es-00195,8431876344745,ro,B,ro-00035,Riso Scotti Orez Cu Bob Colosal 1 Kg,,missing,,,yes,2.5031,kg
+U009,main,rice,own_brand,es-00195,8431876344745,ro,C,ro-00055,Orez Bob Lung 5 Minute 4X125G Carrefour,,missing,,yes,yes,3.8846,kg
+U009,main,rice,own_brand,es-00195,8431876344745,ro,D,ro-00046,Bitar Brizura De Orez 1Kg,,missing,,,yes,1.0263,kg
+U009,main,rice,own_brand,es-00195,8431876344745,ro,E,ro-00037,Orez Cu Bob Selectionat Deroni Original 1Kg,,missing,,,yes,1.3067,kg
+U010,main,rice,leading_brand,es-00196,8410830001016,fr,A,fr-00040,Riz Long Blanc SIMPL,3560070924011,valid_gtin,,yes,yes,1.75,kg
+U010,main,rice,leading_brand,es-00196,8410830001016,fr,B,fr-00065,Riz Long Parfumé TAUREAU AILE,3760341070557,valid_gtin,,,yes,5.5,kg
+U010,main,rice,leading_brand,es-00196,8410830001016,fr,C,fr-00054,Riz au Curry et Légumes 2min BEN'S ORIGINAL,3487400006776,valid_gtin,,,yes,9.5,kg
+U010,main,rice,leading_brand,es-00196,8410830001016,fr,D,fr-00039,Riz Basmati Long TAUREAU AILE,3760341070472,valid_gtin,,,,5.13,kg
+U010,main,rice,leading_brand,es-00196,8410830001016,fr,E,fr-00050,Riz à la Méditerranéenne 2min BEN'S ORIGINAL,3487400006929,valid_gtin,,,yes,9.5,kg
+U011,main,rice,leading_brand,es-00196,8410830001016,it,A,it-00072,Simpl Riso Originario 1 Kg,8012666061877,valid_gtin,,yes,yes,1.49,kg
+U011,main,rice,leading_brand,es-00196,8410830001016,it,B,it-00075,Il Buon Riso riso Roma 1 kg,8007793000295,valid_gtin,,,yes,4.45,kg
+U011,main,rice,leading_brand,es-00196,8410830001016,it,C,it-00073,Flora il Classico 1 Kg,8017759647914,valid_gtin,,,yes,2.29,kg
+U011,main,rice,leading_brand,es-00196,8410830001016,it,D,it-00103,riso FLORA Bell'Insalata 1 Kg,8017759647938,valid_gtin,,,yes,2.69,kg
+U011,main,rice,leading_brand,es-00196,8410830001016,it,E,it-00101,Riso Scotti Oro Classico 1 kg,8001860920110,valid_gtin,,,yes,3.65,kg
+U012,main,rice,leading_brand,es-00196,8410830001016,ro,A,ro-00037,Orez Cu Bob Selectionat Deroni Original 1Kg,,missing,,,yes,1.3067,kg
+U012,main,rice,leading_brand,es-00196,8410830001016,ro,B,ro-00055,Orez Bob Lung 5 Minute 4X125G Carrefour,,missing,,yes,yes,3.8846,kg
+U012,main,rice,leading_brand,es-00196,8410830001016,ro,C,ro-00035,Riso Scotti Orez Cu Bob Colosal 1 Kg,,missing,,,yes,2.5031,kg
+U012,main,rice,leading_brand,es-00196,8410830001016,ro,D,ro-00033,Riso Scotti Orez Cu Bob Mare 1 Kg,,missing,,,yes,2.2414,kg
+U012,main,rice,leading_brand,es-00196,8410830001016,ro,E,ro-00046,Bitar Brizura De Orez 1Kg,,missing,,,yes,1.0263,kg
+U013,main,olive_oil,own_brand,es-00336,8431876065848,fr,A,fr-00070,Huile d'Olive Vierge Extra CARREFOUR EXTRA,3270190008262,valid_gtin,,yes,yes,12.3,l
+U013,main,olive_oil,own_brand,es-00336,8431876065848,fr,B,fr-00086,Huile d'olive vierge extra TRAMIER,8410179009391,valid_gtin,,,yes,11.4,l
+U013,main,olive_oil,own_brand,es-00336,8431876065848,fr,C,fr-00103,Huile D'olive Espagnole Vierge Extra Picual Carbonell 1 L,,missing,,,yes,28.6,l
+U013,main,olive_oil,own_brand,es-00336,8431876065848,fr,D,fr-00102,Huile D'olive Espagnole Vierge Extra Hojiblanca Carbonell 1 L,,missing,,,yes,28.8,l
+U013,main,olive_oil,own_brand,es-00336,8431876065848,fr,E,fr-00097,Huile D'olive Espagnole Vierge Extra Carbonell 1 L.,,missing,,,yes,28.8,l
+U014,main,olive_oil,own_brand,es-00336,8431876065848,it,A,it-00122,Sasso Olio Sasso Olio di Oliva 1 L,8002470029972,valid_gtin,,,,9.19,l
+U014,main,olive_oil,own_brand,es-00336,8431876065848,it,B,it-00123,Filippo Berio Oliva Olio di Oliva Composto di Oli di Oliva Raffinati e Oli di Oliva Vergini 1 L,8002210131729,valid_gtin,,,,8.29,l
+U014,main,olive_oil,own_brand,es-00336,8431876065848,it,C,it-00119,Bertolli Olio di Oliva 1 L,8000606107341,valid_gtin,,,,3.99,l
+U014,main,olive_oil,own_brand,es-00336,8431876065848,it,D,it-00121,Carrefour Classic Olio di Oliva Composto da Oli di Oliva Raffinati e Oli di Oliva Vergini 1 L,8012666031245,valid_gtin,,yes,,5.89,l
+U014,main,olive_oil,own_brand,es-00336,8431876065848,it,E,it-00120,Dante Classico Olio di Oliva 1 L,8000010000023,valid_gtin,,,,10.3,l
+U015,main,olive_oil,own_brand,es-00336,8431876065848,ro,A,ro-00260,Ulei Masline Extra Virgin 1L Costa,,missing,,,yes,10.4666,l
+U015,main,olive_oil,own_brand,es-00336,8431876065848,ro,B,ro-00259,Ulei De Masline Extra Virgin 1 L Carrefour,,missing,,yes,yes,8.7468,l
+U015,main,olive_oil,own_brand,es-00336,8431876065848,ro,C,ro-00266,Ulei De Masline Extra Virgin Classico Monini 1000 Ml,,missing,,,yes,12.149,l
+U015,main,olive_oil,own_brand,es-00336,8431876065848,ro,D,ro-00276,Ulei De Masline Extra Virgin 1L Mueloliva,,missing,,,yes,9.345,l
+U015,main,olive_oil,own_brand,es-00336,8431876065848,ro,E,ro-00263,Ulei Masline Extravirgin Creta 1 L Monastiri,,missing,,,yes,12.8968,l
+U016,main,olive_oil,leading_brand,es-00338,8410010260042,fr,A,fr-00086,Huile d'olive vierge extra TRAMIER,8410179009391,valid_gtin,,,yes,11.4,l
+U016,main,olive_oil,leading_brand,es-00338,8410010260042,fr,B,fr-00102,Huile D'olive Espagnole Vierge Extra Hojiblanca Carbonell 1 L,,missing,,,yes,28.8,l
+U016,main,olive_oil,leading_brand,es-00338,8410010260042,fr,C,fr-00103,Huile D'olive Espagnole Vierge Extra Picual Carbonell 1 L,,missing,,,yes,28.6,l
+U016,main,olive_oil,leading_brand,es-00338,8410010260042,fr,D,fr-00070,Huile d'Olive Vierge Extra CARREFOUR EXTRA,3270190008262,valid_gtin,,yes,yes,12.3,l
+U016,main,olive_oil,leading_brand,es-00338,8410010260042,fr,E,fr-00097,Huile D'olive Espagnole Vierge Extra Carbonell 1 L.,,missing,,,yes,28.8,l
+U017,main,olive_oil,leading_brand,es-00338,8410010260042,it,A,it-00121,Carrefour Classic Olio di Oliva Composto da Oli di Oliva Raffinati e Oli di Oliva Vergini 1 L,8012666031245,valid_gtin,,yes,,5.89,l
+U017,main,olive_oil,leading_brand,es-00338,8410010260042,it,B,it-00120,Dante Classico Olio di Oliva 1 L,8000010000023,valid_gtin,,,,10.3,l
+U017,main,olive_oil,leading_brand,es-00338,8410010260042,it,C,it-00122,Sasso Olio Sasso Olio di Oliva 1 L,8002470029972,valid_gtin,,,,9.19,l
+U017,main,olive_oil,leading_brand,es-00338,8410010260042,it,D,it-00123,Filippo Berio Oliva Olio di Oliva Composto di Oli di Oliva Raffinati e Oli di Oliva Vergini 1 L,8002210131729,valid_gtin,,,,8.29,l
+U017,main,olive_oil,leading_brand,es-00338,8410010260042,it,E,it-00119,Bertolli Olio di Oliva 1 L,8000606107341,valid_gtin,,,,3.99,l
+U018,main,olive_oil,leading_brand,es-00338,8410010260042,ro,A,ro-00266,Ulei De Masline Extra Virgin Classico Monini 1000 Ml,,missing,,,yes,12.149,l
+U018,main,olive_oil,leading_brand,es-00338,8410010260042,ro,B,ro-00263,Ulei Masline Extravirgin Creta 1 L Monastiri,,missing,,,yes,12.8968,l
+U018,main,olive_oil,leading_brand,es-00338,8410010260042,ro,C,ro-00260,Ulei Masline Extra Virgin 1L Costa,,missing,,,yes,10.4666,l
+U018,main,olive_oil,leading_brand,es-00338,8410010260042,ro,D,ro-00259,Ulei De Masline Extra Virgin 1 L Carrefour,,missing,,yes,yes,8.7468,l
+U018,main,olive_oil,leading_brand,es-00338,8410010260042,ro,E,ro-00276,Ulei De Masline Extra Virgin 1L Mueloliva,,missing,,,yes,9.345,l
+U019,main,wheat_flour,own_brand,es-00278,8431876344189,fr,A,fr-00114,Farine de Blé T45 Anti-Grumeaux FRANCINE,3068110801235,valid_gtin,,,yes,1.56,kg
+U019,main,wheat_flour,own_brand,es-00278,8431876344189,fr,B,fr-00111,Farine de Blé Anti-Grumeaux CARREFOUR CLASSIC',3270190117315,valid_gtin,,yes,yes,1.11,kg
+U019,main,wheat_flour,own_brand,es-00278,8431876344189,fr,C,fr-00112,Farine de Blé T45 CARREFOUR CLASSIC',3270190117308,valid_gtin,,yes,yes,1.1,kg
+U019,main,wheat_flour,own_brand,es-00278,8431876344189,fr,D,fr-00110,Farine de Blé T55 SIMPL,3245414662926,valid_gtin,,yes,yes,0.93,kg
+U019,main,wheat_flour,own_brand,es-00278,8431876344189,fr,E,fr-00113,Farine De Blé T45 FRANCINE,3068110702235,valid_gtin,,,yes,1.44,kg
+U020,main,wheat_flour,own_brand,es-00278,8431876344189,it,A,it-00128,"Barilla Farina Tipo ""00"" di Grano Tenero 1000 g",8076802795019,valid_gtin,,,yes,1.25,kg
+U020,main,wheat_flour,own_brand,es-00278,8431876344189,it,B,it-00129,"Carrefour Classic Farina di Grano Tenero Tipo ""00"" 1 kg",8012666020416,valid_gtin,,yes,yes,0.75,kg
+U020,main,wheat_flour,own_brand,es-00278,8431876344189,it,C,it-00136,"Carrefour Classic Farina di Grano Tenero Tipo ""00"" Antigrumi 1 kg",8012666047529,valid_gtin,,yes,yes,1.05,kg
+U020,main,wheat_flour,own_brand,es-00278,8431876344189,it,D,it-00127,"Caputo Nuvola Farina di Grano Tenero Tipo ""0"" 1 Kg",8014601012456,valid_gtin,,,yes,2.69,kg
+U020,main,wheat_flour,own_brand,es-00278,8431876344189,it,E,it-00130,"Caputo Pizzeria Farina di Grano Tenero Tipo ""00"" 1 Kg",8014601036100,valid_gtin,,,yes,1.85,kg
+U021,main,wheat_flour,own_brand,es-00278,8431876344189,ro,A,ro-00344,Faina Alba Grau Superioara 000 1Kg,,missing,,,yes,0.5029,kg
+U021,main,wheat_flour,own_brand,es-00278,8431876344189,ro,B,ro-00349,"Faina Grau Bio,Carrefour 1 Kg",,missing,,yes,,1.3067,kg
+U021,main,wheat_flour,own_brand,es-00278,8431876344189,ro,C,ro-00355,Boromir Tip 000 Faina Alba Superioara 1 Kg,,missing,,,yes,0.5029,kg
+U021,main,wheat_flour,own_brand,es-00278,8431876344189,ro,D,ro-00347,"Faina Alba Grau 55, 1Kg Szatmari",,missing,,,yes,0.6337,kg
+U021,main,wheat_flour,own_brand,es-00278,8431876344189,ro,E,ro-00345,Faina Alba Grau 000 Raftul Bunicii 1Kg,,missing,,,yes,0.5029,kg
+U022,main,wheat_flour,leading_brand,es-00279,8410069021649,fr,A,fr-00110,Farine de Blé T55 SIMPL,3245414662926,valid_gtin,,yes,yes,0.93,kg
+U022,main,wheat_flour,leading_brand,es-00279,8410069021649,fr,B,fr-00111,Farine de Blé Anti-Grumeaux CARREFOUR CLASSIC',3270190117315,valid_gtin,,yes,yes,1.11,kg
+U022,main,wheat_flour,leading_brand,es-00279,8410069021649,fr,C,fr-00114,Farine de Blé T45 Anti-Grumeaux FRANCINE,3068110801235,valid_gtin,,,yes,1.56,kg
+U022,main,wheat_flour,leading_brand,es-00279,8410069021649,fr,D,fr-00113,Farine De Blé T45 FRANCINE,3068110702235,valid_gtin,,,yes,1.44,kg
+U022,main,wheat_flour,leading_brand,es-00279,8410069021649,fr,E,fr-00112,Farine de Blé T45 CARREFOUR CLASSIC',3270190117308,valid_gtin,,yes,yes,1.1,kg
+U023,main,wheat_flour,leading_brand,es-00279,8410069021649,it,A,it-00127,"Caputo Nuvola Farina di Grano Tenero Tipo ""0"" 1 Kg",8014601012456,valid_gtin,,,yes,2.69,kg
+U023,main,wheat_flour,leading_brand,es-00279,8410069021649,it,B,it-00133,"Caputo Pasticceria Farina di Grano Tenero Tipo ""00"" 1 Kg",8014601011565,valid_gtin,,,yes,1.99,kg
+U023,main,wheat_flour,leading_brand,es-00279,8410069021649,it,C,it-00129,"Carrefour Classic Farina di Grano Tenero Tipo ""00"" 1 kg",8012666020416,valid_gtin,,yes,yes,0.75,kg
+U023,main,wheat_flour,leading_brand,es-00279,8410069021649,it,D,it-00130,"Caputo Pizzeria Farina di Grano Tenero Tipo ""00"" 1 Kg",8014601036100,valid_gtin,,,yes,1.85,kg
+U023,main,wheat_flour,leading_brand,es-00279,8410069021649,it,E,it-00128,"Barilla Farina Tipo ""00"" di Grano Tenero 1000 g",8076802795019,valid_gtin,,,yes,1.25,kg
+U024,main,wheat_flour,leading_brand,es-00279,8410069021649,ro,A,ro-00345,Faina Alba Grau 000 Raftul Bunicii 1Kg,,missing,,,yes,0.5029,kg
+U024,main,wheat_flour,leading_brand,es-00279,8410069021649,ro,B,ro-00344,Faina Alba Grau Superioara 000 1Kg,,missing,,,yes,0.5029,kg
+U024,main,wheat_flour,leading_brand,es-00279,8410069021649,ro,C,ro-00349,"Faina Grau Bio,Carrefour 1 Kg",,missing,,yes,,1.3067,kg
+U024,main,wheat_flour,leading_brand,es-00279,8410069021649,ro,D,ro-00355,Boromir Tip 000 Faina Alba Superioara 1 Kg,,missing,,,yes,0.5029,kg
+U024,main,wheat_flour,leading_brand,es-00279,8410069021649,ro,E,ro-00347,"Faina Alba Grau 55, 1Kg Szatmari",,missing,,,yes,0.6337,kg
+U025,main,white_sugar,own_brand,es-02507,8431876287509,fr,A,fr-00138,Sucre en Poudre CARREFOUR CLASSIC',3560071462833,valid_gtin,,yes,yes,2.8,kg
+U025,main,white_sugar,own_brand,es-02507,8431876287509,fr,B,fr-00137,Sucre en Poudre CARREFOUR CLASSIC',3560071410964,valid_gtin,,yes,yes,2.0,kg
+U025,main,white_sugar,own_brand,es-02507,8431876287509,fr,C,fr-00141,Sucre Blond en Poudre LA PERRUCHE,3174660024991,valid_gtin,,,yes,2.67,kg
+U025,main,white_sugar,own_brand,es-02507,8431876287509,fr,D,fr-00140,Sucre Poudre Extra Fin BEGHIN SAY,3174660031913,valid_gtin,,,yes,3.86,kg
+U025,main,white_sugar,own_brand,es-02507,8431876287509,fr,E,fr-00136,Sucre en Poudre SIMPL,3560070339617,valid_gtin,,yes,yes,1.95,kg
+U026,main,white_sugar,own_brand,es-02507,8431876287509,it,A,it-00145,Carrefour Classic Zucchero Semolato Bianco 100 x 5 g,8012666020324,valid_gtin,,yes,yes,3.58,kg
+U026,main,white_sugar,own_brand,es-02507,8431876287509,it,B,it-00143,Carrefour Classic Zucchero Semolato Bianco 1 Kg,8012666009879,valid_gtin,,yes,yes,1.09,kg
+U026,main,white_sugar,own_brand,es-02507,8431876287509,it,C,it-00144,Italia Zuccheri - zucchero semolato 100% italiano da agricoltura sostenibile 1kg,8032605211002,valid_gtin,,,yes,1.25,kg
+U027,main,white_sugar,own_brand,es-02507,8431876287509,ro,A,ro-00413,Diamant Zahar Cubic Alb 500G,,missing,,,,1.3422,kg
+U027,main,white_sugar,own_brand,es-02507,8431876287509,ro,B,ro-00412,Baghete Zahar Alb Pfeifer & Langen 50x5g,,missing,,,,3.7312,kg
+U027,main,white_sugar,own_brand,es-02507,8431876287509,ro,C,ro-00414,Zahar Alb Stick 400G C Clasic,,missing,,,yes,2.7527,kg
+U027,main,white_sugar,own_brand,es-02507,8431876287509,ro,D,ro-01563,San Pellegrino Portocale Rosii 0 Zahar Adaugat 0.33L,,missing,,,,4.5827,l
+U027,main,white_sugar,own_brand,es-02507,8431876287509,ro,E,ro-00415,Baghete Zahar Alb Diamant 1Kg,,missing,,,,3.0826,kg
+U028,main,white_sugar,leading_brand,es-02510,8410714102129,fr,A,fr-00137,Sucre en Poudre CARREFOUR CLASSIC',3560071410964,valid_gtin,,yes,yes,2.0,kg
+U028,main,white_sugar,leading_brand,es-02510,8410714102129,fr,B,fr-00140,Sucre Poudre Extra Fin BEGHIN SAY,3174660031913,valid_gtin,,,yes,3.86,kg
+U028,main,white_sugar,leading_brand,es-02510,8410714102129,fr,C,fr-00141,Sucre Blond en Poudre LA PERRUCHE,3174660024991,valid_gtin,,,yes,2.67,kg
+U028,main,white_sugar,leading_brand,es-02510,8410714102129,fr,D,fr-00139,Sucre Poudre DADDY,3165433714010,valid_gtin,,,yes,2.8667,kg
+U028,main,white_sugar,leading_brand,es-02510,8410714102129,fr,E,fr-00136,Sucre en Poudre SIMPL,3560070339617,valid_gtin,,yes,yes,1.95,kg
+U029,main,white_sugar,leading_brand,es-02510,8410714102129,it,A,it-00144,Italia Zuccheri - zucchero semolato 100% italiano da agricoltura sostenibile 1kg,8032605211002,valid_gtin,,,yes,1.25,kg
+U029,main,white_sugar,leading_brand,es-02510,8410714102129,it,B,it-00143,Carrefour Classic Zucchero Semolato Bianco 1 Kg,8012666009879,valid_gtin,,yes,yes,1.09,kg
+U029,main,white_sugar,leading_brand,es-02510,8410714102129,it,C,it-00145,Carrefour Classic Zucchero Semolato Bianco 100 x 5 g,8012666020324,valid_gtin,,yes,yes,3.58,kg
+U030,main,white_sugar,leading_brand,es-02510,8410714102129,ro,A,ro-00414,Zahar Alb Stick 400G C Clasic,,missing,,,yes,2.7527,kg
+U030,main,white_sugar,leading_brand,es-02510,8410714102129,ro,B,ro-00415,Baghete Zahar Alb Diamant 1Kg,,missing,,,,3.0826,kg
+U030,main,white_sugar,leading_brand,es-02510,8410714102129,ro,C,ro-01563,San Pellegrino Portocale Rosii 0 Zahar Adaugat 0.33L,,missing,,,,4.5827,l
+U030,main,white_sugar,leading_brand,es-02510,8410714102129,ro,D,ro-00413,Diamant Zahar Cubic Alb 500G,,missing,,,,1.3422,kg
+U030,main,white_sugar,leading_brand,es-02510,8410714102129,ro,E,ro-00412,Baghete Zahar Alb Pfeifer & Langen 50x5g,,missing,,,,3.7312,kg
+U031,main,ground_coffee,own_brand,es-02531,8431876027693,fr,A,fr-00143,Café moulu 100% Arabica Brésil CARREFOUR SENSATION,3245412059124,valid_gtin,,yes,yes,17.0,kg
+U031,main,ground_coffee,own_brand,es-02531,8431876027693,fr,B,fr-00144,Café Moulu Classique CARREFOUR CLASSIC',3270190007920,valid_gtin,,yes,yes,12.4,kg
+U031,main,ground_coffee,own_brand,es-02531,8431876027693,fr,C,fr-00148,Café Moulu Intensité 3 Corsé CARREFOUR EXTRA,3270190007906,valid_gtin,,yes,yes,20.2,kg
+U031,main,ground_coffee,own_brand,es-02531,8431876027693,fr,D,fr-00150,Café Moulu Robusta SIMPL,3560071006716,valid_gtin,,yes,yes,11.96,kg
+U031,main,ground_coffee,own_brand,es-02531,8431876027693,fr,E,fr-00145,Café Moulu Classique 100% Arabica Intensité 7 CARTE NOIRE,8000070200289,valid_gtin,,,yes,29.0,kg
+U032,main,ground_coffee,own_brand,es-02531,8431876027693,it,A,it-00151,Carrefour Classic Caffè Gusto e Aroma Gusto Rotondo 250 g,8012666017126,valid_gtin,,yes,yes,13.0,kg
+U032,main,ground_coffee,own_brand,es-02531,8431876027693,it,B,it-00191,Carrefour Classic Orzo Macinato 500 g,8012666013548,valid_gtin,,yes,yes,2.38,kg
+U032,main,ground_coffee,own_brand,es-02531,8431876027693,it,C,it-00156,Carrefour Classic Caffè Espresso Cremoso 250 g,8012666028993,valid_gtin,,yes,yes,14.36,kg
+U032,main,ground_coffee,own_brand,es-02531,8431876027693,it,D,it-00155,Carrefour Classic Caffè Gusto e Aroma Gusto Forte 250 g,8012666029884,valid_gtin,,yes,yes,13.0,kg
+U032,main,ground_coffee,own_brand,es-02531,8431876027693,it,E,it-00146,Lavazza crema e gusto Classico Caffè Macinato 4 x 250 g,8000070038042,valid_gtin,,,yes,10.89,kg
+U033,main,ground_coffee,own_brand,es-02531,8431876027693,ro,A,ro-00422,Cafea Macinata Carrefour Columbia 250 G,,missing,,yes,yes,18.6864,kg
+U033,main,ground_coffee,own_brand,es-02531,8431876027693,ro,B,ro-00484,"Cafea Macinata Espresso Italiano Dal 1919,250 G Bristot",,missing,,,yes,2.5022,kg
+U033,main,ground_coffee,own_brand,es-02531,8431876027693,ro,C,ro-00431,Cafea Pur Arabica Prajita Si Macinata Carrefour 250G,,missing,,yes,yes,18.6864,kg
+U033,main,ground_coffee,own_brand,es-02531,8431876027693,ro,D,ro-00421,"Cafea Macinata Jacobs Kronung Alintaroma, 250 G",,missing,,,yes,23.7708,kg
+U033,main,ground_coffee,own_brand,es-02531,8431876027693,ro,E,ro-00423,Cafea Carrefour Clasic Macinata Vid 250 G,,missing,,yes,yes,9.3392,kg
+U034,main,ground_coffee,leading_brand,es-02813,8000070038875,fr,A,fr-00162,Café Moulu Momento Vivace Intensité 9/11 LAVAZZA,8000070084599,valid_gtin,,,yes,22.7,kg
+U034,main,ground_coffee,leading_brand,es-02813,8000070038875,fr,B,fr-00151,Café Moulu 100% Arabica MALONGO,3187570015447,valid_gtin,,,yes,26.8,kg
+U034,main,ground_coffee,leading_brand,es-02813,8000070038875,fr,C,fr-00143,Café moulu 100% Arabica Brésil CARREFOUR SENSATION,3245412059124,valid_gtin,,yes,yes,17.0,kg
+U034,main,ground_coffee,leading_brand,es-02813,8000070038875,fr,D,fr-00150,Café Moulu Robusta SIMPL,3560071006716,valid_gtin,,yes,yes,11.96,kg
+U034,main,ground_coffee,leading_brand,es-02813,8000070038875,fr,E,fr-00145,Café Moulu Classique 100% Arabica Intensité 7 CARTE NOIRE,8000070200289,valid_gtin,,,yes,29.0,kg
+U035,main,ground_coffee,leading_brand,es-02813,8000070038875,it,A,it-00153,Lavazza crema e gusto Ricco 4 x 250 g,8000070040045,valid_gtin,,,yes,11.99,kg
+U035,main,ground_coffee,leading_brand,es-02813,8000070038875,it,B,it-00152,Lavazza Qualità Rossa Caffè Macinato 4 x 250 g,8000070036246,valid_gtin,,,yes,21.4,kg
+U035,main,ground_coffee,leading_brand,es-02813,8000070038875,it,C,it-00191,Carrefour Classic Orzo Macinato 500 g,8012666013548,valid_gtin,,yes,yes,2.38,kg
+U035,main,ground_coffee,leading_brand,es-02813,8000070038875,it,D,it-00146,Lavazza crema e gusto Classico Caffè Macinato 4 x 250 g,8000070038042,valid_gtin,,,yes,10.89,kg
+U035,main,ground_coffee,leading_brand,es-02813,8000070038875,it,E,it-00151,Carrefour Classic Caffè Gusto e Aroma Gusto Rotondo 250 g,8012666017126,valid_gtin,,yes,yes,13.0,kg
+U036,main,ground_coffee,leading_brand,es-02813,8000070038875,ro,A,ro-00436,"Lavazza Cafea Macinata Qualita Rossa 250G, Cutie Metalica",,missing,,,yes,30.9192,kg
+U036,main,ground_coffee,leading_brand,es-02813,8000070038875,ro,B,ro-00445,Lavazza Cafea Macinata Qualita Rossa 2X250 G,,missing,,,yes,29.2556,kg
+U036,main,ground_coffee,leading_brand,es-02813,8000070038875,ro,C,ro-00484,"Cafea Macinata Espresso Italiano Dal 1919,250 G Bristot",,missing,,,yes,2.5022,kg
+U036,main,ground_coffee,leading_brand,es-02813,8000070038875,ro,D,ro-00422,Cafea Macinata Carrefour Columbia 250 G,,missing,,yes,yes,18.6864,kg
+U036,main,ground_coffee,leading_brand,es-02813,8000070038875,ro,E,ro-00438,Lavazza Cafea Macinata Crema E Gusto 250G,,missing,,,yes,28.4068,kg
+U037,main,crushed_tomato,own_brand,es-00490,3560071273958,fr,A,fr-00174,Sauce  pulpe de tomates fraîches Bio CARREFOUR BIO,3270190134695,valid_gtin,,yes,,6.17,l
+U037,main,crushed_tomato,own_brand,es-00490,3560071273958,fr,B,fr-00171,Pulpe de Tomate Concassées Fines Polpa MUTTI,8005110170300,valid_gtin,,,yes,2.8917,kg
+U037,main,crushed_tomato,own_brand,es-00490,3560071273958,fr,C,fr-00175,Pulpe de tomates en dés LE CABANON,3184260104085,valid_gtin,,,yes,3.6,kg
+U037,main,crushed_tomato,own_brand,es-00490,3560071273958,fr,D,fr-00173,Pulpe de Tomate CARREFOUR CLASSIC',3560070323289,valid_gtin,,yes,yes,1.98,kg
+U037,main,crushed_tomato,own_brand,es-00490,3560071273958,fr,E,fr-00172,Pulpe de tomate concassées/fines Polpa MUTTI,0000080042556,valid_gtin,,,yes,3.125,kg
+U038,main,crushed_tomato,own_brand,es-00490,3560071273958,it,A,it-00206,Carrefour Classic Polpa di Pomodoro in Succo di Pomodoro  680 g,8012666053902,valid_gtin,,yes,yes,1.3088,kg
+U038,main,crushed_tomato,own_brand,es-00490,3560071273958,it,B,it-00205,Simpl Polpa di Pomodoro in Succo di Pomodoro 3 x 400 g,8012666060061,valid_gtin,,yes,yes,1.375,kg
+U038,main,crushed_tomato,own_brand,es-00490,3560071273958,it,C,it-00209,Carrefour Classic Polpa Fine di Pomodoro in Succo di Pomodoro 3 x 400 g,8012666053766,valid_gtin,,yes,yes,1.5417,kg
+U038,main,crushed_tomato,own_brand,es-00490,3560071273958,it,D,it-00203,Mutti Polpa di Pomodoro 3 x 400 g,8005110170300,valid_gtin,,,yes,2.825,kg
+U038,main,crushed_tomato,own_brand,es-00490,3560071273958,it,E,it-00204,Carrefour Classic Polpa di Pomodoro in Succo di Pomodoro 3 x 400 g,8012666007653,valid_gtin,,yes,yes,1.4083,kg
+U039,main,crushed_tomato,own_brand,es-00490,3560071273958,ro,A,ro-00536,"Rosii Cuburi In Sos De Rosii Roua, 400G",,missing,,,yes,2.706,kg
+U039,main,crushed_tomato,own_brand,es-00490,3560071273958,ro,B,ro-00540,Pulpa De Rosii Carrefour Classic 3×400 G,,missing,,yes,yes,2.1793,kg
+U039,main,crushed_tomato,own_brand,es-00490,3560071273958,ro,C,ro-00533,Rosii Tocate 690G Drag De Romania,,missing,,,yes,1.7312,kg
+U039,main,crushed_tomato,own_brand,es-00490,3560071273958,ro,D,ro-00532,Rosii Depelate Cuburi In Suc De Rosii 380G Carrefour Classic,,missing,,yes,yes,1.8645,kg
+U039,main,crushed_tomato,own_brand,es-00490,3560071273958,ro,E,ro-00528,Pulpa Rosii 400Gr Cirio,,missing,,,yes,3.5473,kg
+U040,main,crushed_tomato,leading_brand,es-00535,8410313141826,fr,A,fr-00173,Pulpe de Tomate CARREFOUR CLASSIC',3560070323289,valid_gtin,,yes,yes,1.98,kg
+U040,main,crushed_tomato,leading_brand,es-00535,8410313141826,fr,B,fr-00171,Pulpe de Tomate Concassées Fines Polpa MUTTI,8005110170300,valid_gtin,,,yes,2.8917,kg
+U040,main,crushed_tomato,leading_brand,es-00535,8410313141826,fr,C,fr-00174,Sauce  pulpe de tomates fraîches Bio CARREFOUR BIO,3270190134695,valid_gtin,,yes,,6.17,l
+U040,main,crushed_tomato,leading_brand,es-00535,8410313141826,fr,D,fr-00175,Pulpe de tomates en dés LE CABANON,3184260104085,valid_gtin,,,yes,3.6,kg
+U040,main,crushed_tomato,leading_brand,es-00535,8410313141826,fr,E,fr-00172,Pulpe de tomate concassées/fines Polpa MUTTI,0000080042556,valid_gtin,,,yes,3.125,kg
+U041,main,crushed_tomato,leading_brand,es-00535,8410313141826,it,A,it-00203,Mutti Polpa di Pomodoro 3 x 400 g,8005110170300,valid_gtin,,,yes,2.825,kg
+U041,main,crushed_tomato,leading_brand,es-00535,8410313141826,it,B,it-00206,Carrefour Classic Polpa di Pomodoro in Succo di Pomodoro  680 g,8012666053902,valid_gtin,,yes,yes,1.3088,kg
+U041,main,crushed_tomato,leading_brand,es-00535,8410313141826,it,C,it-00204,Carrefour Classic Polpa di Pomodoro in Succo di Pomodoro 3 x 400 g,8012666007653,valid_gtin,,yes,yes,1.4083,kg
+U041,main,crushed_tomato,leading_brand,es-00535,8410313141826,it,D,it-00201,Napolina Polpa di Pomodoro in Pezzi 400 g,8030705019412,valid_gtin,,,yes,1.375,kg
+U041,main,crushed_tomato,leading_brand,es-00535,8410313141826,it,E,it-00210,"Petti ""Il polposissimo"" - polpa di pomodoro finissima - Pomodoro toscano - 2x400g",8003496560036,valid_gtin,,,yes,3.3625,kg
+U042,main,crushed_tomato,leading_brand,es-00535,8410313141826,ro,A,ro-00538,Rosii Decojite Taiate 400G Giana,,missing,,,yes,2.7527,kg
+U042,main,crushed_tomato,leading_brand,es-00535,8410313141826,ro,B,ro-00540,Pulpa De Rosii Carrefour Classic 3×400 G,,missing,,yes,yes,2.1793,kg
+U042,main,crushed_tomato,leading_brand,es-00535,8410313141826,ro,C,ro-00528,Pulpa Rosii 400Gr Cirio,,missing,,,yes,3.5473,kg
+U042,main,crushed_tomato,leading_brand,es-00535,8410313141826,ro,D,ro-00533,Rosii Tocate 690G Drag De Romania,,missing,,,yes,1.7312,kg
+U042,main,crushed_tomato,leading_brand,es-00535,8410313141826,ro,E,ro-00536,"Rosii Cuburi In Sos De Rosii Roua, 400G",,missing,,,yes,2.706,kg
+U043,main,tuna_in_oil,own_brand,es-00949,8431876105483,fr,A,fr-00184,Thon Entier Blanc à l'Huile d'Olive Vierge Extra MSC CARREFOUR EXTRA,3270190185772,valid_gtin,,yes,yes,37.9808,kg
+U043,main,tuna_in_oil,own_brand,es-00949,8431876105483,fr,B,fr-00198,Thon Blanc Germon De Gascogne À L'huile D'olive - Boîte De 112g ORTIZ,8411320234006,valid_gtin,,,yes,65.1786,kg
+U043,main,tuna_in_oil,own_brand,es-00949,8431876105483,fr,C,fr-00180,Thon Entier à l'Huile d'Olive Vierge Extra LE SAVOUREUX,3263670034257,valid_gtin,,,yes,30.62,kg
+U043,main,tuna_in_oil,own_brand,es-00949,8431876105483,fr,D,fr-00176,Thon Entier à l'Huile d'Olive Vierge Extra CARREFOUR,3560071095857,valid_gtin,,yes,yes,26.4423,kg
+U043,main,tuna_in_oil,own_brand,es-00949,8431876105483,fr,E,fr-00181,Thon Entier à l'Huile d'Olive Vierge Extra LE SAVOUREUX,3263670034455,valid_gtin,,,yes,26.19,kg
+U044,main,tuna_in_oil,own_brand,es-00949,8431876105483,it,A,it-00224,Carrefour Tonno pinne gialle all'olio extra vergine di oliva 2 x 80 g,3560070450589,valid_gtin,,yes,yes,16.5625,kg
+U044,main,tuna_in_oil,own_brand,es-00949,8431876105483,it,B,it-00225,Carrefour Tonno a pinne gialle all'olio d'oliva 6 x 80 g,3560070366811,valid_gtin,,yes,yes,12.8958,kg
+U044,main,tuna_in_oil,own_brand,es-00949,8431876105483,it,C,it-00703,Rio mare Tonno all'Olio Extra Vergine di Oliva Leggero 4 x 60 g,8004030105096,valid_gtin,,,yes,21.8333,kg
+U044,main,tuna_in_oil,own_brand,es-00949,8431876105483,it,D,it-00221,Princes Tonno a Pinne Gialle all'Olio d'Oliva 3 x 80 g,5000232625748,valid_gtin,,,yes,14.5417,kg
+U044,main,tuna_in_oil,own_brand,es-00949,8431876105483,it,E,it-00216,Mareblu Tonno all'Olio d'Oliva 4 x 60 g,8054729871122,valid_gtin,,,yes,19.375,kg
+U045,main,tuna_in_oil,own_brand,es-00949,8431876105483,ro,A,ro-00323,Ton Albacora In Ulei De Masline 6X80G Carrefour Classic,,missing,,yes,yes,14.211,kg
+U045,main,tuna_in_oil,own_brand,es-00949,8431876105483,ro,B,ro-00290,Ton Albacora In Ulei De Masline 3X80G Carrefour Classic,,missing,,yes,yes,12.5325,kg
+U045,main,tuna_in_oil,own_brand,es-00949,8431876105483,ro,C,ro-00328,"Ton In Ulei De Masline, Rio Mare Filod'Olio 120G",,missing,,,yes,36.5925,kg
+U045,main,tuna_in_oil,own_brand,es-00949,8431876105483,ro,D,ro-00284,Ton Bucati In Ulei De Masline Carrefour Classic 160G,,missing,,yes,yes,10.5038,kg
+U045,main,tuna_in_oil,own_brand,es-00949,8431876105483,ro,E,ro-00310,Ton Alb In Ulei De Masline Reflets De France 160G,,missing,,yes,yes,24.9913,kg
+U046,main,tuna_in_oil,leading_brand,es-01239,8410032002859,fr,A,fr-00198,Thon Blanc Germon De Gascogne À L'huile D'olive - Boîte De 112g ORTIZ,8411320234006,valid_gtin,,,yes,65.1786,kg
+U046,main,tuna_in_oil,leading_brand,es-01239,8410032002859,fr,B,fr-00184,Thon Entier Blanc à l'Huile d'Olive Vierge Extra MSC CARREFOUR EXTRA,3270190185772,valid_gtin,,yes,yes,37.9808,kg
+U046,main,tuna_in_oil,leading_brand,es-01239,8410032002859,fr,C,fr-00176,Thon Entier à l'Huile d'Olive Vierge Extra CARREFOUR,3560071095857,valid_gtin,,yes,yes,26.4423,kg
+U046,main,tuna_in_oil,leading_brand,es-01239,8410032002859,fr,D,fr-00180,Thon Entier à l'Huile d'Olive Vierge Extra LE SAVOUREUX,3263670034257,valid_gtin,,,yes,30.62,kg
+U046,main,tuna_in_oil,leading_brand,es-01239,8410032002859,fr,E,fr-00181,Thon Entier à l'Huile d'Olive Vierge Extra LE SAVOUREUX,3263670034455,valid_gtin,,,yes,26.19,kg
+U047,main,tuna_in_oil,leading_brand,es-01239,8410032002859,it,A,it-00219,Rio mare Tonno all'Olio Extra Vergine di Oliva 3 x 65 g,8004030271432,valid_gtin,,,yes,24.8718,kg
+U047,main,tuna_in_oil,leading_brand,es-01239,8410032002859,it,B,it-00224,Carrefour Tonno pinne gialle all'olio extra vergine di oliva 2 x 80 g,3560070450589,valid_gtin,,yes,yes,16.5625,kg
+U047,main,tuna_in_oil,leading_brand,es-01239,8410032002859,it,C,it-00579,Rio mare Trancetti di Tonno Sottovuoto con un filo di Olio di Oliva 70 g,8004030470149,valid_gtin,,,yes,35.5714,kg
+U047,main,tuna_in_oil,leading_brand,es-01239,8410032002859,it,D,it-00221,Princes Tonno a Pinne Gialle all'Olio d'Oliva 3 x 80 g,5000232625748,valid_gtin,,,yes,14.5417,kg
+U047,main,tuna_in_oil,leading_brand,es-01239,8410032002859,it,E,it-00225,Carrefour Tonno a pinne gialle all'olio d'oliva 6 x 80 g,3560070366811,valid_gtin,,yes,yes,12.8958,kg
+U048,main,tuna_in_oil,leading_brand,es-01239,8410032002859,ro,A,ro-00321,Ton In Ulei De Masline Conserva Rio Mare 80G 3+1,,missing,,,yes,81.7612,kg
+U048,main,tuna_in_oil,leading_brand,es-01239,8410032002859,ro,B,ro-00284,Ton Bucati In Ulei De Masline Carrefour Classic 160G,,missing,,yes,yes,10.5038,kg
+U048,main,tuna_in_oil,leading_brand,es-01239,8410032002859,ro,C,ro-00326,Ton In Ulei De Masline Rio Mare 80G,,missing,,,yes,30.5875,kg
+U048,main,tuna_in_oil,leading_brand,es-01239,8410032002859,ro,D,ro-00328,"Ton In Ulei De Masline, Rio Mare Filod'Olio 120G",,missing,,,yes,36.5925,kg
+U048,main,tuna_in_oil,leading_brand,es-01239,8410032002859,ro,E,ro-00290,Ton Albacora In Ulei De Masline 3X80G Carrefour Classic,,missing,,yes,yes,12.5325,kg
+U049,main,whole_milk,own_brand,es-01509,8431876172164,fr,A,fr-00201,Lait Entier de Montagne CARREFOUR EXTRA,3270190207443,valid_gtin,,yes,yes,1.79,l
+U049,main,whole_milk,own_brand,es-01509,8431876172164,fr,B,fr-00200,Lait Entier CARREFOUR EXTRA,3270190219002,valid_gtin,,yes,yes,1.79,l
+U049,main,whole_milk,own_brand,es-01509,8431876172164,fr,C,fr-00202,Lait Frais Entier Microfiltré CARREFOUR EXTRA,3560070475681,valid_gtin,,yes,,1.55,l
+U050,main,whole_milk,own_brand,es-01509,8431876172164,it,A,it-00251,Carnini Latte Intero UHT il Lungadurata 1000 ml,8006250003015,valid_gtin,,,yes,1.99,l
+U050,main,whole_milk,own_brand,es-01509,8431876172164,it,B,it-00249,mila Latte Fieno di Montagna intero 1000 ml,8001790444137,valid_gtin,,,yes,1.95,l
+U050,main,whole_milk,own_brand,es-01509,8431876172164,it,C,it-00244,Granarolo Latte Intero UHT a Lunga Conservazione 1 L,8002670169607,valid_gtin,,,yes,1.85,l
+U050,main,whole_milk,own_brand,es-01509,8431876172164,it,D,it-00247,Giglio Latte Intero 1000 ml,8030705000427,valid_gtin,,,yes,1.69,l
+U050,main,whole_milk,own_brand,es-01509,8431876172164,it,E,it-00248,Alpe Verde latte intero 1 L,8009095232138,valid_gtin,,,yes,0.86,l
+U051,main,whole_milk,own_brand,es-01509,8431876172164,ro,A,ro-00599,Lapte De Consum Integral 3.5% Grasime Zuzu 1.8 L,,missing,,,,1.6606,l
+U051,main,whole_milk,own_brand,es-01509,8431876172164,ro,B,ro-00602,"Lapte Integral 3,5% grasime 1L, LaDorna",,missing,,,,2.1479,l
+U051,main,whole_milk,own_brand,es-01509,8431876172164,ro,C,ro-00597,Lapte De Consum Integral 3.5% Grasime Zuzu 1L,,missing,,,,1.9236,l
+U051,main,whole_milk,own_brand,es-01509,8431876172164,ro,D,ro-00603,"Lapte Integral 1.5% Grasime, Napolact 1.5L",,missing,,,,1.9305,l
+U051,main,whole_milk,own_brand,es-01509,8431876172164,ro,E,ro-00598,Lapte Integral 3.5% Grasime Napolact 1.5L,,missing,,,,1.9927,l
+U052,main,whole_milk,leading_brand,es-01506,8410297112041,fr,A,fr-00201,Lait Entier de Montagne CARREFOUR EXTRA,3270190207443,valid_gtin,,yes,yes,1.79,l
+U052,main,whole_milk,leading_brand,es-01506,8410297112041,fr,B,fr-00202,Lait Frais Entier Microfiltré CARREFOUR EXTRA,3560070475681,valid_gtin,,yes,,1.55,l
+U052,main,whole_milk,leading_brand,es-01506,8410297112041,fr,C,fr-00200,Lait Entier CARREFOUR EXTRA,3270190219002,valid_gtin,,yes,yes,1.79,l
+U053,main,whole_milk,leading_brand,es-01506,8410297112041,it,A,it-00247,Giglio Latte Intero 1000 ml,8030705000427,valid_gtin,,,yes,1.69,l
+U053,main,whole_milk,leading_brand,es-01506,8410297112041,it,B,it-00251,Carnini Latte Intero UHT il Lungadurata 1000 ml,8006250003015,valid_gtin,,,yes,1.99,l
+U053,main,whole_milk,leading_brand,es-01506,8410297112041,it,C,it-00249,mila Latte Fieno di Montagna intero 1000 ml,8001790444137,valid_gtin,,,yes,1.95,l
+U053,main,whole_milk,leading_brand,es-01506,8410297112041,it,D,it-00248,Alpe Verde latte intero 1 L,8009095232138,valid_gtin,,,yes,0.86,l
+U053,main,whole_milk,leading_brand,es-01506,8410297112041,it,E,it-00244,Granarolo Latte Intero UHT a Lunga Conservazione 1 L,8002670169607,valid_gtin,,,yes,1.85,l
+U054,main,whole_milk,leading_brand,es-01506,8410297112041,ro,A,ro-00597,Lapte De Consum Integral 3.5% Grasime Zuzu 1L,,missing,,,,1.9236,l
+U054,main,whole_milk,leading_brand,es-01506,8410297112041,ro,B,ro-00599,Lapte De Consum Integral 3.5% Grasime Zuzu 1.8 L,,missing,,,,1.6606,l
+U054,main,whole_milk,leading_brand,es-01506,8410297112041,ro,C,ro-00598,Lapte Integral 3.5% Grasime Napolact 1.5L,,missing,,,,1.9927,l
+U054,main,whole_milk,leading_brand,es-01506,8410297112041,ro,D,ro-00602,"Lapte Integral 3,5% grasime 1L, LaDorna",,missing,,,,2.1479,l
+U054,main,whole_milk,leading_brand,es-01506,8410297112041,ro,E,ro-00603,"Lapte Integral 1.5% Grasime, Napolact 1.5L",,missing,,,,1.9305,l
+U055,main,plain_yogurt,own_brand,es-01899,8431876300420,fr,A,fr-00203,Yaourts Nature nature CARREFOUR CLASSIC',3270190021438,valid_gtin,,yes,yes,1.58,kg
+U055,main,plain_yogurt,own_brand,es-01899,8431876300420,fr,B,fr-00226,Yaourts Brassé Nature CARREFOUR CLASSIC',3270190020929,valid_gtin,,yes,yes,2.62,kg
+U055,main,plain_yogurt,own_brand,es-01899,8431876300420,fr,C,fr-00211,Yaourts nature 0% MG CARREFOUR CLASSIC',3270190022077,valid_gtin,,yes,yes,1.61,kg
+U055,main,plain_yogurt,own_brand,es-01899,8431876300420,fr,D,fr-00204,Yaourts Nature nature CARREFOUR CLASSIC',3560071016944,valid_gtin,,yes,yes,1.8,kg
+U055,main,plain_yogurt,own_brand,es-01899,8431876300420,fr,E,fr-00205,Yaourts Nature nature DANONE,3033490004521,valid_gtin,,,yes,2.38,kg
+U056,main,plain_yogurt,own_brand,es-01899,8431876300420,it,A,it-00298,Simpl yogurt Bianco magro 500 g,8012666051144,valid_gtin,,yes,yes,1.78,kg
+U056,main,plain_yogurt,own_brand,es-01899,8431876300420,it,B,it-00369,Carrefour Sensation Yogurt Bianco con Croccantini di nocciola al cioccolato al latte 150 g,8012666040513,valid_gtin,,yes,yes,6.3333,kg
+U056,main,plain_yogurt,own_brand,es-01899,8431876300420,it,C,it-00278,Polenghi Lombardo Yogurt Intero Cremoso Bianco 2 x 125 g,8030705004937,valid_gtin,,,yes,3.16,kg
+U056,main,plain_yogurt,own_brand,es-01899,8431876300420,it,D,it-00328,Simpl yogurt Bianco magro 150 g,8012666044412,valid_gtin,,yes,yes,2.0667,kg
+U056,main,plain_yogurt,own_brand,es-01899,8431876300420,it,E,it-00317,Simpl yogurt Bianco intero 150 g,8012666044382,valid_gtin,,yes,yes,2.0667,kg
+U057,main,plain_yogurt,own_brand,es-01899,8431876300420,ro,A,ro-00646,Iaurt Natural 125G Cremosso,,missing,,,yes,4.0232,kg
+U057,main,plain_yogurt,own_brand,es-01899,8431876300420,ro,B,ro-00623,Iaurt Natural 8 X125G Cremosso,,missing,,,yes,3.52,kg
+U057,main,plain_yogurt,own_brand,es-01899,8431876300420,ro,C,ro-00662,Iaurt Natur 3%Grasime 8X140G Covalact,,missing,,,yes,1.9929,kg
+U057,main,plain_yogurt,own_brand,es-01899,8431876300420,ro,D,ro-00629,Iaurt Natural 4%Grasime 125G Olympus,,missing,,,yes,2.976,kg
+U057,main,plain_yogurt,own_brand,es-01899,8431876300420,ro,E,ro-00635,Iaurt Natur 3% Grasime 900G Covalact,,missing,,,yes,2.3866,kg
+U058,main,plain_yogurt,leading_brand,es-01914,8410500001360,fr,A,fr-00225,Yaourts Nature fromage blanc nature FJORD,3033491580536,valid_gtin,,,yes,4.35,kg
+U058,main,plain_yogurt,leading_brand,es-01914,8410500001360,fr,B,fr-00203,Yaourts Nature nature CARREFOUR CLASSIC',3270190021438,valid_gtin,,yes,yes,1.58,kg
+U058,main,plain_yogurt,leading_brand,es-01914,8410500001360,fr,C,fr-00210,Yaourts Brassé Nature DANONE VELOUTE,3033490004590,valid_gtin,,,,3.1,kg
+U058,main,plain_yogurt,leading_brand,es-01914,8410500001360,fr,D,fr-00205,Yaourts Nature nature DANONE,3033490004521,valid_gtin,,,yes,2.38,kg
+U058,main,plain_yogurt,leading_brand,es-01914,8410500001360,fr,E,fr-00219,Yaourts Brassé Nature DANONE VELOUTE,3033490004583,valid_gtin,,,,3.32,kg
+U059,main,plain_yogurt,leading_brand,es-01914,8410500001360,it,A,it-00312,"DANONE Skyr, Yogurt ispirato all'Islanda, 0% grassi, Cremoso, Ricco in Proteine, Vaniglia, 150g",8001630012328,valid_gtin,,,,5.9333,kg
+U059,main,plain_yogurt,leading_brand,es-01914,8410500001360,it,B,it-00317,Simpl yogurt Bianco intero 150 g,8012666044382,valid_gtin,,yes,yes,2.0667,kg
+U059,main,plain_yogurt,leading_brand,es-01914,8410500001360,it,C,it-00278,Polenghi Lombardo Yogurt Intero Cremoso Bianco 2 x 125 g,8030705004937,valid_gtin,,,yes,3.16,kg
+U059,main,plain_yogurt,leading_brand,es-01914,8410500001360,it,D,it-00314,"DANONE Skyr, Yogurt ispirato all'Islanda, 0% grassi,Cremoso,Ricco in Proteine, Pesca&Albicocca, 150g",8001630012335,valid_gtin,,,,5.9333,kg
+U059,main,plain_yogurt,leading_brand,es-01914,8410500001360,it,E,it-00298,Simpl yogurt Bianco magro 500 g,8012666051144,valid_gtin,,yes,yes,1.78,kg
+U060,main,plain_yogurt,leading_brand,es-01914,8410500001360,ro,A,ro-00623,Iaurt Natural 8 X125G Cremosso,,missing,,,yes,3.52,kg
+U060,main,plain_yogurt,leading_brand,es-01914,8410500001360,ro,B,ro-00710,Iaurt Natur Stil Grecesc Cu Proteine 4%Gr 150G Danone,,missing,,,,7.4653,kg
+U060,main,plain_yogurt,leading_brand,es-01914,8410500001360,ro,C,ro-00646,Iaurt Natural 125G Cremosso,,missing,,,yes,4.0232,kg
+U060,main,plain_yogurt,leading_brand,es-01914,8410500001360,ro,D,ro-00629,Iaurt Natural 4%Grasime 125G Olympus,,missing,,,yes,2.976,kg
+U060,main,plain_yogurt,leading_brand,es-01914,8410500001360,ro,E,ro-00662,Iaurt Natur 3%Grasime 8X140G Covalact,,missing,,,yes,1.9929,kg
+U061,main,butter,own_brand,es-01532,8431876275742,fr,A,fr-00242,Beurre  tendre doux  ELLE & VIRE,3451790988677,valid_gtin,,,yes,14.2,kg
+U061,main,butter,own_brand,es-01532,8431876275742,fr,B,fr-00241,Beurre Doux Moulé  PAYSAN BRETON,3412290015980,valid_gtin,,,yes,15.2,kg
+U061,main,butter,own_brand,es-01532,8431876275742,fr,C,fr-00240,Beurre Gastronomique Doux 82% MG PRESIDENT,3155251205500,valid_gtin,,,yes,13.16,kg
+U061,main,butter,own_brand,es-01532,8431876275742,fr,D,fr-00239,Beurre gastronomique doux CARREFOUR CLASSIC',3270190020288,valid_gtin,,yes,yes,12.68,kg
+U061,main,butter,own_brand,es-01532,8431876275742,fr,E,fr-00245,Beurre d’Isigny de baratte doux AOP REFLETS DE FRANCE,3245390221698,valid_gtin,,yes,yes,15.28,kg
+U062,main,butter,own_brand,es-01532,8431876275742,it,A,it-00433,Latteria Soresina Burro Soresina 250 g,8004673220149,valid_gtin,,,yes,9.4,kg
+U062,main,butter,own_brand,es-01532,8431876275742,it,B,it-00431,Terre d'Italia Burro tradizionale del Piemonte 250 g,8012666503353,valid_gtin,,yes,yes,15.16,kg
+U062,main,butter,own_brand,es-01532,8431876275742,it,C,it-00430,Optimus Burro 250 g,8001750202012,valid_gtin,,,yes,13.16,kg
+U062,main,butter,own_brand,es-01532,8431876275742,it,D,it-00454,Carrefour Original Burro da Panna da centrifuga 250 g,8012666071395,valid_gtin,,yes,yes,14.36,kg
+U062,main,butter,own_brand,es-01532,8431876275742,it,E,it-00439,Latteria Sociale Cooperativa Chiuro Burro Valtellina 250 g,8008719000061,valid_gtin,,,yes,15.96,kg
+U063,main,butter,own_brand,es-01532,8431876275742,ro,A,ro-00717,President Unt Nesarat 82% Grasime 250 G,,missing,,,yes,12.8612,kg
+U063,main,butter,own_brand,es-01532,8431876275742,ro,B,ro-00721,Unt Lighter Nesarat 60% Grasime 200G Lurpak,,missing,,,yes,10.085,kg
+U063,main,butter,own_brand,es-01532,8431876275742,ro,C,ro-00718,Elle And Vire Unt Gourmet Nesarat 82% Grasime 250 G,,missing,,,yes,13.3848,kg
+U063,main,butter,own_brand,es-01532,8431876275742,ro,D,ro-00716,President Unt Nesarat 82% Grasime 200 G,,missing,,,yes,13.6465,kg
+U063,main,butter,own_brand,es-01532,8431876275742,ro,E,ro-00715,Lurpak Unt Nesarat 200 G,,missing,,,yes,13.366,kg
+U064,main,butter,leading_brand,es-01782,3228023950301,fr,A,fr-00240,Beurre Gastronomique Doux 82% MG PRESIDENT,3155251205500,valid_gtin,,,yes,13.16,kg
+U064,main,butter,leading_brand,es-01782,3228023950301,fr,B,fr-00241,Beurre Doux Moulé  PAYSAN BRETON,3412290015980,valid_gtin,,,yes,15.2,kg
+U064,main,butter,leading_brand,es-01782,3228023950301,fr,C,fr-00247,Beurre Gastronomique Doux 82% MG PRESIDENT,3228020215090,valid_gtin,,,yes,15.4,kg
+U064,main,butter,leading_brand,es-01782,3228023950301,fr,D,fr-00239,Beurre gastronomique doux CARREFOUR CLASSIC',3270190020288,valid_gtin,,yes,yes,12.68,kg
+U064,main,butter,leading_brand,es-01782,3228023950301,fr,E,fr-00246,Beurre Gastronomique Doux 82% MG PRESIDENT,3228020481150,valid_gtin,,,yes,16.88,kg
+U065,main,butter,leading_brand,es-01782,3228023950301,it,A,it-00430,Optimus Burro 250 g,8001750202012,valid_gtin,,,yes,13.16,kg
+U065,main,butter,leading_brand,es-01782,3228023950301,it,B,it-00431,Terre d'Italia Burro tradizionale del Piemonte 250 g,8012666503353,valid_gtin,,yes,yes,15.16,kg
+U065,main,butter,leading_brand,es-01782,3228023950301,it,C,it-00439,Latteria Sociale Cooperativa Chiuro Burro Valtellina 250 g,8008719000061,valid_gtin,,,yes,15.96,kg
+U065,main,butter,leading_brand,es-01782,3228023950301,it,D,it-00445,DallaTorre la Montanara Burro di centrifuga da Latte fresco 250 g,8001913000172,valid_gtin,,,yes,14.36,kg
+U065,main,butter,leading_brand,es-01782,3228023950301,it,E,it-00433,Latteria Soresina Burro Soresina 250 g,8004673220149,valid_gtin,,,yes,9.4,kg
+U066,main,butter,leading_brand,es-01782,3228023950301,ro,A,ro-00718,Elle And Vire Unt Gourmet Nesarat 82% Grasime 250 G,,missing,,,yes,13.3848,kg
+U066,main,butter,leading_brand,es-01782,3228023950301,ro,B,ro-00716,President Unt Nesarat 82% Grasime 200 G,,missing,,,yes,13.6465,kg
+U066,main,butter,leading_brand,es-01782,3228023950301,ro,C,ro-00721,Unt Lighter Nesarat 60% Grasime 200G Lurpak,,missing,,,yes,10.085,kg
+U066,main,butter,leading_brand,es-01782,3228023950301,ro,D,ro-00719,President Unt Nesarat 82% Grasime 100 G,,missing,,,yes,15.871,kg
+U066,main,butter,leading_brand,es-01782,3228023950301,ro,E,ro-00717,President Unt Nesarat 82% Grasime 250 G,,missing,,,yes,12.8612,kg
+U067,main,corn_flakes,own_brand,es-02562,8431876144451,fr,A,fr-00249,Corn Flakes Bio En Vrac 500g VRACBIO,9638159074538,valid_gtin,,,,13.68,kg
+U067,main,corn_flakes,own_brand,es-02562,8431876144451,fr,B,fr-00248,Céréales Corn Flakes Original CARREFOUR CLASSIC',3560071016074,valid_gtin,,yes,yes,5.56,kg
+U067,main,corn_flakes,own_brand,es-02562,8431876144451,fr,C,fr-00253,Corn Flakes Bio En Vrac 1 Kg VRACBIO,4721466872166,valid_gtin,,,,11.44,kg
+U067,main,corn_flakes,own_brand,es-02562,8431876144451,fr,D,fr-00255,Barnhouse 136220 Céréales Pour Petit-déjeuner 375 G Corn Flakes BARNHOUSE,4021234402336,valid_gtin,,,yes,13.0667,kg
+U067,main,corn_flakes,own_brand,es-02562,8431876144451,fr,E,fr-00250,Corn Flakes Bio En Vrac 250g VRACBIO,9506347840428,valid_gtin,,,,16.32,kg
+U068,main,corn_flakes,own_brand,es-02562,8431876144451,it,A,it-00463,Carrefour Bio Fiocchi di Mais e grano saraceno 200 g,8012666070336,valid_gtin,,yes,,8.95,kg
+U068,main,corn_flakes,own_brand,es-02562,8431876144451,it,B,it-00466,GO FREE Corn Flakes Fiocchi di mais senza glutine 375 g,5900020023797,valid_gtin,,,yes,6.5333,kg
+U068,main,corn_flakes,own_brand,es-02562,8431876144451,it,C,it-00465,Carrefour Bio Corn Flakes Fiocchi tostati a base di mais 300 g,8012666039357,valid_gtin,,yes,,5.1667,kg
+U068,main,corn_flakes,own_brand,es-02562,8431876144451,it,D,it-00464,Carrefour Bio Fiocchi di Mais con Quinoa bianca 200 g,8012666049110,valid_gtin,,yes,,9.95,kg
+U069,main,corn_flakes,own_brand,es-02562,8431876144451,ro,A,ro-00728,Fulgi De Porumb Carrefour Bio 500G,,missing,,yes,,4.894,kg
+U069,main,corn_flakes,own_brand,es-02562,8431876144451,ro,B,ro-00725,Fulgi De Porumb 1Kg Carrefour Classic,,missing,,yes,yes,2.0544,kg
+U069,main,corn_flakes,own_brand,es-02562,8431876144451,ro,C,ro-00723,Fulgi De Porumb Rumeniti In Cuptor Carrefour 500G,,missing,,yes,yes,2.1648,kg
+U069,main,corn_flakes,own_brand,es-02562,8431876144451,ro,D,ro-00739,Fulgi De Porumb Cu Zahar 375G Carrefour,,missing,,yes,yes,4.4816,kg
+U069,main,corn_flakes,own_brand,es-02562,8431876144451,ro,E,ro-00730,Fulgi De Porumb Rommac 250 G,,missing,,,yes,4.5536,kg
+U070,main,corn_flakes,leading_brand,es-03083,8422584013146,fr,A,fr-00249,Corn Flakes Bio En Vrac 500g VRACBIO,9638159074538,valid_gtin,,,,13.68,kg
+U070,main,corn_flakes,leading_brand,es-03083,8422584013146,fr,B,fr-00250,Corn Flakes Bio En Vrac 250g VRACBIO,9506347840428,valid_gtin,,,,16.32,kg
+U070,main,corn_flakes,leading_brand,es-03083,8422584013146,fr,C,fr-00255,Barnhouse 136220 Céréales Pour Petit-déjeuner 375 G Corn Flakes BARNHOUSE,4021234402336,valid_gtin,,,yes,13.0667,kg
+U070,main,corn_flakes,leading_brand,es-03083,8422584013146,fr,D,fr-00248,Céréales Corn Flakes Original CARREFOUR CLASSIC',3560071016074,valid_gtin,,yes,yes,5.56,kg
+U070,main,corn_flakes,leading_brand,es-03083,8422584013146,fr,E,fr-00253,Corn Flakes Bio En Vrac 1 Kg VRACBIO,4721466872166,valid_gtin,,,,11.44,kg
+U071,main,corn_flakes,leading_brand,es-03083,8422584013146,it,A,it-00464,Carrefour Bio Fiocchi di Mais con Quinoa bianca 200 g,8012666049110,valid_gtin,,yes,,9.95,kg
+U071,main,corn_flakes,leading_brand,es-03083,8422584013146,it,B,it-00463,Carrefour Bio Fiocchi di Mais e grano saraceno 200 g,8012666070336,valid_gtin,,yes,,8.95,kg
+U071,main,corn_flakes,leading_brand,es-03083,8422584013146,it,C,it-00466,GO FREE Corn Flakes Fiocchi di mais senza glutine 375 g,5900020023797,valid_gtin,,,yes,6.5333,kg
+U071,main,corn_flakes,leading_brand,es-03083,8422584013146,it,D,it-00465,Carrefour Bio Corn Flakes Fiocchi tostati a base di mais 300 g,8012666039357,valid_gtin,,yes,,5.1667,kg
+U072,main,corn_flakes,leading_brand,es-03083,8422584013146,ro,A,ro-00736,Fulgi De Porumb Fara Adaos De Zahar Solaris 250G,,missing,,,yes,7.844,kg
+U072,main,corn_flakes,leading_brand,es-03083,8422584013146,ro,B,ro-00730,Fulgi De Porumb Rommac 250 G,,missing,,,yes,4.5536,kg
+U072,main,corn_flakes,leading_brand,es-03083,8422584013146,ro,C,ro-00739,Fulgi De Porumb Cu Zahar 375G Carrefour,,missing,,yes,yes,4.4816,kg
+U072,main,corn_flakes,leading_brand,es-03083,8422584013146,ro,D,ro-00725,Fulgi De Porumb 1Kg Carrefour Classic,,missing,,yes,yes,2.0544,kg
+U072,main,corn_flakes,leading_brand,es-03083,8422584013146,ro,E,ro-00738,"Corn Flakes, Fulgi De Porumb Fara Gluten X 250 G",,missing,,,yes,10.0872,kg
+U073,main,mineral_water,own_brand,es-04973,8431876306941,fr,A,fr-00261,Eau Minérale Naturelle Plate VOLVIC,3057640257858,valid_gtin,,,yes,0.4667,l
+U073,main,mineral_water,own_brand,es-04973,8431876306941,fr,B,fr-00257,Eau de Source Plate CARREFOUR CLASSIC',3270190114123,valid_gtin,,yes,yes,0.2333,l
+U073,main,mineral_water,own_brand,es-04973,8431876306941,fr,C,fr-00260,Eau Minérale Naturelle Plate CONTREX,7613035866393,valid_gtin,,,yes,0.5133,l
+U073,main,mineral_water,own_brand,es-04973,8431876306941,fr,D,fr-00258,Eau Minérale Naturelle Plate CARREFOUR CLASSIC',3245414228900,valid_gtin,,yes,yes,0.3133,l
+U073,main,mineral_water,own_brand,es-04973,8431876306941,fr,E,fr-00256,Eau de Source Plate CRISTALINE,3274080001005,valid_gtin,,,yes,0.1667,l
+U074,main,mineral_water,own_brand,es-04973,8431876306941,it,A,it-00467,"Uliveto 6 x 1,5 L",8008490000182,valid_gtin,,,yes,0.42,l
+U074,main,mineral_water,own_brand,es-04973,8431876306941,it,B,it-00471,"Ferrarelle 6 x 1,5 L",8006290311248,valid_gtin,,,yes,0.34,l
+U074,main,mineral_water,own_brand,es-04973,8431876306941,it,C,it-00488,"Ferrarelle Maxima 6 x 1,5 L",8006290805150,valid_gtin,,,yes,0.3733,l
+U074,main,mineral_water,own_brand,es-04973,8431876306941,it,D,it-00468,"Carrefour Classic Frizzante Acqua Minerale Naturale Monviso 6 x 1,5 L",8012666072101,valid_gtin,,yes,,0.24,l
+U074,main,mineral_water,own_brand,es-04973,8431876306941,it,E,it-00470,"Carrefour Classic Leggermente Frizzante Acqua Minerale Naturale Monviso 6 x 1,5 L",8012666072163,valid_gtin,,yes,,0.24,l
+U075,main,mineral_water,own_brand,es-04973,8431876306941,ro,A,ro-00939,"Apa Minerala Naturala Plata, Vittel 1.5 L",,missing,,,yes,1.1453,l
+U075,main,mineral_water,own_brand,es-04973,8431876306941,ro,B,ro-00853,Apa Minerala Naturala Plata Aqua Carpatica 1.5L,,missing,,,yes,0.5097,l
+U075,main,mineral_water,own_brand,es-04973,8431876306941,ro,C,ro-00807,Apa Minerala Plata Carpatina 2L,,missing,,,yes,0.2515,l
+U075,main,mineral_water,own_brand,es-04973,8431876306941,ro,D,ro-00747,"Apa Minerala Forte Aqua Carpatica 1,5 L",,missing,,,yes,0.4973,l
+U075,main,mineral_water,own_brand,es-04973,8431876306941,ro,E,ro-00753,Apa De Izvor Carbogazificata Simpl 2L,,missing,,yes,,0.1393,l
+U076,main,mineral_water,leading_brand,es-05075,3068320048604,fr,A,fr-00264,Eau Minérale Naturelle Plate EVIAN,3068320120263,valid_gtin,,,yes,0.4867,l
+U076,main,mineral_water,leading_brand,es-05075,3068320048604,fr,B,fr-00275,Eau Minérale Naturelle Plate EVIAN,3068320124544,valid_gtin,,,yes,1.0167,l
+U076,main,mineral_water,leading_brand,es-05075,3068320048604,fr,C,fr-00256,Eau de Source Plate CRISTALINE,3274080001005,valid_gtin,,,yes,0.1667,l
+U076,main,mineral_water,leading_brand,es-05075,3068320048604,fr,D,fr-00260,Eau Minérale Naturelle Plate CONTREX,7613035866393,valid_gtin,,,yes,0.5133,l
+U076,main,mineral_water,leading_brand,es-05075,3068320048604,fr,E,fr-00257,Eau de Source Plate CARREFOUR CLASSIC',3270190114123,valid_gtin,,yes,yes,0.2333,l
+U077,main,mineral_water,leading_brand,es-05075,3068320048604,it,A,it-00468,"Carrefour Classic Frizzante Acqua Minerale Naturale Monviso 6 x 1,5 L",8012666072101,valid_gtin,,yes,,0.24,l
+U077,main,mineral_water,leading_brand,es-05075,3068320048604,it,B,it-00488,"Ferrarelle Maxima 6 x 1,5 L",8006290805150,valid_gtin,,,yes,0.3733,l
+U077,main,mineral_water,leading_brand,es-05075,3068320048604,it,C,it-00467,"Uliveto 6 x 1,5 L",8008490000182,valid_gtin,,,yes,0.42,l
+U077,main,mineral_water,leading_brand,es-05075,3068320048604,it,D,it-00471,"Ferrarelle 6 x 1,5 L",8006290311248,valid_gtin,,,yes,0.34,l
+U077,main,mineral_water,leading_brand,es-05075,3068320048604,it,E,it-00475,"Uliveto 6 x 0,5 L",8008490991015,valid_gtin,,,yes,0.76,l
+U078,main,mineral_water,leading_brand,es-05075,3068320048604,ro,A,ro-00950,Apa Minerala Evian 500 Ml,,missing,,,yes,2.262,l
+U078,main,mineral_water,leading_brand,es-05075,3068320048604,ro,B,ro-00807,Apa Minerala Plata Carpatina 2L,,missing,,,yes,0.2515,l
+U078,main,mineral_water,leading_brand,es-05075,3068320048604,ro,C,ro-00944,"Apa Minerala Plata,Evian 0.75 L",,missing,,,yes,2.166,l
+U078,main,mineral_water,leading_brand,es-05075,3068320048604,ro,D,ro-00762,"Apa Minerala Plata,Evian 0.75 L, Al 2-lea -50%",,missing,,,yes,3.2503,l
+U078,main,mineral_water,leading_brand,es-05075,3068320048604,ro,E,ro-00753,Apa De Izvor Carbogazificata Simpl 2L,,missing,,yes,,0.1393,l
+U079,main,chicken_breast,own_brand,es-05714,2908918000007,fr,A,fr-00288,Filets de Poulet SIMPL',3560070343607,valid_gtin,,yes,yes,12.92,kg
+U079,main,chicken_breast,own_brand,es-05714,2908918000007,fr,B,fr-00292,Filets de Poulet Blanc Fermier Label Rouge CARREFOUR,3270190874577,valid_gtin,,yes,,26.9677,kg
+U079,main,chicken_breast,own_brand,es-05714,2908918000007,fr,C,fr-00291,"Blanc de Poulet doré au four, 100% filets et qualité supérieure CARREFOUR",3270190203414,valid_gtin,,yes,yes,14.25,kg
+U079,main,chicken_breast,own_brand,es-05714,2908918000007,fr,D,fr-00287,Filets de Poulet Blanc LE GAULOIS,3266980891015,valid_gtin,,,yes,21.6667,kg
+U079,main,chicken_breast,own_brand,es-05714,2908918000007,fr,E,fr-00289,Filets de Poulet Jaune LE GAULOIS,3266980891411,valid_gtin,,,yes,21.8333,kg
+U080,main,chicken_breast,own_brand,es-05714,2908918000007,it,A,it-00513,Citterio Sofficette Petto di Pollo al Forno 60 g,0000080457510,valid_gtin,,,yes,28.1667,kg
+U080,main,chicken_breast,own_brand,es-05714,2908918000007,it,B,it-00506,Petto di Pollo 1000 g,8008110556280,valid_gtin,,,yes,10.99,kg
+U080,main,chicken_breast,own_brand,es-05714,2908918000007,it,C,it-00516,Rovagnati Snello Petto di Pollo al forno 100 g,8007141516829,valid_gtin,,,yes,34.9,kg
+U080,main,chicken_breast,own_brand,es-05714,2908918000007,it,D,it-00514,Gardani Petto di Pollo al Forno 100 g,8031905014535,valid_gtin,,,yes,36.9,kg
+U080,main,chicken_breast,own_brand,es-05714,2908918000007,it,E,it-00504,Simpl Petto di Pollo al Forno 150 g,8012666063161,valid_gtin,,yes,yes,13.9333,kg
+U081,main,chicken_breast,own_brand,es-05714,2908918000007,ro,A,ro-01308,Piept pui dezosat feliat Carrefour La Piata 400G,,missing,,yes,yes,6.538,kg
+U081,main,chicken_breast,own_brand,es-05714,2908918000007,ro,B,ro-01316,Feliute Din Piept De Pui Dezosat Fara Piele 550G Bravito,,missing,,,yes,9.8907,kg
+U081,main,chicken_breast,own_brand,es-05714,2908918000007,ro,C,ro-01321,Piept Pui Feliat Carrefour Extra 400G,,missing,,yes,yes,9.3422,kg
+U081,main,chicken_breast,own_brand,es-05714,2908918000007,ro,D,ro-01310,Muschiulet Piept Pui Carrefour La Piata 500G,,missing,,yes,yes,5.795,kg
+U081,main,chicken_breast,own_brand,es-05714,2908918000007,ro,E,ro-00741,File Din Piept De Pui In Crusta Cu Fulgi De Porumb 500G Carrefour Classic,,missing,,yes,yes,8.9168,kg
+U082,main,chicken_breast,own_brand_alt,es-05583,2976929000002,fr,A,fr-00288,Filets de Poulet SIMPL',3560070343607,valid_gtin,,yes,yes,12.92,kg
+U082,main,chicken_breast,own_brand_alt,es-05583,2976929000002,fr,B,fr-00289,Filets de Poulet Jaune LE GAULOIS,3266980891411,valid_gtin,,,yes,21.8333,kg
+U082,main,chicken_breast,own_brand_alt,es-05583,2976929000002,fr,C,fr-00287,Filets de Poulet Blanc LE GAULOIS,3266980891015,valid_gtin,,,yes,21.6667,kg
+U082,main,chicken_breast,own_brand_alt,es-05583,2976929000002,fr,D,fr-00291,"Blanc de Poulet doré au four, 100% filets et qualité supérieure CARREFOUR",3270190203414,valid_gtin,,yes,yes,14.25,kg
+U082,main,chicken_breast,own_brand_alt,es-05583,2976929000002,fr,E,fr-00292,Filets de Poulet Blanc Fermier Label Rouge CARREFOUR,3270190874577,valid_gtin,,yes,,26.9677,kg
+U083,main,chicken_breast,own_brand_alt,es-05583,2976929000002,it,A,it-00504,Simpl Petto di Pollo al Forno 150 g,8012666063161,valid_gtin,,yes,yes,13.9333,kg
+U083,main,chicken_breast,own_brand_alt,es-05583,2976929000002,it,B,it-00516,Rovagnati Snello Petto di Pollo al forno 100 g,8007141516829,valid_gtin,,,yes,34.9,kg
+U083,main,chicken_breast,own_brand_alt,es-05583,2976929000002,it,C,it-00513,Citterio Sofficette Petto di Pollo al Forno 60 g,0000080457510,valid_gtin,,,yes,28.1667,kg
+U083,main,chicken_breast,own_brand_alt,es-05583,2976929000002,it,D,it-00506,Petto di Pollo 1000 g,8008110556280,valid_gtin,,,yes,10.99,kg
+U083,main,chicken_breast,own_brand_alt,es-05583,2976929000002,it,E,it-00514,Gardani Petto di Pollo al Forno 100 g,8031905014535,valid_gtin,,,yes,36.9,kg
+U084,main,chicken_breast,own_brand_alt,es-05583,2976929000002,ro,A,ro-01321,Piept Pui Feliat Carrefour Extra 400G,,missing,,yes,yes,9.3422,kg
+U084,main,chicken_breast,own_brand_alt,es-05583,2976929000002,ro,B,ro-00741,File Din Piept De Pui In Crusta Cu Fulgi De Porumb 500G Carrefour Classic,,missing,,yes,yes,8.9168,kg
+U084,main,chicken_breast,own_brand_alt,es-05583,2976929000002,ro,C,ro-01316,Feliute Din Piept De Pui Dezosat Fara Piele 550G Bravito,,missing,,,yes,9.8907,kg
+U084,main,chicken_breast,own_brand_alt,es-05583,2976929000002,ro,D,ro-01310,Muschiulet Piept Pui Carrefour La Piata 500G,,missing,,yes,yes,5.795,kg
+U084,main,chicken_breast,own_brand_alt,es-05583,2976929000002,ro,E,ro-01308,Piept pui dezosat feliat Carrefour La Piata 400G,,missing,,yes,yes,6.538,kg
+U085,main,tomato,own_brand,es-05898,2999794000007,fr,A,fr-00301,Tomate Allongée à la pièce,3000000040799,valid_gtin,,,yes,5.9,kg
+U085,main,tomato,own_brand,es-05898,2999794000007,fr,B,fr-00299,Tomates cerises allongées SIMPL,3276558775128,valid_gtin,,yes,,3.96,kg
+U085,main,tomato,own_brand,es-05898,2999794000007,fr,C,fr-00303,Tomates Cerises Mélangées CARREFOUR LE MARCHE,3276558824987,valid_gtin,,yes,,11.4,kg
+U085,main,tomato,own_brand,es-05898,2999794000007,fr,D,fr-00302,Tomates côtelées mélangées vrac,3276555851580,valid_gtin,,,yes,7.99,kg
+U085,main,tomato,own_brand,es-05898,2999794000007,fr,E,fr-00298,Tomates rondes en grappe vrac,3276552413026,valid_gtin,,,yes,5.99,kg
+U086,main,tomato,own_brand,es-05898,2999794000007,it,A,it-00533,Pomodoro Datterino 250 gr.,8001625507396,valid_gtin,,yes,,9.52,kg
+U086,main,tomato,own_brand,es-05898,2999794000007,it,B,it-00544,Pomodori Ciliegino Senza Nichel 300 g,8028002038359,valid_gtin,,,,11.2667,kg
+U086,main,tomato,own_brand,es-05898,2999794000007,it,C,it-00536,Pomodoro Piccadilly 500 gr.,8057733850084,valid_gtin,,yes,,7.76,kg
+U086,main,tomato,own_brand,es-05898,2999794000007,it,D,it-00535,POMODORO CILIEGINO 500 gr,8050762581592,valid_gtin,,,,7.76,kg
+U086,main,tomato,own_brand,es-05898,2999794000007,it,E,it-00542,Pomodoro Kamarino 250 g,8058368090029,valid_gtin,,,yes,10.72,kg
+U087,main,tomato,own_brand,es-05898,2999794000007,ro,A,ro-01385,Rosii Cocktail Romania Carrefour La Piata 500G,,missing,,yes,,6.3522,kg
+U087,main,tomato,own_brand,es-05898,2999794000007,ro,B,ro-01403,Rosii Pasate 700G Drag De Romania,,missing,,,yes,2.1871,kg
+U087,main,tomato,own_brand,es-05898,2999794000007,ro,C,ro-01397,"Rosii Cherry Cocktail, Carrefour Bio 500G, Calitatea I, Calibru 30Mm+",,missing,,yes,,8.5954,kg
+U087,main,tomato,own_brand,es-05898,2999794000007,ro,D,ro-01469,Rosii Pasate Rustic 2X350G Cirio,,missing,,,yes,5.8724,kg
+U087,main,tomato,own_brand,es-05898,2999794000007,ro,E,ro-01449,Rosii Pasate 12/500G Giana,,missing,,,yes,2.5012,kg
+U088,main,tomato,own_brand_alt,es-05895,2957430000002,fr,A,fr-00298,Tomates rondes en grappe vrac,3276552413026,valid_gtin,,,yes,5.99,kg
+U088,main,tomato,own_brand_alt,es-05895,2957430000002,fr,B,fr-00301,Tomate Allongée à la pièce,3000000040799,valid_gtin,,,yes,5.9,kg
+U088,main,tomato,own_brand_alt,es-05895,2957430000002,fr,C,fr-00303,Tomates Cerises Mélangées CARREFOUR LE MARCHE,3276558824987,valid_gtin,,yes,,11.4,kg
+U088,main,tomato,own_brand_alt,es-05895,2957430000002,fr,D,fr-00302,Tomates côtelées mélangées vrac,3276555851580,valid_gtin,,,yes,7.99,kg
+U088,main,tomato,own_brand_alt,es-05895,2957430000002,fr,E,fr-00299,Tomates cerises allongées SIMPL,3276558775128,valid_gtin,,yes,,3.96,kg
+U089,main,tomato,own_brand_alt,es-05895,2957430000002,it,A,it-00542,Pomodoro Kamarino 250 g,8058368090029,valid_gtin,,,yes,10.72,kg
+U089,main,tomato,own_brand_alt,es-05895,2957430000002,it,B,it-00535,POMODORO CILIEGINO 500 gr,8050762581592,valid_gtin,,,,7.76,kg
+U089,main,tomato,own_brand_alt,es-05895,2957430000002,it,C,it-00536,Pomodoro Piccadilly 500 gr.,8057733850084,valid_gtin,,yes,,7.76,kg
+U089,main,tomato,own_brand_alt,es-05895,2957430000002,it,D,it-00544,Pomodori Ciliegino Senza Nichel 300 g,8028002038359,valid_gtin,,,,11.2667,kg
+U089,main,tomato,own_brand_alt,es-05895,2957430000002,it,E,it-00533,Pomodoro Datterino 250 gr.,8001625507396,valid_gtin,,yes,,9.52,kg
+U090,main,tomato,own_brand_alt,es-05895,2957430000002,ro,A,ro-01469,Rosii Pasate Rustic 2X350G Cirio,,missing,,,yes,5.8724,kg
+U090,main,tomato,own_brand_alt,es-05895,2957430000002,ro,B,ro-01397,"Rosii Cherry Cocktail, Carrefour Bio 500G, Calitatea I, Calibru 30Mm+",,missing,,yes,,8.5954,kg
+U090,main,tomato,own_brand_alt,es-05895,2957430000002,ro,C,ro-01385,Rosii Cocktail Romania Carrefour La Piata 500G,,missing,,yes,,6.3522,kg
+U090,main,tomato,own_brand_alt,es-05895,2957430000002,ro,D,ro-01449,Rosii Pasate 12/500G Giana,,missing,,,yes,2.5012,kg
+U090,main,tomato,own_brand_alt,es-05895,2957430000002,ro,E,ro-01403,Rosii Pasate 700G Drag De Romania,,missing,,,yes,2.1871,kg
+U091,main,potato,own_brand,es-05902,2998188000005,fr,A,fr-00366,Pommes de Terre Persillées CARREFOUR ORIGINAL,3245412733673,valid_gtin,,yes,yes,7.5667,kg
+U091,main,potato,own_brand,es-05902,2998188000005,fr,B,fr-00368,Pommes de Terre Ratte REFLETS DE FRANCE,3276555320314,valid_gtin,,yes,yes,3.95,kg
+U091,main,potato,own_brand,es-05902,2998188000005,fr,C,fr-00364,Pommes de terre frites FILIERE QUALITE CARREFOUR,3523680497528,valid_gtin,,yes,yes,2.245,kg
+U091,main,potato,own_brand,es-05902,2998188000005,fr,D,fr-00363,Pommes de terre de conservation vrac,3276550072225,valid_gtin,,,yes,1.99,kg
+U091,main,potato,own_brand,es-05902,2998188000005,fr,E,fr-00361,Pommes de terre SIMPL,3523680497290,valid_gtin,,yes,yes,0.99,kg
+U092,main,potato,own_brand,es-05902,2998188000005,it,A,it-00553,Patate 4 kg,8033706320402,valid_gtin,,,yes,0.95,kg
+U092,main,potato,own_brand,es-05902,2998188000005,it,B,it-00547,"Terre d'Italia Patata di Bologna D.O.P. 1,5 kg",8012666506583,valid_gtin,,yes,yes,1.7,kg
+U092,main,potato,own_brand,es-05902,2998188000005,it,C,it-00554,Patate Residuo Zero 1 kg,8024409004119,valid_gtin,,,yes,2.69,kg
+U092,main,potato,own_brand,es-05902,2998188000005,it,D,it-00551,"Terre d'Italia Patata della Sila IGP 1,5 kg",8012666038848,valid_gtin,,yes,yes,2.32,kg
+U092,main,potato,own_brand,es-05902,2998188000005,it,E,it-00584,Pizzoli We Love Extrafini 750 g,8002411102245,valid_gtin,,,yes,3.72,kg
+U093,main,potato,own_brand,es-05902,2998188000005,ro,A,ro-02103,Cartofi Aromatizati 600G Carrefour Classic,,missing,,yes,yes,2.6638,kg
+U093,main,potato,own_brand,es-05902,2998188000005,ro,B,ro-02136,Cartofi Cu Sunca Si Branza 900G Carrefour,,missing,,yes,yes,5.9799,kg
+U093,main,potato,own_brand,es-05902,2998188000005,ro,C,ro-02125,"Cartofi Rondele, Carrefour Classic 1Kg",,missing,,yes,yes,2.0544,kg
+U093,main,potato,own_brand,es-05902,2998188000005,ro,D,ro-02135,Cartofi In Stil Taranesc Din Romania 1Kg Edenia,,missing,,,yes,2.2601,kg
+U093,main,potato,own_brand,es-05902,2998188000005,ro,E,ro-02084,Cartofi Albi 5Kg Carrefour La Piata,,missing,,yes,yes,0.8221,kg
+U094,main,potato,own_brand_alt,es-05945,8431876372946,fr,A,fr-00364,Pommes de terre frites FILIERE QUALITE CARREFOUR,3523680497528,valid_gtin,,yes,yes,2.245,kg
+U094,main,potato,own_brand_alt,es-05945,8431876372946,fr,B,fr-00368,Pommes de Terre Ratte REFLETS DE FRANCE,3276555320314,valid_gtin,,yes,yes,3.95,kg
+U094,main,potato,own_brand_alt,es-05945,8431876372946,fr,C,fr-00369,Pommes de terre de consommation,3276558558431,valid_gtin,,,yes,2.245,kg
+U094,main,potato,own_brand_alt,es-05945,8431876372946,fr,D,fr-00361,Pommes de terre SIMPL,3523680497290,valid_gtin,,yes,yes,0.99,kg
+U094,main,potato,own_brand_alt,es-05945,8431876372946,fr,E,fr-00366,Pommes de Terre Persillées CARREFOUR ORIGINAL,3245412733673,valid_gtin,,yes,yes,7.5667,kg
+U095,main,potato,own_brand_alt,es-05945,8431876372946,it,A,it-00547,"Terre d'Italia Patata di Bologna D.O.P. 1,5 kg",8012666506583,valid_gtin,,yes,yes,1.7,kg
+U095,main,potato,own_brand_alt,es-05945,8431876372946,it,B,it-00549,"Selenella 1,5 kg",8030534100152,valid_gtin,,,yes,2.52,kg
+U095,main,potato,own_brand_alt,es-05945,8431876372946,it,C,it-00551,"Terre d'Italia Patata della Sila IGP 1,5 kg",8012666038848,valid_gtin,,yes,yes,2.32,kg
+U095,main,potato,own_brand_alt,es-05945,8431876372946,it,D,it-00553,Patate 4 kg,8033706320402,valid_gtin,,,yes,0.95,kg
+U095,main,potato,own_brand_alt,es-05945,8431876372946,it,E,it-00548,"Pizzoli iodì 1,5 kg",8002411501390,valid_gtin,,,yes,2.2533,kg
+U096,main,potato,own_brand_alt,es-05945,8431876372946,ro,A,ro-02139,Cartofi 7Mm 2.5Kg Fantasy,,missing,,,yes,3.9025,kg
+U096,main,potato,own_brand_alt,es-05945,8431876372946,ro,B,ro-02089,Cartofi Prajit Romania Filiera Calitatii Carrefour 2.5Kg,,missing,,yes,yes,0.9713,kg
+U096,main,potato,own_brand_alt,es-05945,8431876372946,ro,C,ro-02083,Cartofi Pentru Copt Carrefour La Piata 2.5Kg,,missing,,yes,yes,0.9713,kg
+U096,main,potato,own_brand_alt,es-05945,8431876372946,ro,D,ro-02081,Cartofi Prajit Carrefour La Piata 2.5Kg,,missing,,yes,yes,0.9713,kg
+U096,main,potato,own_brand_alt,es-05945,8431876372946,ro,E,ro-02084,Cartofi Albi 5Kg Carrefour La Piata,,missing,,yes,yes,0.8221,kg
+U097,main,apple,own_brand,es-06158,2957322000004,fr,A,fr-00379,Pomme Gala à la pièce,3000000091340,valid_gtin,,,yes,3.95,kg
+U097,main,apple,own_brand,es-06158,2957322000004,fr,B,fr-00374,Pomme Pink Lady à la pièce,3000000035542,valid_gtin,,,yes,3.95,kg
+U097,main,apple,own_brand,es-06158,2957322000004,fr,C,fr-00375,Pommes Gala agroécologie FILIERE QUALITE CARREFOUR,3276555394896,valid_gtin,,yes,,2.3267,kg
+U097,main,apple,own_brand,es-06158,2957322000004,fr,D,fr-00380,Pomme Granny Smith à la pièce,3276552248710,valid_gtin,,,yes,3.95,kg
+U097,main,apple,own_brand,es-06158,2957322000004,fr,E,fr-00377,Pommes golden FILIERE QUALITE CARREFOUR,3276558782515,valid_gtin,,yes,yes,2.5267,kg
+U098,main,apple,own_brand,es-06158,2957322000004,it,A,it-00597,Mele Giga 900 g,8008757474435,valid_gtin,,,yes,2.8667,kg
+U098,main,apple,own_brand,es-06158,2957322000004,it,B,it-00601,Carrefour il Mercato Mele Golden Delicious 2 kg,8012666054183,valid_gtin,,yes,yes,1.24,kg
+U098,main,apple,own_brand,es-06158,2957322000004,it,C,it-00602,Mele Fuji 1 kg Italia I categoria calibro 80-85/85-90,2429140000000,invalid_checksum,,,yes,2.58,kg
+U098,main,apple,own_brand,es-06158,2957322000004,it,D,it-00599,Mele Red Delicious FQC 1 kg Italia I categoria calibro 80-85/85-90,2014781000000,invalid_checksum,,yes,yes,2.38,kg
+U098,main,apple,own_brand,es-06158,2957322000004,it,E,it-00600,Mele golden FQC 1 kg Italia I categoria calibro 80-90,2130181000000,invalid_checksum,,yes,yes,2.58,kg
+U099,main,apple,own_brand,es-06158,2957322000004,ro,A,ro-01413,Mere Rosii Per Kg,,missing,,,,,
+U099,main,apple,own_brand,es-06158,2957322000004,ro,B,ro-01559,Mere Rosii Carrefour La Piata 1.5Kg,,missing,,yes,yes,0.8711,kg
+U099,main,apple,own_brand,es-06158,2957322000004,ro,C,ro-02174,"Mere Golden 1.5Kg, Calitatea I, Calibru 65Mm+",,missing,,,yes,0.8711,kg
+U099,main,apple,own_brand,es-06158,2957322000004,ro,D,ro-02170,Mere Golden Delicious Carrefour La Piata 1.5Kg,,missing,,yes,yes,0.8711,kg
+U099,main,apple,own_brand,es-06158,2957322000004,ro,E,ro-02178,Mere Red Topaz 4 Bucati Filiera Calitatii Carrefour,,missing,,yes,,0.4202,unit
+U100,main,apple,own_brand_alt,es-06127,2921818000007,fr,A,fr-00380,Pomme Granny Smith à la pièce,3276552248710,valid_gtin,,,yes,3.95,kg
+U100,main,apple,own_brand_alt,es-06127,2921818000007,fr,B,fr-00375,Pommes Gala agroécologie FILIERE QUALITE CARREFOUR,3276555394896,valid_gtin,,yes,,2.3267,kg
+U100,main,apple,own_brand_alt,es-06127,2921818000007,fr,C,fr-00379,Pomme Gala à la pièce,3000000091340,valid_gtin,,,yes,3.95,kg
+U100,main,apple,own_brand_alt,es-06127,2921818000007,fr,D,fr-00374,Pomme Pink Lady à la pièce,3000000035542,valid_gtin,,,yes,3.95,kg
+U100,main,apple,own_brand_alt,es-06127,2921818000007,fr,E,fr-00377,Pommes golden FILIERE QUALITE CARREFOUR,3276558782515,valid_gtin,,yes,yes,2.5267,kg
+U101,main,apple,own_brand_alt,es-06127,2921818000007,it,A,it-00601,Carrefour il Mercato Mele Golden Delicious 2 kg,8012666054183,valid_gtin,,yes,yes,1.24,kg
+U101,main,apple,own_brand_alt,es-06127,2921818000007,it,B,it-00600,Mele golden FQC 1 kg Italia I categoria calibro 80-90,2130181000000,invalid_checksum,,yes,yes,2.58,kg
+U101,main,apple,own_brand_alt,es-06127,2921818000007,it,C,it-00597,Mele Giga 900 g,8008757474435,valid_gtin,,,yes,2.8667,kg
+U101,main,apple,own_brand_alt,es-06127,2921818000007,it,D,it-00599,Mele Red Delicious FQC 1 kg Italia I categoria calibro 80-85/85-90,2014781000000,invalid_checksum,,yes,yes,2.38,kg
+U101,main,apple,own_brand_alt,es-06127,2921818000007,it,E,it-00602,Mele Fuji 1 kg Italia I categoria calibro 80-85/85-90,2429140000000,invalid_checksum,,,yes,2.58,kg
+U102,main,apple,own_brand_alt,es-06127,2921818000007,ro,A,ro-02174,"Mere Golden 1.5Kg, Calitatea I, Calibru 65Mm+",,missing,,,yes,0.8711,kg
+U102,main,apple,own_brand_alt,es-06127,2921818000007,ro,B,ro-02178,Mere Red Topaz 4 Bucati Filiera Calitatii Carrefour,,missing,,yes,,0.4202,unit
+U102,main,apple,own_brand_alt,es-06127,2921818000007,ro,C,ro-01559,Mere Rosii Carrefour La Piata 1.5Kg,,missing,,yes,yes,0.8711,kg
+U102,main,apple,own_brand_alt,es-06127,2921818000007,ro,D,ro-02170,Mere Golden Delicious Carrefour La Piata 1.5Kg,,missing,,yes,yes,0.8711,kg
+U102,main,apple,own_brand_alt,es-06127,2921818000007,ro,E,ro-01413,Mere Rosii Per Kg,,missing,,,,,
+U103,main,banana,own_brand,es-06115,2956027000005,fr,A,fr-00414,Bananes Cavendish vrac,3000000033272,valid_gtin,,,yes,1.99,kg
+U103,main,banana,own_brand,es-06115,2956027000005,fr,B,fr-00413,Bananes Max Havelaar CARREFOUR BIO,3523680438224,valid_gtin,,yes,,1.99,unit
+U104,main,banana,own_brand,es-06115,2956027000005,it,A,it-00618,Banane Chiquita Sfuse,2131100000000,invalid_checksum,,,,,
+U104,main,banana,own_brand,es-06115,2956027000005,it,B,it-00617,Banane,8445509171943,valid_gtin,,,,,
+U104,main,banana,own_brand,es-06115,2956027000005,it,C,it-00620,Banane Bio Vassoio,2856852000000,invalid_checksum,,,,,
+U104,main,banana,own_brand,es-06115,2956027000005,it,D,it-00619,Banane Chiquita Vassoio,2620404000000,internal_code,,,,,
+U105,main,banana,own_brand,es-06115,2956027000005,ro,A,ro-02355,Baby Banane Dole Per Bucata,,missing,,,,,
+U105,main,banana,own_brand,es-06115,2956027000005,ro,B,ro-02351,W Banane Vrac Per Bucata,,missing,,,,,
+U105,main,banana,own_brand,es-06115,2956027000005,ro,C,ro-02352,W Banane Bio Per Bucata,,missing,,,,,
+U106,main,banana,own_brand_alt,es-06114,2902266000009,fr,A,fr-00413,Bananes Max Havelaar CARREFOUR BIO,3523680438224,valid_gtin,,yes,,1.99,unit
+U106,main,banana,own_brand_alt,es-06114,2902266000009,fr,B,fr-00414,Bananes Cavendish vrac,3000000033272,valid_gtin,,,yes,1.99,kg
+U107,main,banana,own_brand_alt,es-06114,2902266000009,it,A,it-00619,Banane Chiquita Vassoio,2620404000000,internal_code,,,,,
+U107,main,banana,own_brand_alt,es-06114,2902266000009,it,B,it-00618,Banane Chiquita Sfuse,2131100000000,invalid_checksum,,,,,
+U107,main,banana,own_brand_alt,es-06114,2902266000009,it,C,it-00617,Banane,8445509171943,valid_gtin,,,,,
+U107,main,banana,own_brand_alt,es-06114,2902266000009,it,D,it-00620,Banane Bio Vassoio,2856852000000,invalid_checksum,,,,,
+U108,main,banana,own_brand_alt,es-06114,2902266000009,ro,A,ro-02351,W Banane Vrac Per Bucata,,missing,,,,,
+U108,main,banana,own_brand_alt,es-06114,2902266000009,ro,B,ro-02352,W Banane Bio Per Bucata,,missing,,,,,
+U108,main,banana,own_brand_alt,es-06114,2902266000009,ro,C,ro-02355,Baby Banane Dole Per Bucata,,missing,,,,,
+U109,main,eggs,own_brand,es-04968,8431876316384,fr,A,fr-00419,Œufs  de Plein Air Bio CARREFOUR BIO,3560071246167,valid_gtin,,yes,,0.484,unit
+U109,main,eggs,own_brand,es-04968,8431876316384,fr,B,fr-00420,Œufs plein air FILIERE QUALITE CARREFOUR,3560070967902,valid_gtin,,yes,,0.5067,unit
+U109,main,eggs,own_brand,es-04968,8431876316384,fr,C,fr-00423,Œufs de Plein Air COCORETTE,3273051220148,valid_gtin,,,,0.4817,unit
+U110,main,eggs,own_brand,es-04968,8431876316384,it,A,it-00626,le Naturelle 6 Uova Fresche da Allevamento a Terra da Galline Allevate Senza Uso Antibiotici* 330g,8002790086051,valid_gtin,,,yes,0.4983,unit
+U110,main,eggs,own_brand,es-04968,8431876316384,it,B,it-00623,Carrefour Classic Uova Fresche da Galline Allevate a Terra Categoria A Grandi x6,8012666035809,valid_gtin,,yes,yes,0.315,unit
+U110,main,eggs,own_brand,es-04968,8431876316384,it,C,it-00640,Coccodì Family 15 Uova Allevate a Terra ,8000745330037,valid_gtin,,,yes,0.266,unit
+U110,main,eggs,own_brand,es-04968,8431876316384,it,D,it-00625,Carrefour Classic Uova Fresche da Galline Allevate a Terra Categoria A Medie x6,8012666027002,valid_gtin,,yes,yes,0.2817,unit
+U110,main,eggs,own_brand,es-04968,8431876316384,it,E,it-00665,Carrefour Classic Uova Fresche da galline allevate a terra senza uso di antibiotici* Grandi x6,8012666071388,valid_gtin,,yes,yes,0.3817,unit
+U111,main,eggs,own_brand,es-04968,8431876316384,ro,A,ro-02514,Oua Marimea M 6 Bucati Cod 1 Agricola,,missing,,,yes,0.3007,unit
+U111,main,eggs,own_brand,es-04968,8431876316384,ro,B,ro-02510,"Oua Marimea M, Cod 2, Simpl, 10 Bucati",,missing,,yes,yes,0.2054,unit
+U111,main,eggs,own_brand,es-04968,8431876316384,ro,C,ro-02527,"Oua Albe Simpl Categoria M, Cod 2, 30 Bucati",,missing,,yes,yes,0.1869,unit
+U111,main,eggs,own_brand,es-04968,8431876316384,ro,D,ro-02500,"Oua Proaspete, M Filiera Calitatii Carrefour La Piata 10 Bucati",,missing,,yes,yes,0.2299,unit
+U111,main,eggs,own_brand,es-04968,8431876316384,ro,E,ro-02561,"Oua Marimea Xl, Cod 2 Sol, Carrefour, 6 Bucati",,missing,,yes,yes,0.31,unit
+U112,main,eggs,own_brand_alt,es-04962,8431876316360,fr,A,fr-00420,Œufs plein air FILIERE QUALITE CARREFOUR,3560070967902,valid_gtin,,yes,,0.5067,unit
+U112,main,eggs,own_brand_alt,es-04962,8431876316360,fr,B,fr-00419,Œufs  de Plein Air Bio CARREFOUR BIO,3560071246167,valid_gtin,,yes,,0.484,unit
+U112,main,eggs,own_brand_alt,es-04962,8431876316360,fr,C,fr-00423,Œufs de Plein Air COCORETTE,3273051220148,valid_gtin,,,,0.4817,unit
+U113,main,eggs,own_brand_alt,es-04962,8431876316360,it,A,it-00640,Coccodì Family 15 Uova Allevate a Terra ,8000745330037,valid_gtin,,,yes,0.266,unit
+U113,main,eggs,own_brand_alt,es-04962,8431876316360,it,B,it-00628,Ruspantovo 10 uova fresche Medie da galline allevate a Terra,8000745006994,valid_gtin,,,yes,0.289,unit
+U113,main,eggs,own_brand_alt,es-04962,8431876316360,it,C,it-00623,Carrefour Classic Uova Fresche da Galline Allevate a Terra Categoria A Grandi x6,8012666035809,valid_gtin,,yes,yes,0.315,unit
+U113,main,eggs,own_brand_alt,es-04962,8431876316360,it,D,it-00625,Carrefour Classic Uova Fresche da Galline Allevate a Terra Categoria A Medie x6,8012666027002,valid_gtin,,yes,yes,0.2817,unit
+U113,main,eggs,own_brand_alt,es-04962,8431876316360,it,E,it-00660,Carrefour Classic Uova Fresche da galline allevate a terra senza uso di antibiotici* Grandi x10,8012666071371,valid_gtin,,yes,yes,0.329,unit
+U114,main,eggs,own_brand_alt,es-04962,8431876316360,ro,A,ro-02527,"Oua Albe Simpl Categoria M, Cod 2, 30 Bucati",,missing,,yes,yes,0.1869,unit
+U114,main,eggs,own_brand_alt,es-04962,8431876316360,ro,B,ro-02500,"Oua Proaspete, M Filiera Calitatii Carrefour La Piata 10 Bucati",,missing,,yes,yes,0.2299,unit
+U114,main,eggs,own_brand_alt,es-04962,8431876316360,ro,C,ro-02498,Oua X10 M/L Free Range Toneli,,missing,,,yes,0.3176,unit
+U114,main,eggs,own_brand_alt,es-04962,8431876316360,ro,D,ro-02510,"Oua Marimea M, Cod 2, Simpl, 10 Bucati",,missing,,yes,yes,0.2054,unit
+U114,main,eggs,own_brand_alt,es-04962,8431876316360,ro,E,ro-02518,Oua Marimea L 10 Bucati Cod 2 Carrefour Classic,,missing,,yes,yes,0.2765,unit
+U115,main,sliced_bread,own_brand,es-04537,8431876344936,fr,A,fr-00427,Pain de mie Extra Moelleux nature CARREFOUR CLASSIC',3270190021070,valid_gtin,,yes,yes,2.2,kg
+U115,main,sliced_bread,own_brand,es-04537,8431876344936,fr,B,fr-00437,Pain de mie longue conservation nature CARREFOUR CLASSIC',3560071152208,valid_gtin,,yes,yes,3.6429,kg
+U115,main,sliced_bread,own_brand,es-04537,8431876344936,fr,C,fr-00430,Pain de Mie Nature Maxi Tranches CARREFOUR CLASSIC',3560071472726,valid_gtin,,yes,yes,2.5455,kg
+U115,main,sliced_bread,own_brand,es-04537,8431876344936,fr,D,fr-00432,Pain de mie extra moelleux longue conservation nature HARRYS,3228850006035,valid_gtin,,,yes,4.2,kg
+U115,main,sliced_bread,own_brand,es-04537,8431876344936,fr,E,fr-00425,Pain de mie nature sans croûte CARREFOUR CLASSIC',3560070433063,valid_gtin,,yes,,3.84,kg
+U116,main,sliced_bread,own_brand,es-04537,8431876344936,it,A,it-00722,"Carrefour Classic Pane per Hot Dog 4 x 62,5 g",8012666042784,valid_gtin,,yes,yes,4.36,kg
+U116,main,sliced_bread,own_brand,es-04537,8431876344936,it,B,it-00686,Mulino Bianco Pan Carrè Pane Ideale per Toast 24 fette 430g,8076809582162,valid_gtin,,,yes,3.2326,kg
+U116,main,sliced_bread,own_brand,es-04537,8431876344936,it,C,it-00688,Carrefour Classic Pan Carrè 330 g,8012666010141,valid_gtin,,yes,yes,2.2727,kg
+U116,main,sliced_bread,own_brand,es-04537,8431876344936,it,D,it-00725,Sapori & Piaceri Pane tipo Pugliese a fette 450 g,8029404008117,valid_gtin,,,yes,5.4444,kg
+U116,main,sliced_bread,own_brand,es-04537,8431876344936,it,E,it-00728,Stagnati Pan morbidi Sandwich Italiano 450 g,8032774401969,valid_gtin,,,yes,5.2222,kg
+U117,main,sliced_bread,own_brand,es-04537,8431876344936,ro,A,ro-02681,Paine Toast Seminte 600G Vel Pitar,,missing,,,,3.2683,kg
+U117,main,sliced_bread,own_brand,es-04537,8431876344936,ro,B,ro-02690,Toast Hipoglucidi 500G Dobrogea,,missing,,,,3.9594,kg
+U117,main,sliced_bread,own_brand,es-04537,8431876344936,ro,C,ro-02679,Paine Toast Clasic 600G Vel Pitar,,missing,,,yes,3.1125,kg
+U117,main,sliced_bread,own_brand,es-04537,8431876344936,ro,D,ro-02682,Paine Toast Cu Faina De Secara Carrefour Extra 600 G,,missing,,yes,,1.9597,kg
+U117,main,sliced_bread,own_brand,es-04537,8431876344936,ro,E,ro-02689,Toast Cu Graham Carrefour Extra 600G,,missing,,yes,,1.9597,kg
+U118,main,sliced_bread,leading_brand,es-04549,8412600019696,fr,A,fr-00430,Pain de Mie Nature Maxi Tranches CARREFOUR CLASSIC',3560071472726,valid_gtin,,yes,yes,2.5455,kg
+U118,main,sliced_bread,leading_brand,es-04549,8412600019696,fr,B,fr-00427,Pain de mie Extra Moelleux nature CARREFOUR CLASSIC',3270190021070,valid_gtin,,yes,yes,2.2,kg
+U118,main,sliced_bread,leading_brand,es-04549,8412600019696,fr,C,fr-00432,Pain de mie extra moelleux longue conservation nature HARRYS,3228850006035,valid_gtin,,,yes,4.2,kg
+U118,main,sliced_bread,leading_brand,es-04549,8412600019696,fr,D,fr-00437,Pain de mie longue conservation nature CARREFOUR CLASSIC',3560071152208,valid_gtin,,yes,yes,3.6429,kg
+U118,main,sliced_bread,leading_brand,es-04549,8412600019696,fr,E,fr-00429,Pain de mie extra moelleux nature sans sucres ajoutés sans additifs HARRYS,3228857000883,valid_gtin,,,,3.3,kg
+U119,main,sliced_bread,leading_brand,es-04549,8412600019696,it,A,it-00725,Sapori & Piaceri Pane tipo Pugliese a fette 450 g,8029404008117,valid_gtin,,,yes,5.4444,kg
+U119,main,sliced_bread,leading_brand,es-04549,8412600019696,it,B,it-00684,il Buon Pane il Pane Bauletto Bianco 400 g,8005221301358,valid_gtin,,,yes,2.375,kg
+U119,main,sliced_bread,leading_brand,es-04549,8412600019696,it,C,it-00686,Mulino Bianco Pan Carrè Pane Ideale per Toast 24 fette 430g,8076809582162,valid_gtin,,,yes,3.2326,kg
+U119,main,sliced_bread,leading_brand,es-04549,8412600019696,it,D,it-00688,Carrefour Classic Pan Carrè 330 g,8012666010141,valid_gtin,,yes,yes,2.2727,kg
+U119,main,sliced_bread,leading_brand,es-04549,8412600019696,it,E,it-00728,Stagnati Pan morbidi Sandwich Italiano 450 g,8032774401969,valid_gtin,,,yes,5.2222,kg
+U120,main,sliced_bread,leading_brand,es-04549,8412600019696,ro,A,ro-02690,Toast Hipoglucidi 500G Dobrogea,,missing,,,,3.9594,kg
+U120,main,sliced_bread,leading_brand,es-04549,8412600019696,ro,B,ro-02682,Paine Toast Cu Faina De Secara Carrefour Extra 600 G,,missing,,yes,,1.9597,kg
+U120,main,sliced_bread,leading_brand,es-04549,8412600019696,ro,C,ro-02681,Paine Toast Seminte 600G Vel Pitar,,missing,,,,3.2683,kg
+U120,main,sliced_bread,leading_brand,es-04549,8412600019696,ro,D,ro-02679,Paine Toast Clasic 600G Vel Pitar,,missing,,,yes,3.1125,kg
+U120,main,sliced_bread,leading_brand,es-04549,8412600019696,ro,E,ro-02692,Bezgluten Paine Toast 240G,,missing,,,,18.2963,kg
+U121,main,coca_cola,leading_brand,es-05457,5449000100016,fr,A,fr-00455,Soda au Cola Goût Original COCA-COLA,5449000267467,valid_gtin,,,yes,1.8787,l
+U121,main,coca_cola,leading_brand,es-05457,5449000100016,fr,B,fr-00451,Soda au Cola Goût Original COCA-COLA,5449000054227,valid_gtin,,,yes,2.2,l
+U121,main,coca_cola,leading_brand,es-05457,5449000100016,fr,C,fr-00448,Soda au Cola Goût Original COCA-COLA,5000112611861,valid_gtin,,,yes,1.6571,l
+U121,main,coca_cola,leading_brand,es-05457,5449000100016,fr,D,fr-00457,Soda au Cola Goût Original COCA-COLA,5449000283900,valid_gtin,,,yes,2.6212,l
+U121,main,coca_cola,leading_brand,es-05457,5449000100016,fr,E,fr-00444,Soda au Cola Goût Original COCA-COLA,5449000267412,valid_gtin,,,yes,1.92,l
+U122,main,coca_cola,leading_brand,es-05457,5449000100016,it,A,it-00741,"Coca-Cola Original Taste PET 4 X 1,5 L",5000112516869,valid_gtin,,,yes,1.9,l
+U122,main,coca_cola,leading_brand,es-05457,5449000100016,it,B,it-00756,Coca-Cola Original 4 x 200ml - Vetro,5449000022424,valid_gtin,,,yes,5.4875,l
+U122,main,coca_cola,leading_brand,es-05457,5449000100016,it,C,it-00736,Coca-Cola Original 1L,5449000054227,valid_gtin,,,yes,1.69,l
+U122,main,coca_cola,leading_brand,es-05457,5449000100016,it,D,it-00733,Coca-Cola Original 6 x 150ml,5449000241085,valid_gtin,,,yes,4.1,l
+U122,main,coca_cola,leading_brand,es-05457,5449000100016,it,E,it-00750,Coca-Cola Original 2L,5449000009067,valid_gtin,,,yes,1.445,l
+U123,main,coca_cola,leading_brand,es-05457,5449000100016,ro,A,ro-00960,Coca-Cola Bautura Carbogazoasa Cola 1L,,missing,,,yes,1.6058,l
+U123,main,coca_cola,leading_brand,es-05457,5449000100016,ro,B,ro-01033,Coca-Cola Bautura Carbogazoasa Cola Lamaie 1L,,missing,,,yes,1.6058,l
+U123,main,coca_cola,leading_brand,es-05457,5449000100016,ro,C,ro-00859,Coca-Cola Bautura Carbogazoasa Cola Doza 4X0.33L,,missing,,,yes,3.1666,l
+U123,main,coca_cola,leading_brand,es-05457,5449000100016,ro,D,ro-00914,Coca-Cola Bautura Carbogazoasa Cola 2 X 1.5L,,missing,,,yes,0.9341,l
+U123,main,coca_cola,leading_brand,es-05457,5449000100016,ro,E,ro-01017,Coca-Cola Bautura Carbogazoasa Cola Lamaie Verde 1L,,missing,,,yes,1.6058,l
+U124,main,coca_cola,leading_brand,es-05267,5449000028921,fr,A,fr-00457,Soda au Cola Goût Original COCA-COLA,5449000283900,valid_gtin,,,yes,2.6212,l
+U124,main,coca_cola,leading_brand,es-05267,5449000028921,fr,B,fr-00444,Soda au Cola Goût Original COCA-COLA,5449000267412,valid_gtin,,,yes,1.92,l
+U124,main,coca_cola,leading_brand,es-05267,5449000028921,fr,C,fr-00451,Soda au Cola Goût Original COCA-COLA,5449000054227,valid_gtin,,,yes,2.2,l
+U124,main,coca_cola,leading_brand,es-05267,5449000028921,fr,D,fr-00455,Soda au Cola Goût Original COCA-COLA,5449000267467,valid_gtin,,,yes,1.8787,l
+U124,main,coca_cola,leading_brand,es-05267,5449000028921,fr,E,fr-00448,Soda au Cola Goût Original COCA-COLA,5000112611861,valid_gtin,,,yes,1.6571,l
+U125,main,coca_cola,leading_brand,es-05267,5449000028921,it,A,it-00758,Coca-Cola Original 1.5L,5000112565348,valid_gtin,,,yes,2.0333,l
+U125,main,coca_cola,leading_brand,es-05267,5449000028921,it,B,it-00747,"Coca-Cola Original Taste PET 2 X 1,5 L",5000112516111,valid_gtin,,,yes,1.9833,l
+U125,main,coca_cola,leading_brand,es-05267,5449000028921,it,C,it-00741,"Coca-Cola Original Taste PET 4 X 1,5 L",5000112516869,valid_gtin,,,yes,1.9,l
+U125,main,coca_cola,leading_brand,es-05267,5449000028921,it,D,it-00750,Coca-Cola Original 2L,5449000009067,valid_gtin,,,yes,1.445,l
+U125,main,coca_cola,leading_brand,es-05267,5449000028921,it,E,it-00736,Coca-Cola Original 1L,5449000054227,valid_gtin,,,yes,1.69,l
+U126,main,coca_cola,leading_brand,es-05267,5449000028921,ro,A,ro-00960,Coca-Cola Bautura Carbogazoasa Cola 1L,,missing,,,yes,1.6058,l
+U126,main,coca_cola,leading_brand,es-05267,5449000028921,ro,B,ro-00920,Coca-Cola Bautura Carbogazoasa Cola 1.5L,,missing,,,yes,1.24,l
+U126,main,coca_cola,leading_brand,es-05267,5449000028921,ro,C,ro-01017,Coca-Cola Bautura Carbogazoasa Cola Lamaie Verde 1L,,missing,,,yes,1.6058,l
+U126,main,coca_cola,leading_brand,es-05267,5449000028921,ro,D,ro-00914,Coca-Cola Bautura Carbogazoasa Cola 2 X 1.5L,,missing,,,yes,0.9341,l
+U126,main,coca_cola,leading_brand,es-05267,5449000028921,ro,E,ro-00859,Coca-Cola Bautura Carbogazoasa Cola Doza 4X0.33L,,missing,,,yes,3.1666,l
+U127,main,nutella,leading_brand,es-03677,0000080050865,fr,A,fr-00490,Pâte À Tartiner Noisettes/cacao Nutella (750g) FERRERO,4008400404127,valid_gtin,,,yes,75.9333,kg
+U127,main,nutella,leading_brand,es-03677,0000080050865,fr,B,fr-00477,Pâte à Tartiner Noisettes et Cacao NUTELLA,3017620429484,valid_gtin,,,yes,9.2121,kg
+U127,main,nutella,leading_brand,es-03677,0000080050865,fr,C,fr-00476,Pâte à Tartiner Noisettes Cacao NUTELLA,3017620422003,valid_gtin,,,yes,10.875,kg
+U127,main,nutella,leading_brand,es-03677,0000080050865,fr,D,fr-00480,Pâte à Tartiner Vegan Cacao Noisettes NUTELLA PLANT-BASED,8000500426494,valid_gtin,,,,13.9143,kg
+U127,main,nutella,leading_brand,es-03677,0000080050865,fr,E,fr-00478,Pâte à Tartiner Noisettes Cacao NUTELLA,0000080861263,valid_gtin,,,yes,13.3636,kg
+U128,main,nutella,leading_brand,es-03677,0000080050865,it,A,it-00773,nutella 950 g,8000500415573,valid_gtin,,,yes,7.3579,kg
+U128,main,nutella,leading_brand,es-03677,0000080050865,it,B,it-00774,nutella 750 g,8000500398418,valid_gtin,,,yes,8.6533,kg
+U128,main,nutella,leading_brand,es-03677,0000080050865,it,C,it-00780,nutella 600 g,8000500179864,valid_gtin,,,yes,9.8167,kg
+U128,main,nutella,leading_brand,es-03677,0000080050865,it,D,it-00770,nutella 400 g,0000080135876,valid_gtin,,,yes,9.975,kg
+U128,main,nutella,leading_brand,es-03677,0000080050865,it,E,it-00785,nutella 450 g,0000080050865,valid_gtin,yes,,yes,11.0889,kg
+U129,main,nutella,leading_brand,es-03677,0000080050865,ro,A,ro-02822,Nutella Vegana 350G,,missing,,,,16.2849,kg
+U129,main,nutella,leading_brand,es-03677,0000080050865,ro,B,ro-02817,Nutella Crema De Alune De Padure Cu Cacao 200G,,missing,,,yes,13.076,kg
+U129,main,nutella,leading_brand,es-03677,0000080050865,ro,C,ro-02819,Nutella Crema De Alune De Padure Cu Cacao 15G,,missing,,,yes,24.8,kg
+U129,main,nutella,leading_brand,es-03677,0000080050865,ro,D,ro-02816,Nutella Crema De Alune De Padure Cu Cacao 630G,,missing,,,yes,7.8781,kg
+U129,main,nutella,leading_brand,es-03677,0000080050865,ro,E,ro-02818,Crema De Alune Cu Cacao Nutella 750G,,missing,,,yes,9.5437,kg
+U130,main,nutella,leading_brand,es-03650,0000080135463,fr,A,fr-00493,"Mass Advanced (2,5kg) | Nutella | Gainers",3760369590242,valid_gtin,,,yes,22.36,kg
+U130,main,nutella,leading_brand,es-03650,0000080135463,fr,B,fr-00490,Pâte À Tartiner Noisettes/cacao Nutella (750g) FERRERO,4008400404127,valid_gtin,,,yes,75.9333,kg
+U130,main,nutella,leading_brand,es-03650,0000080135463,fr,C,fr-00478,Pâte à Tartiner Noisettes Cacao NUTELLA,0000080861263,valid_gtin,,,yes,13.3636,kg
+U130,main,nutella,leading_brand,es-03650,0000080135463,fr,D,fr-00476,Pâte à Tartiner Noisettes Cacao NUTELLA,3017620422003,valid_gtin,,,yes,10.875,kg
+U130,main,nutella,leading_brand,es-03650,0000080135463,fr,E,fr-00477,Pâte à Tartiner Noisettes et Cacao NUTELLA,3017620429484,valid_gtin,,,yes,9.2121,kg
+U131,main,nutella,leading_brand,es-03650,0000080135463,it,A,it-00770,nutella 400 g,0000080135876,valid_gtin,,,yes,9.975,kg
+U131,main,nutella,leading_brand,es-03650,0000080135463,it,B,it-00772,nutella 220 g,0000080051411,valid_gtin,,,yes,14.5,kg
+U131,main,nutella,leading_brand,es-03650,0000080135463,it,C,it-00773,nutella 950 g,8000500415573,valid_gtin,,,yes,7.3579,kg
+U131,main,nutella,leading_brand,es-03650,0000080135463,it,D,it-00788,nutella donut 2 x 60 g,8000500445204,valid_gtin,,,yes,24.8333,kg
+U131,main,nutella,leading_brand,es-03650,0000080135463,it,E,it-00789,Nutella Donut 2 x 60 g,2122474000000,invalid_checksum,,,yes,24.8333,kg
+U132,main,nutella,leading_brand,es-03650,0000080135463,ro,A,ro-02819,Nutella Crema De Alune De Padure Cu Cacao 15G,,missing,,,yes,24.8,kg
+U132,main,nutella,leading_brand,es-03650,0000080135463,ro,B,ro-02817,Nutella Crema De Alune De Padure Cu Cacao 200G,,missing,,,yes,13.076,kg
+U132,main,nutella,leading_brand,es-03650,0000080135463,ro,C,ro-02818,Crema De Alune Cu Cacao Nutella 750G,,missing,,,yes,9.5437,kg
+U132,main,nutella,leading_brand,es-03650,0000080135463,ro,D,ro-02822,Nutella Vegana 350G,,missing,,,,16.2849,kg
+U132,main,nutella,leading_brand,es-03650,0000080135463,ro,E,ro-02816,Nutella Crema De Alune De Padure Cu Cacao 630G,,missing,,,yes,7.8781,kg

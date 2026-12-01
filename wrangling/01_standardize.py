@@ -67,12 +67,10 @@ def parse_size(text, country):
     if not t:
         return None
     count = RE_COUNT.search(t)
-    if RE_EGG.search(t):  # eggs are compared per unit, never per kg
-        egg = RE_EGG_COUNT.search(t)
-        if egg:
-            n = int(next(g for g in egg.groups() if g))
-            return n, 1, "unit", n, "unit", flags
-        return None
+    egg = RE_EGG.search(t) and RE_EGG_COUNT.search(t)
+    if egg:  # eggs are compared per unit, never per kg ("pasta al huevo 500 g" falls through to weight)
+        n = int(next(g for g in egg.groups() if g))
+        return n, 1, "unit", n, "unit", flags
     m = RE_MULTI.search(t) or RE_ESPACK.search(t)
     if m:
         packs, raw, unit = int(m.group(1)), m.group(2), m.group(3)
