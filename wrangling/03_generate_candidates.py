@@ -5,22 +5,17 @@ For each of the 22 basket items and each country, proposes up to two profiles:
   leading_brand : the brand best repeated across countries (local leader if none)
 Each profile lists the suggested product plus up to 3 alternatives, with a
 SUGGESTED label (identical / equivalent / unmatched). Suggestions are aids only:
-the reviewer decides in the empty final_* columns. Nothing is merged here.
+step 4 takes its seeds and candidates from this ranking, and the annotators
+decide the matches. Nothing is merged here.
 
 Input : data/02_basket_products.csv
-Output: data/03_candidates.csv, data/03_review_matches.xlsx
-Run   : python wrangling/03_generate_candidates.py [--force]
+Output: data/03_candidates.csv
+Run   : python wrangling/03_generate_candidates.py
 """
 import csv
 import math
 import re
-import sys
 from collections import Counter, defaultdict
-
-from openpyxl import Workbook, load_workbook
-from openpyxl.styles import Alignment, Font, PatternFill
-from openpyxl.utils import get_column_letter
-from openpyxl.worksheet.datavalidation import DataValidation
 
 from config import (BASKET, DATA, GENERIC_AVOID, KNOWN_GAPS, NOT_A_BRAND, PRIVATE_BASIC, PRIVATE_LABEL,
                     PRIVATE_PREMIUM, PROFILE, ROOT, norm)
@@ -29,14 +24,12 @@ COUNTRIES = ("es", "fr", "it", "ro")
 with open(ROOT / "cesta.csv", encoding="utf-8") as _f:
     GENERIC_WORDS = {w for row in csv.DictReader(_f) for term in row.values() for w in norm(term).split()} - {"coca-cola", "nutella"}
 TOP_N = 4  # suggested product + 3 alternatives
-XLSX = DATA / "03_review_matches.xlsx"
-REVIEW_COLS = ["final_choice", "final_label", "final_confidence", "reviewer_notes"]
 COLS = ["group_id", "basket_id", "basket_item", "profile", "country", "rank", "role", "name_raw", "brand",
         "pack", "total_qty", "qty_basis", "price_local", "currency", "price_eur", "unit_price_eur",
         "unit_price_unit", "target_format", "size_similarity", "flag_es_decimal_restored",
         "flag_unit_price_outlier", "flag_promotion", "other_flags", "ean", "ean_status", "ean_also_in",
         "score", "suggested_label", "suggested_confidence", "suggestion_reason", "candidate_note",
-        *REVIEW_COLS, "url", "row_id"]
+        "url", "row_id"]
 
 
 def num(value):
@@ -347,140 +340,7 @@ def build(rows):
     return out
 
 
-# ------------------------------------------------------------------ Excel
-FILL = {k: PatternFill("solid", fgColor=v) for k, v in dict(
-    head="1F3864", pick="E2EFDA", none="F8D7DA", alert="FFD966", review="FFF2CC", group="D9E1F2").items()}
-WIDTH = dict(group_id=26, basket_item=15, profile=14, country=8, rank=6, role=12, name_raw=52, brand=24, pack=20,
-             total_qty=9, qty_basis=8, price_local=10, currency=8, price_eur=10, unit_price_eur=11,
-             unit_price_unit=10, target_format=20, size_similarity=9, flag_es_decimal_restored=12,
-             flag_unit_price_outlier=12, flag_promotion=16, other_flags=24, ean=15, ean_status=13, ean_also_in=10,
-             score=7, suggested_label=13, suggested_confidence=11, suggestion_reason=48, candidate_note=48,
-             final_choice=11, final_label=13, final_confidence=13, reviewer_notes=40, url=30, row_id=10, basket_id=7)
-LEGEND = [
-    ("HOW TO REVIEW", ""),
-    ("1", "Each group_id is one basket item x profile. Inside it, every country shows a suggested product (rank 1, green) and up to 3 alternatives."),
-    ("2", "For each country in the group, put an x in final_choice on the product you accept (the suggestion or an alternative)."),
-    ("3", "Set final_label (identical / equivalent / unmatched) and final_confidence on the chosen row. If no product is acceptable, mark the rank-1 row as unmatched."),
-    ("4", "Red rows = no candidate. They are already suggested as unmatched; the note says why."),
-    ("5", "Do not re-run 03_generate_candidates.py after you start: it refuses to overwrite a file with review marks unless --force is given."),
-    ("LABELS", ""),
-    ("identical", "Same barcode (valid GTIN) found in another country AND same format. Suggested automatically only on barcode evidence; Romania can never be identical (no barcodes on Bringo)."),
-    ("equivalent", "Same basket function and comparable specification/format, different barcode or brand."),
-    ("unmatched", "No clear equivalent. Also suggested when the variant is non-standard, the format is far from the standard one, or the size is unknown. Doubtful matches are never merged silently."),
-    ("COLUMNS", ""),
-    ("profile", "private_label = Carrefour own brand, standard tier preferred (economy fallback if none). leading_brand = brand present in most countries for that item (local leader fallback if none)."),
-    ("pack / total_qty / qty_basis", "Standardised size: total quantity in kg, l or units."),
-    ("price_eur / unit_price_eur", "Shelf price in EUR and price per kg / l / unit. RON converted at the ECB reference rate of the collection date (see data/01_standardized.csv: fx_rate, fx_date)."),
-    ("target_format / size_similarity", "Common format of the group: the per-unit size (single unit or multipack) that most countries can offer in the basic variant. similarity 1 = same size; multipack vs single unit is penalised."),
-    ("flag_es_decimal_restored", "Spanish names lost the decimal comma ('1,5 L' -> '15 L'). Size was reconstructed by rule: verify."),
-    ("flag_unit_price_outlier", "Unit price more than 4x away from the median of its basket item and country."),
-    ("flag_promotion", "ES: promotion label shown on the product. RO: promotion text found in the name. not_observed: the scraper did not collect promotions (FR, IT, most RO). Regular vs promotional price is NOT separated in any country."),
-    ("other_flags", "variable_weight (sold by weight / approx.), size_overridden_by_displayed_unit_price (FR), found_under_other_query."),
-    ("ean_also_in", "Countries where the same barcode appears among the basket products."),
-    ("score", "Ranking aid only: 0.5 format similarity + 0.3 basic variant + 0.2 own-brand tier (Classic/Simpl > plain Carrefour > special lines), +0.15 shared barcode, minus alert and speciality-price penalties. Basic variants always rank before special ones."),
-    ("LIMITATIONS", ""),
-    ("availability", "Not observed in any country: a missing product cannot be classified as out of stock vs. not collected."),
-    ("collection date", "Date of the last git commit of each country's result file (see collected_date in data/01_standardized.csv). No timestamp was scraped."),
-    ("Italy", "Source is the unfiltered it/products_it.json (collected 2026-11-14). All water rows still come from the sparkling-water category: still water was not collected."),
-    ("Romania", "No brand field and no barcode. Brands are detected only when a brand known from ES/FR/IT appears in the product name; otherwise verify by hand."),
-    ("fresh produce", "Tomato, potato, apple and banana have no leading_brand profile (unbranded produce)."),
-]
-
-
-def write_xlsx(lines):
-    wb = Workbook()
-    ws = wb.active
-    ws.title = "review"
-    ws.append(COLS)
-    for o in lines:
-        ws.append([o[c] for c in COLS])
-    idx = {c: i + 1 for i, c in enumerate(COLS)}
-    for c, i in idx.items():
-        cell = ws.cell(1, i)
-        cell.font, cell.fill = Font(bold=True, color="FFFFFF"), FILL["head"]
-        cell.alignment = Alignment(wrap_text=True, vertical="center")
-        ws.column_dimensions[get_column_letter(i)].width = WIDTH.get(c, 12)
-    ws.row_dimensions[1].height = 32
-    previous = None
-    for n, o in enumerate(lines, 2):
-        fill = FILL["none"] if o["role"] == "no_candidate" else FILL["pick"] if o["rank"] == 1 else None
-        for c, i in idx.items():
-            cell = ws.cell(n, i)
-            if c in REVIEW_COLS:
-                cell.fill = FILL["review"]
-            elif c.startswith("flag_") and o[c] not in ("", "not_observed"):
-                cell.fill = FILL["alert"]
-            elif fill:
-                cell.fill = fill
-        if (o["group_id"], o["country"]) != previous and o["country"] == COUNTRIES[0]:
-            for i in (idx["group_id"], idx["basket_item"], idx["profile"]):
-                ws.cell(n, i).font = Font(bold=True)
-        previous = (o["group_id"], o["country"])
-        for c in ("price_local", "price_eur", "unit_price_eur"):
-            ws.cell(n, idx[c]).number_format = "0.00"
-    last = len(lines) + 1
-    for col, options in (("final_choice", "x"), ("final_label", "identical,equivalent,unmatched"),
-                         ("final_confidence", "high,medium,low")):
-        dv = DataValidation(type="list", formula1=f'"{options}"', allow_blank=True)
-        ws.add_data_validation(dv)
-        letter = get_column_letter(idx[col])
-        dv.add(f"{letter}2:{letter}{last}")
-    ws.freeze_panes = ws.cell(2, idx["name_raw"] + 1)
-    ws.auto_filter.ref = f"A1:{get_column_letter(len(COLS))}{last}"
-
-    # summary: one line per group, suggested product per country
-    sm = wb.create_sheet("summary")
-    head = ["basket_id", "basket_item", "profile"]
-    for c in COUNTRIES:
-        head += [f"{c}_suggested", f"{c}_unit_price", f"{c}_label"]
-    sm.append(head)
-    groups = defaultdict(dict)
-    for o in lines:
-        if o["rank"] == 1 or o["role"] == "no_candidate":
-            groups[(o["basket_id"], o["basket_item"], o["profile"])][o["country"]] = o
-    for (bid, item, profile), per in groups.items():
-        row = [bid, item, profile]
-        for c in COUNTRIES:
-            o = per.get(c)
-            row += [o["name_raw"] or "(no candidate)", o["unit_price_eur"], o["suggested_label"]] if o else ["", "", ""]
-        sm.append(row)
-    for i, h in enumerate(head, 1):
-        cell = sm.cell(1, i)
-        cell.font, cell.fill = Font(bold=True, color="FFFFFF"), FILL["head"]
-        sm.column_dimensions[get_column_letter(i)].width = 44 if h.endswith("suggested") else 14
-    for row in sm.iter_rows(min_row=2):
-        for cell in row:
-            if cell.value == "unmatched":
-                cell.fill = FILL["none"]
-            elif cell.value == "identical":
-                cell.fill = FILL["pick"]
-            if isinstance(cell.value, float):
-                cell.number_format = "0.00"
-    sm.freeze_panes = "D2"
-
-    lg = wb.create_sheet("legend")
-    for key, text in LEGEND:
-        lg.append([key, text])
-        if not text:
-            lg.cell(lg.max_row, 1).font = Font(bold=True, color="FFFFFF")
-            lg.cell(lg.max_row, 1).fill = lg.cell(lg.max_row, 2).fill = FILL["head"]
-        lg.cell(lg.max_row, 2).alignment = Alignment(wrap_text=True, vertical="top")
-    lg.column_dimensions["A"].width, lg.column_dimensions["B"].width = 30, 120
-    wb.save(XLSX)
-
-
-def has_review_marks():
-    if not XLSX.exists():
-        return False
-    ws = load_workbook(XLSX, read_only=True)["review"]
-    header = [c.value for c in next(ws.iter_rows(min_row=1, max_row=1))]
-    cols = [header.index(c) for c in REVIEW_COLS if c in header]
-    return any(row[i] not in (None, "") for row in ws.iter_rows(min_row=2, values_only=True) for i in cols)
-
-
 def main():
-    if "--force" not in sys.argv and has_review_marks():
-        sys.exit(f"{XLSX.name} already contains review marks. Rename it or run with --force to overwrite.")
     with open(DATA / "02_basket_products.csv", encoding="utf-8-sig") as f:
         rows = list(csv.DictReader(f))
     lines = build(rows)
@@ -488,11 +348,10 @@ def main():
         writer = csv.DictWriter(f, COLS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(lines)
-    write_xlsx(lines)
     picks = [o for o in lines if o["rank"] == 1 or o["role"] == "no_candidate"]
     print(f"{len(lines)} candidate rows, {len(picks)} item x profile x country cells")
     print("suggested labels (rank 1):", dict(Counter(o["suggested_label"] for o in picks)))
-    print(f"-> {XLSX}")
+    print(f"-> {DATA / '03_candidates.csv'}")
 
 
 if __name__ == "__main__":

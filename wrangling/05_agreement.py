@@ -1,4 +1,4 @@
-"""Step 7 - Inter-annotator agreement, adjudication and final (gold) matches.
+"""Step 5 - Inter-annotator agreement, adjudication and final (gold) matches.
 
 Mode 1 (default): read annotation/annotator_A.xlsx and annotator_B.xlsx, check every
 answer against the codebook's consistency rules, and compute agreement on the
@@ -10,9 +10,9 @@ sheet listing every disagreement with both answers and empty FINAL cells.
 
 Mode 2 (--gold): after the annotators have filled the FINAL cells of
 annotation/adjudication_main.xlsx, combine agreed and adjudicated units into
-data/07_gold_matches.csv, one row per unit, with seed and matched product prices.
+data/05_gold_matches.csv, one row per unit, with seed and matched product prices.
 
-Run: python wrangling/07_agreement.py [--sheet main|pilot] [--gold] [--dir DIR] [--force]
+Run: python wrangling/05_agreement.py [--sheet main|pilot] [--gold] [--dir DIR] [--force]
 Exit code 1 when an annotation has errors (agreement is still computed on valid units).
 """
 import argparse
@@ -261,7 +261,7 @@ def main():
     parser.add_argument("--sheet", choices=("main", "pilot"), default="main")
     parser.add_argument("--gold", action="store_true", help="build the gold matches from the filled adjudication")
     parser.add_argument("--dir", type=Path, default=ROOT / "annotation", help="annotation folder")
-    parser.add_argument("--out", type=Path, default=DATA / "07_gold_matches.csv")
+    parser.add_argument("--out", type=Path, default=DATA / "05_gold_matches.csv")
     parser.add_argument("--force", action="store_true", help="overwrite an adjudication file with FINAL answers")
     args = parser.parse_args()
 

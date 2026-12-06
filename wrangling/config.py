@@ -180,9 +180,9 @@ WEEKLY_QTY = {
 
 # Two baskets, each built from ONE profile per basket line (the same in every country):
 #   economy : private_label, except brand-defined lines (Coca-Cola, Nutella)  -> leading_brand
-#   brand   : leading_brand, except unbranded fresh produce                     -> private_label
+#   brand   : leading_brand, except fresh lines without a leading-brand seed     -> private_label
 BRAND_DEFINED = {"coca_cola", "nutella"}
-FRESH_PRODUCE = {"tomato", "potato", "apple", "banana"}
+FRESH_PRODUCE = {"tomato", "potato", "apple", "banana", "chicken_breast", "eggs"}
 
 # Median equivalised net income, total population, EUR per year. Eurostat ilc_di03,
 # EU-SILC 2025 (income reference year 2024; Eurostat converts RON to EUR).

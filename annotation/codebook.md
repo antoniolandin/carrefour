@@ -117,7 +117,7 @@ A candidate with the same barcode always wins over any equivalent (it is `identi
 1. Read this codebook.
 2. **Pilot**: annotate the 15 units of the sheet *pilot* alone. Then meet, compare answers, and agree on changes to the codebook. Record every change in the change log (section 10). Pilot answers are not used in the results.
 3. **Main round**: annotate the 132 units of the sheet *main* alone. Do not discuss units with the other annotator until both have finished.
-4. **Agreement**: the script `wrangling/07_agreement.py` computes Cohen's kappa and lists the disagreements.
+4. **Agreement**: the script `wrangling/05_agreement.py` computes Cohen's kappa and lists the disagreements.
 5. **Adjudication**: both annotators discuss each disagreement and record one final answer. Agreed units are final as annotated.
 
 ## 10. Change log

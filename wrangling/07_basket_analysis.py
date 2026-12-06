@@ -1,7 +1,7 @@
-"""Step 5 - Basket cost, price index and affordability (RQ1 and RQ3).
+"""Step 7 - Basket cost, price index and affordability (RQ1 and RQ3).
 
-Uses only the cells of the master dataset that are comparable (identical or
-equivalent, with a unit price). For each basket and line it takes ONE profile in
+Uses only the cells of the master dataset that are comparable (the Spanish seed
+and its identical or equivalent matches, with a unit price). For each basket and line it takes ONE profile in
 every country (see config: BRAND_DEFINED, FRESH_PRODUCE); a line enters the
 common basket only if it is comparable in all four countries, so every country
 is priced on exactly the same lines. Nothing is imputed.
@@ -11,11 +11,11 @@ is priced on exactly the same lines. Nothing is imputed.
                   the 4 countries), x 100. Independent of the weekly quantities.
   income burden = weekly cost x 52 / median equivalised net income (config.MEDIAN_INCOME)
 
-Input : data/04_master_basket[_provisional].csv
-Output: data/05_basket_lines[_provisional].csv    one row per basket x line x country
-        data/05_basket_summary[_provisional].csv  one row per basket x country
-        report/figures/basket_cost[_provisional].pdf / .png
-Run   : python wrangling/05_basket_analysis.py [--provisional]
+Input : data/06_master_basket.csv
+Output: data/07_basket_lines.csv    one row per basket x line x country
+        data/07_basket_summary.csv  one row per basket x country
+        report/figures/basket_cost.pdf / .png
+Run   : python wrangling/07_basket_analysis.py
 """
 import argparse
 import csv
@@ -32,8 +32,7 @@ LINE_FIELDS = ["basket", "basket_id", "basket_item", "profile", "country", "in_c
                "match_label", "label_source", "product_name", "unit_price_eur", "qty_basis", "weekly_qty",
                "weekly_cost_eur"]
 SUMMARY_FIELDS = ["basket", "country", "lines_comparable_here", "lines_in_common_basket", "weekly_cost_eur",
-                  "annual_cost_eur", "price_index", "median_income_eur", "income_burden_pct", "income_reference",
-                  "provisional_cells_used"]
+                  "annual_cost_eur", "price_index", "median_income_eur", "income_burden_pct", "income_reference"]
 
 
 def profile_for(basket, item):
@@ -80,7 +79,6 @@ def analyse(master):
                 log_rel[c].append(logs[c] - centre)
         for c in COUNTRIES:
             cost = sum(float(per_line[i][c][0]["unit_price_eur"]) * WEEKLY_QTY[i][0] for i in common)
-            provisional = sum(per_line[i][c][0]["label_source"] == "suggestion_not_reviewed" for i in common)
             summary.append(dict(
                 basket=basket, country=c,
                 lines_comparable_here=sum(rows[c][1] == "ok" for rows in per_line.values()),
@@ -90,11 +88,11 @@ def analyse(master):
                 price_index=round(100 * math.exp(sum(log_rel[c]) / len(log_rel[c])), 1) if common else "",
                 median_income_eur=MEDIAN_INCOME[c],
                 income_burden_pct=round(100 * cost * 52 / MEDIAN_INCOME[c], 2) if common else "",
-                income_reference=INCOME_REFERENCE, provisional_cells_used=provisional))
+                income_reference=INCOME_REFERENCE))
     return lines, summary
 
 
-def plot(summary, path, provisional):
+def plot(summary, path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -125,8 +123,6 @@ def plot(summary, path, provisional):
     handles, names = axes[0].get_legend_handles_labels()
     fig.legend(handles, names, frameon=False, fontsize=7, loc="upper center", ncol=2)
     note = f"Common basket: {n['economy']} lines (economy), {n['brand']} lines (brand)."
-    if provisional:
-        note += "  PROVISIONAL: unreviewed matches."
     fig.text(0.01, 0.01, note, fontsize=6.5, color="#666666")
     fig.tight_layout(rect=(0, 0.04, 1, 0.92))
     for ext in ("pdf", "png"):
@@ -143,14 +139,12 @@ def write(path, rows, fields):
 
 def main():
     parser = argparse.ArgumentParser(description="Basket cost, price index and affordability.")
-    parser.add_argument("--provisional", action="store_true", help="use 04_master_basket_provisional.csv")
-    args = parser.parse_args()
-    suffix = "_provisional" if args.provisional else ""
-    with open(DATA / f"04_master_basket{suffix}.csv", encoding="utf-8-sig") as f:
+    parser.parse_args()
+    with open(DATA / "06_master_basket.csv", encoding="utf-8-sig") as f:
         master = list(csv.DictReader(f))
     lines, summary = analyse(master)
-    write(DATA / f"05_basket_lines{suffix}.csv", lines, LINE_FIELDS)
-    write(DATA / f"05_basket_summary{suffix}.csv", summary, SUMMARY_FIELDS)
+    write(DATA / "07_basket_lines.csv", lines, LINE_FIELDS)
+    write(DATA / "07_basket_summary.csv", summary, SUMMARY_FIELDS)
 
     for basket in BASKETS:
         rows = [s for s in summary if s["basket"] == basket]
@@ -165,12 +159,10 @@ def main():
     if all(s["weekly_cost_eur"] != "" for s in summary):
         figures = ROOT / "report" / "figures"
         figures.mkdir(parents=True, exist_ok=True)
-        plot(summary, figures / f"basket_cost{suffix}", args.provisional)
-        print(f"\nfigure -> {figures / f'basket_cost{suffix}.pdf'}")
+        plot(summary, figures / "basket_cost")
+        print(f"\nfigure -> {figures / 'basket_cost.pdf'}")
     else:
-        print("\nNo common basket yet (review pending): figure not produced.")
-    if args.provisional:
-        print("PROVISIONAL: built on unreviewed suggestions. Do not report these numbers as final.")
+        print("\nNo common basket: figure not produced.")
 
 
 if __name__ == "__main__":

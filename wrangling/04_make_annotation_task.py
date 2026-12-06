@@ -1,4 +1,4 @@
-"""Step 6 - Seed-based annotation task (Spain as seed country).
+"""Step 4 - Seed-based annotation task (Spain as seed country).
 
 For every basket line, two Spanish products are taken as SEEDS: the standard
 Carrefour own-brand product and the standard leading-brand product, as ranked
@@ -17,7 +17,7 @@ Input : data/02_basket_products.csv, data/03_candidates.csv,
         annotation/translations_es.csv (optional Spanish gloss of candidate names)
 Output: annotation/annotator_A.xlsx, annotation/annotator_B.xlsx (identical, one per annotator)
         annotation/key.csv, annotation/seeds.csv, annotation/translations_todo.csv
-Run   : python wrangling/06_make_annotation_task.py [--force]
+Run   : python wrangling/04_make_annotation_task.py [--force]
 """
 import argparse
 import csv
