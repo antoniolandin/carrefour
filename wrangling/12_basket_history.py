@@ -90,7 +90,7 @@ def main():
     new_target,new_factors=inflation.hicp_factors(data)
     if old_target!=new_target or old_factors!=new_factors:
         raise ValueError('Extended snapshot differs from step 08; align sources before publishing')
-    with (DATA/'13_basket_history.csv').open('w',encoding='utf-8-sig',newline='') as f:
+    with (DATA/'12_basket_history.csv').open('w',encoding='utf-8-sig',newline='') as f:
         writer=csv.DictWriter(f,list(rows[0]));writer.writeheader();writer.writerows(rows)
     manifest=dict(retrieved_date='2026-12-16',source_file=str(SOURCE.relative_to(ROOT)),sha256=hashlib.sha256(SOURCE.read_bytes()).hexdigest(),
         url='https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&freq=M&coicop18=CP01&unit=I25&geo=ES&geo=FR&geo=IT&geo=RO&sinceTimePeriod=2020-01&untilTimePeriod=2026-11',

@@ -219,3 +219,6 @@ __marimo__/
 
 # Laboratorio
 laboratorio/
+
+# macOS folder metadata
+.DS_Store

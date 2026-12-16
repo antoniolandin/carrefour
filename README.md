@@ -7,7 +7,7 @@ Scrapers, data wrangling and annotation used to compare the price of a 22-item s
 | Folder | Content |
 |---|---|
 | `es/`, `fr/`, `it/`, `ro/` | Scraper of each country and its raw results |
-| `wrangling/` | Data pipeline (steps 01–13) and shared settings (`config.py`) |
+| `wrangling/` | Data pipeline (steps 01–12) and shared settings (`config.py`) |
 | `annotation/` | Annotation task: codebook, annotator workbooks, key, seeds and translations |
 | `data/` | Output of every pipeline step, prefixed with its step number |
 | `report/` | LaTeX report (`main.tex`, `references.bib`, `figures/`) |
@@ -20,7 +20,7 @@ pip install -r requirements.txt
 
 ## Pipeline
 
-Run the listed steps from the repository root, in order (step 12 was an experimental quantity comparison and is omitted):
+Run the listed steps from the repository root, in order:
 
 | Step | Script | Output in `data/` |
 |---|---|---|
@@ -35,7 +35,7 @@ Run the listed steps from the repository root, in order (step 12 was an experime
 | 09 | `wrangling/09_coverage_matrix.py` | coverage matrix data, summary and `report/figures/coverage_matrix.pdf` |
 | 10 | `wrangling/10_item_price_comparison.py` | item-price comparisons, price ranges and `report/figures/item_price_comparison.pdf` |
 | 11 | `wrangling/11_inflation_trends.py` | monthly HICP trend data and `report/figures/inflation_trends.pdf` |
-| 13 | `wrangling/13_basket_history.py` | estimated 2020–2025 basket costs, observed 2026 anchor and `basket_history.pdf` |
+| 12 | `wrangling/12_basket_history.py` | estimated 2020–2025 basket costs, observed 2026 anchor and `basket_history.pdf` |
 
 Steps 04 and 05 involve manual work:
 
@@ -261,7 +261,7 @@ Outputs: `11_inflation_trends.csv` and `report/figures/inflation_trends.*`.
 
 ## Estimated basket costs at 2020–2026 food-price levels
 
-Run `python3 wrangling/13_basket_history.py` after 07 and 08. The retained
+Run `python3 wrangling/12_basket_history.py` after 07 and 08. The retained
 `hicp_food_2020_2026.json` contains monthly Eurostat CP01/I25 observations;
 `basket_history_provenance.json` records URL, checksum and assumptions.
 
@@ -271,7 +271,7 @@ required. The 2026 endpoint is the observed November collection proxy, not a
 full-year average. Extended data are checked against step 08 for consistency.
 The 2024 point agrees with the existing deflated-cost calculation.
 
-Outputs: `data/13_basket_history.csv` (56 rows) and
+Outputs: `data/12_basket_history.csv` (56 rows) and
 `report/figures/basket_history.pdf` / `.png`. Two profile panels share axes;
 country colours, hollow estimated points, filled observed endpoints and dashed
 connecting lines distinguish reconstruction from observations. Fixed products,
