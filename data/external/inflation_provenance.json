@@ -1,0 +1,29 @@
+{
+  "retrieved_date": "2026-12-16",
+  "requested_month": "2026-11",
+  "selected_month": "2026-10",
+  "base_period": "2024 annual average of all twelve monthly indices",
+  "selection": "Latest month at or before requested month with positive observations for all four countries, excluding e/f/p flags; no interpolation or extrapolation",
+  "index": "Food and non-alcoholic beverages HICP, ECOICOP 2, 2025=100; single consistent series for base and target",
+  "sources": [
+    {
+      "file": "data/external/hicp_food_2024_2026.json",
+      "sha256": "d996400a61477388328b8d31367327622d4297b88ab96dfde706d2c296e917be",
+      "dataset_updated": "2026-12-01T11:00:00+0100"
+    },
+    {
+      "file": "data/external/ilc_di03_income_2025_ro_nac.json",
+      "sha256": "3eca341864bca16277dabc4d61cbcfbe7454e39519fce6e1904ff809b3c63989",
+      "dataset_updated": "2026-12-08T23:00:00+0100"
+    }
+  ],
+  "hicp_api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&freq=M&coicop18=CP01&unit=I25&geo=ES&geo=FR&geo=IT&geo=RO&sinceTimePeriod=2024-01&untilTimePeriod=2026-11",
+  "ron_income_api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=EN&freq=A&statinfo=MED_EI&unit=NAC&age=TOTAL&sex=T&geo=RO&time=2025",
+  "formula": "factor = target HICP / mean(12 monthly HICP indices in 2024); 2024-food-price cost = observed local basket cost / factor; adjusted share = 100 * annualised deflated cost / observed 2024 local income",
+  "limitations": [
+    "Any lag between the common HICP month and collection is recorded explicitly.",
+    "National food/non-alcoholic beverage HICP approximates basket inflation; not the historical prices of selected products.",
+    "Observed 2024 income remains unchanged; no estimate of actual 2026 affordability.",
+    "Romanian affordability uses original RON costs and RON income; adjusted EUR costs use collection-date FX for display only."
+  ]
+}

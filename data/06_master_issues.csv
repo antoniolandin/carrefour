@@ -1,0 +1,4 @@
+﻿level,basket_item,profile,country,unit,issue
+warning,tomato,private_label,it,U086,"no unit price: kept, but not comparable"
+warning,banana,private_label,it,U104,"no unit price: kept, but not comparable"
+warning,banana,private_label,ro,U105,"no unit price: kept, but not comparable"

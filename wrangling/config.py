@@ -1,5 +1,6 @@
 """Shared configuration for the wrangling pipeline (paths, FX, basket rules)."""
 from pathlib import Path
+import json
 import re
 import unicodedata
 
@@ -16,7 +17,7 @@ SOURCES = {
 # Collection date = date of the last git commit touching each country's result
 # file (no timestamp was scraped). Used if git is not available at run time.
 # LIMITATION: the commit date is an upper bound of the real collection date.
-FALLBACK_COLLECTED = {"es": "2026-11-12", "fr": "2026-11-13", "it": "2026-11-14", "ro": "2026-11-13"}
+FALLBACK_COLLECTED = {"es": "2026-11-11", "fr": "2026-11-13", "it": "2026-11-14", "ro": "2026-11-13"}
 
 # ECB euro foreign exchange reference rate, 1 EUR = X RON, keyed by date.
 # Source: https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html
@@ -164,18 +165,36 @@ KNOWN_GAPS = {
 
 
 # ---------------------------------------------------------------------------
-# Step 5 - basket cost and affordability
+# Step 7 - basket cost and affordability
 # ---------------------------------------------------------------------------
-# ASSUMPTION (illustrative, to be agreed by the team): weekly quantity of each
-# basket line for ONE adult equivalent, in the unit of its price (kg, l, unit).
-# The weekly cost is unit price x quantity, so pack sizes do not distort it.
+# Revised analyst-selected quantities, informed by comparison with MAPA 2024.
+# Partial fixed basket, not validated adult needs or a complete weekly food budget.
+# Identical across countries/profiles; fractional packs are allowed.
+QUANTITY_SCENARIO = "Revised illustrative fixed basket; analyst-selected quantities"
+ANNUALISATION_WEEKS = 52
 WEEKLY_QTY = {
-    "spaghetti": (0.5, "kg"), "rice": (0.5, "kg"), "olive_oil": (0.25, "l"), "wheat_flour": (0.25, "kg"),
-    "white_sugar": (0.25, "kg"), "ground_coffee": (0.1, "kg"), "crushed_tomato": (0.4, "kg"),
-    "tuna_in_oil": (0.16, "kg"), "whole_milk": (2.0, "l"), "plain_yogurt": (0.5, "kg"), "butter": (0.1, "kg"),
-    "corn_flakes": (0.25, "kg"), "mineral_water": (6.0, "l"), "chicken_breast": (0.5, "kg"), "tomato": (1.0, "kg"),
-    "potato": (1.0, "kg"), "apple": (1.0, "kg"), "banana": (0.5, "kg"), "eggs": (6, "unit"),
-    "sliced_bread": (0.5, "kg"), "coca_cola": (1.0, "l"), "nutella": (0.1, "kg"),
+    'spaghetti': (0.25, 'kg'),
+    'rice': (0.25, 'kg'),
+    'olive_oil': (0.1, 'l'),
+    'wheat_flour': (0.1, 'kg'),
+    'white_sugar': (0.05, 'kg'),
+    'ground_coffee': (0.05, 'kg'),
+    'crushed_tomato': (0.075, 'kg'),
+    'tuna_in_oil': (0.1, 'kg'),
+    'whole_milk': (0.5, 'l'),
+    'plain_yogurt': (0.2, 'kg'),
+    'butter': (0.05, 'kg'),
+    'corn_flakes': (0.1, 'kg'),
+    'mineral_water': (6.0, 'l'),
+    'chicken_breast': (0.2, 'kg'),
+    'tomato': (0.25, 'kg'),
+    'potato': (0.5, 'kg'),
+    'apple': (0.25, 'kg'),
+    'banana': (0.25, 'kg'),
+    'eggs': (6.0, 'unit'),
+    'sliced_bread': (0.2, 'kg'),
+    'coca_cola': (0.5, 'l'),
+    'nutella': (0.025, 'kg'),
 }
 
 # Two baskets, each built from ONE profile per basket line (the same in every country):
@@ -184,10 +203,25 @@ WEEKLY_QTY = {
 BRAND_DEFINED = {"coca_cola", "nutella"}
 FRESH_PRODUCE = {"tomato", "potato", "apple", "banana", "chicken_breast", "eggs"}
 
-# Median equivalised net income, total population, EUR per year. Eurostat ilc_di03,
-# EU-SILC 2025 (income reference year 2024; Eurostat converts RON to EUR).
-# Retrieved 2026-11-29 from the WKO reproduction of the Eurostat table (update Nov 2026),
-# because the Eurostat API was not reachable from the build environment; FR and EU-27
-# cross-checked with INSEE (Eurostat extraction of 7 July 2026). VERIFY in ilc_di03 before submitting.
-MEDIAN_INCOME = {"es": 20367, "fr": 26459, "it": 22062, "ro": 8187}
+# Verified directly against Eurostat on 2026-12-15. Preserve the downloaded
+# response and query in data/external; running the pipeline needs no network.
+# Total population, both sexes, median (not mean), EUR (not PPS), annual.
+# Eurostat metadata: income refers to the calendar year before the survey year.
+INCOME_SURVEY_YEAR = 2025
+INCOME_REFERENCE_YEAR = 2024
+INCOME_SNAPSHOT = DATA / "external" / "ilc_di03_income_2025.json"
+_income = json.loads(INCOME_SNAPSHOT.read_text(encoding="utf-8"))
+_filters = {"freq": "A", "age": "TOTAL", "sex": "T", "statinfo": "MED_EI",
+            "unit": "EUR", "time": str(INCOME_SURVEY_YEAR)}
+if any(_income["dimension"][key]["category"]["index"] != {value: 0}
+       for key, value in _filters.items()):
+    raise ValueError("Income snapshot has different filters; review its meaning before using it")
+if _income["id"] != ["freq", "age", "sex", "statinfo", "unit", "geo", "time"] or _income["size"] != [1, 1, 1, 1, 1, 4, 1]:
+    raise ValueError("Unexpected income snapshot dimensions")
+MEDIAN_INCOME = {geo.lower(): _income["value"][str(index)]
+                 for geo, index in _income["dimension"]["geo"]["category"]["index"].items()}
+if set(MEDIAN_INCOME) != {"es", "fr", "it", "ro"} or any(v <= 0 for v in MEDIAN_INCOME.values()):
+    raise ValueError("Missing or invalid income benchmark")
 INCOME_REFERENCE = "Eurostat ilc_di03, EU-SILC 2025 (income year 2024)"
+INCOME_SOURCE_URL = "https://ec.europa.eu/eurostat/databrowser/view/ilc_di03/default/table?lang=en"
+INCOME_COMPARISON_STATUS = "Unadjusted benchmark: November 2026 prices versus 2024 income"

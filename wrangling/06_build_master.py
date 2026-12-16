@@ -25,6 +25,7 @@ Exit code 1 when there are errors; the files are written anyway.
 import argparse
 import csv
 import sys
+from evidence_review import enrich_products, load_review
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -159,6 +160,7 @@ def main():
         sys.exit(f"{args.gold} does not exist: run python wrangling/05_agreement.py --gold first.")
     anchors = anchor_seeds(read_csv(ROOT / "annotation" / "seeds.csv"))
     products = {r["row_id"]: r for r in read_csv(DATA / "02_basket_products.csv")}
+    enrich_products(products, load_review())
     master, issues = build(anchors, read_csv(args.gold), products)
     master.sort(key=lambda m: (int(m["basket_id"]), m["profile"] != "private_label", COUNTRIES.index(m["country"])))
 

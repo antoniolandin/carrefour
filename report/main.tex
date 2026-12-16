@@ -22,6 +22,9 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\captionsetup[table]{labelfont=bf}
+\captionsetup[figure]{labelfont=bf}
 \usepackage{subcaption}
 \usepackage{enumitem}
 \usepackage{amsmath}
@@ -50,26 +53,80 @@
     {\end{quote}}
 
 \title{\textbf{\reporttitle}}
-\author{
-    \textbf{Antonio Cabrera Landín} \quad \textbf{Javier Valldecabres Casas} \quad \textbf{Laia Jané Pagès} \quad \textbf{Cristina Tuá Silvestre} \\
-    IT University of Copenhagen \\
-    \texttt{\{\todo{email}, s25444, s25266, s25429\}@itu.dk} \\
+\author{%
+    \begin{tabular}{@{}c@{\hspace{2em}}c@{}}
+        \textbf{Antonio Cabrera Landín} &
+        \textbf{Javier Valldecabres Casas} \\
+        IT University of Copenhagen &
+        IT University of Copenhagen \\
+        \texttt{s25442@itu.dk} &
+        \texttt{s25444@itu.dk} \\[0.6em]
+        \textbf{Laia Jané Pagès} &
+        \textbf{Cristina Tuá Silvestre} \\
+        IT University of Copenhagen &
+        IT University of Copenhagen \\
+        \texttt{s25266@itu.dk} &
+        \texttt{s25429@itu.dk}
+    \end{tabular}\\[1em]
     \url{\githuburl}
 }
-\date{\small \coursename, course code \coursecode}
+\date{}
 
 \begin{document}
 
-% ---------------------------------------------------------------------------
-% Título a todo el ancho; el enunciado pide el enlace a GitHub en la primera página
-% ---------------------------------------------------------------------------
+\begin{titlepage}
+    \thispagestyle{empty}
+    \centering
+    \sffamily
+    \vspace*{2.5cm}
+
+    {\LARGE\bfseries
+    Data in the Wild:\\[0.35em]
+    Wrangling and Visualising Data\par}
+
+    \vspace{1.8cm}
+    {\large
+    Antonio Cabrera Landín\\[0.35em]
+    Javier Valldecabres Casas\\[0.35em]
+    Laia Jané Pagès\\[0.35em]
+    Cristina Tuá Silvestre\par}
+
+    \vspace{0.8cm}
+    {\normalsize Class code: \coursecode\par}
+    \vspace{0.5cm}
+    {\normalsize Autumn 2026\\[0.35em]
+    21 December 2026\par}
+
+    \vspace{1.2cm}
+    \includegraphics[width=\textwidth]{figures/itu_logo.png}
+    \vfill
+\end{titlepage}
+
+% The report starts on page 1, after the unnumbered cover.
+\setcounter{page}{1}
+
 \maketitle
 
 % ---------------------------------------------------------------------------
 % Resumen (2021 y 2022 lo tienen; 150-250 palabras)
 % ---------------------------------------------------------------------------
 \begin{abstract}
-Comparing food prices across international borders is complicated by varying product ranges, package sizes, currencies, and local purchasing power. This study investigates the cost, availability, and relative affordability of a functionally equivalent food basket across Carrefour online supermarkets in four European countries: France, Spain, Italy and Romania. We collect item-level data across core product families—including UHT milk, rice, pasta, flour or cooking oil. To ensure robust cross-border comparisons, products are matched via verified barcodes (EANs) and manual annotations that categorize matches as identical, equivalent, or unmatched. Furthermore, we contextualize absolute price differences by evaluating the relative income burden of the basket against Eurostat median equivalised net income. Our findings highlight \todo{Cuando haya resultados}.
+Comparing supermarket prices across countries requires accounting for different
+products, package sizes and currencies. We analyse a fixed Carrefour food
+basket using online product data collected for selected stores and listings
+in Spain, France, Italy and Romania, with collection dates approximated by
+November 2026 file commits. A reproducible pipeline standardises units and
+currencies, validates barcodes, generates matching candidates and combines
+annotation decisions with documented product evidence. Of 22 intended items,
+15 are comparable in both economy and brand profiles across all four countries.
+Using identical, analyst-selected quantities, the weekly-equivalent economy
+basket costs EUR 8.40--11.70 and the brand basket EUR 10.68--14.53. Romania has
+the lowest economy cost, while Italy has the lowest brand cost. To compare
+costs with observed 2024 median equivalised income, we express basket costs
+at estimated 2024 food-price levels using national food and non-alcoholic
+beverage inflation. Romania has the highest adjusted basket-to-income share
+in both profiles despite its relatively low prices. We also estimate earlier
+food-price equivalents for 2020--2025.
 \end{abstract}
 
 % ---------------------------------------------------------------------------
@@ -87,14 +144,33 @@ We used generative AI tools in the following parts of the project. All AI-genera
 % ---------------------------------------------------------------------------
 \section{Introduction}
 % Context, por qué no existe un dataset así y pregunta(s) de investigación explícitas.
-Comparing supermarket food prices across international borders is notoriously challenging due to structural differences in product ranges, package sizes, promotional strategies, local taxes, and household purchasing power. While official national consumer price indices provide broad macroeconomic overviews, they rarely reveal how specific, itemized grocery baskets vary at a single multi-national retailer. Carrefour provides a unique case study for cross-country price transparency, operating online supermarkets across multiple European markets with overlapping product ecosystems. 
+A supermarket basket cannot be compared across countries simply by adding
+advertised prices. Package sizes differ, product variants may not meet the
+same requirements, and an item missing from a collected listing is not
+necessarily unavailable in the market. Differences in income also mean that
+a lower basket price need not imply a lower income burden.
 
-To bridge this gap, this study investigates how a standardized, functionally equivalent food basket—spanning core product categories such as dairy, grains, oils, and canned goods—varies across four European countries: France, Spain, Italy, and Romania. By combining web-scraped catalog data with barcode (EAN) matching and Open Food Facts enrichment, we account for both identical products and local equivalents. Furthermore, we contextualize absolute price differences by evaluating the relative income burden of the basket using Eurostat median disposable income data.
+This project compares the cost and comparability of a fixed food basket in
+Carrefour online listings for Spain, France, Italy and Romania. Starting from
+22 intended items, we standardise quantities and currencies and identify
+identical products where valid EANs are available, or functionally equivalent
+alternatives where the matching requirements are satisfied. We compare economy
+and brand profiles using the same items and assumed quantities across countries.
+The aim is to describe selected products and stores, not to estimate national
+average prices, stock availability or the cost of a complete weekly diet.
+
+We also compare annualised basket costs with Eurostat's observed 2024 median
+equivalised income. Because product prices refer approximately to November
+2026, we use each country's food and non-alcoholic beverage price index to
+estimate costs at 2024 food-price levels before calculating income shares.
+These are indicative comparisons, not measurements of actual 2026 household
+affordability. Estimates for earlier food-price levels provide additional
+context, while the collected 2026 prices remain the main price comparison.
 
 Our project aims to answer the following research questions:
 \begin{itemize}
     \item \textbf{RQ1:} How do the total cost and product availability of a functionally equivalent Carrefour food basket vary across France, Spain, Italy, and Romania?
-    \item \textbf{RQ2:} To what extent can identical products (verified via EAN) versus equivalent alternatives be matched across these markets, and how do matching uncertainties affect observed price gaps?
+    \item \textbf{RQ2:} To what extent can identical products (verified via EAN) versus equivalent alternatives be matched across these markets, and how do matching uncertainties affect observed price gaps? \todo{answer}
     \item \textbf{RQ3:} How does the relative affordability (income burden) of the basket differ across these countries when evaluated against national median equivalised net income?
 \end{itemize}
 
@@ -152,27 +228,45 @@ Carrefour Romania sells groceries online through the delivery platform Bringo, s
 % ---------------------------------------------------------------------------
 \section{Data processing}
 \label{sec:processing}
-The processing is implemented as three scripts in \texttt{wrangling/} that read the raw files without modifying them and write their outputs to \texttt{data/}. Patterns, exchange rates and basket rules are kept in \texttt{wrangling/config.py}.
+The reproducible pipeline in \texttt{wrangling/} reads the raw country files
+without modifying them. Steps 01--03 harmonise the schema, standardise units
+and currencies, filter the intended basket families and generate matching
+candidates. Steps 04--05 prepare the annotation task, calculate annotator
+agreement and export final matching decisions. Documented product evidence
+and its provenance are retained separately from the independent annotations.
+Step 06 builds the final master basket, preserving the selected products,
+matching labels and price-basis limitations.
+
+Step 07 calculates coverage, basket costs, relative-price indices and
+unadjusted income shares. Step 08 expresses costs at estimated 2024 food-price
+levels for comparison with 2024 income. Steps 09--11 generate coverage,
+item-price and food-inflation visualisations; step 13 estimates basket costs
+at earlier annual food-price levels. Generated tables and source
+snapshots are stored in \texttt{data/}, annotation materials in
+\texttt{annotation/}, and figures in \texttt{report/figures/}. Shared matching
+rules, currency settings and the active quantity assumptions are defined in
+\texttt{wrangling/config.py}. The following subsections explain the processing
+choices and final inclusion rules; annotation procedures are described separately.
 
 \subsection{Schema harmonization}
 \label{sec:schema}
-\texttt{01\_standardize.py} converts the four files into one table with one row per raw record (\num{10343} rows) and a common set of fields: country, store, URL, source identifier, barcode and barcode status, original and normalised name, brand, package size, prices, promotion flag and provenance columns.
+\texttt{01\_standardize.py} converts the four files into one table with one row per raw record (\num{10343} rows) and a common set of fields: country, store, URL, source identifier, barcode and barcode status, original and normalised name, brand, package size, prices, promotion flag and provenance columns.\\
 
-\textbf{Collection date.} Since no timestamp was scraped, the date of the last git commit of each result file is used: 11 November 2026 for Spain, 13 November for France and Romania, and 14 November for Italy. This is an upper bound of the true collection date.
+\textbf{Collection date.} Since no timestamp was scraped, the date of the last git commit of each result file is used: 11 November 2026 for Spain, 13 November for France and Romania, and 14 November for Italy. This is an upper bound of the true collection date.\\
 
-\textbf{Currency.} Romanian prices are converted with the euro reference rate of the European Central Bank for 13 November 2026, 1 EUR = 5.3494 RON \cite{ecb2026ron}. The local price, the rate and its date are kept in every row.
+\textbf{Currency.} Romanian prices are converted with the euro reference rate of the European Central Bank for 13 November 2026, 1 EUR = 5.3494 RON \cite{ecb2026ron}. The local price, the rate and its date are kept in every row.\\
 
-\textbf{Package size and unit price.} The size is read from the pack-size field when it exists (France) and otherwise from the product name with regular expressions that recognise single sizes and multipacks (for example \texttt{6 x 1,5 L} or \texttt{Pack de 3 latas de 52 g}). Quantities are converted to kilograms, litres or units (eggs), and the unit price is the price divided by the total quantity. In France the unit price displayed by the retailer is also stored; when it disagrees with the computed one by more than 5\,\% or uses another basis, the displayed value prevails and the row is flagged (18 basket products).
+\textbf{Package size and unit price.} The size is read from the pack-size field when it exists (France) and otherwise from the product name with regular expressions that recognise single sizes and multipacks (for example \texttt{6 x 1,5 L} or \texttt{Pack de 3 latas de 52 g}). Quantities are converted to kilograms, litres or units (eggs), and the unit price is the price divided by the total quantity. In France the unit price displayed by the retailer is also stored; when it disagrees with the computed one by more than 5\,\% or uses another basis, the displayed value prevails and the row is flagged (18 basket products).\\
 
 \textbf{Promotions and availability.} The regular and promotional price columns are left empty and marked \texttt{not\_observed} in all countries. The Spanish promotion label and promotion wording found in Romanian names (for example ``3 la pret de 2'') are kept only as a flag. Availability is \texttt{not\_observed} everywhere.
 
 \subsection{Data quality}
 \label{sec:quality}
-\textbf{Barcodes.} Each code is checked for length and for the GS1 check digit. Codes whose prefix is 20--29 or 02 are retailer-internal (typically variable-weight fresh products), are valid only inside one country and are excluded from cross-country matching: 275 rows in Spain, 2 in France and 2 in Italy. A further 20 Italian codes fail the check digit, 19 French identifiers are not barcodes, and all Romanian rows lack one.
+\textbf{Barcodes.} Each code is checked for length and for the GS1 check digit. Codes whose prefix is 20--29 or 02 are retailer-internal (typically variable-weight fresh products), are valid only inside one country and are excluded from cross-country matching: 275 rows in Spain, 2 in France and 2 in Italy. A further 20 Italian codes fail the check digit, 19 French identifiers are not barcodes, and all Romanian rows lack one.\\
 
-\textbf{Lost decimals in Spain.} Spanish names lost the decimal comma, so a 1.5-litre bottle appears as ``15 L''. For sizes in kilograms or litres with two or more digits the decimal point is restored after the first digit (``15 L'' becomes 1.5\,l, ``125 L'' becomes 1.25\,l), except for two-digit values ending in zero. The 41 basket products affected are flagged for manual verification.
+\textbf{Lost decimals in Spain.} Spanish names lost the decimal comma, so a 1.5-litre bottle appears as ``15 L''. For sizes in kilograms or litres with two or more digits the decimal point is restored after the first digit (``15 L'' becomes 1.5\,l, ``125 L'' becomes 1.25\,l), except for two-digit values ending in zero. The 41 basket products affected are flagged for manual verification.\\
 
-\textbf{Basket filter.} \texttt{02\_filter\_basket.py} assigns rows to basket lines. Each of the 22 lines has one inclusion pattern per language, applied to the normalised name (lower case, accents removed), and one exclusion pattern for derived products of another family (for example sauces, frozen fries, flavoured water or pet food). For Italy the site category can replace the inclusion pattern. The rules only remove other product families; variants such as organic or wholegrain products are kept for the matching step. Of the \num{10343} rows, \num{2210} are assigned to the basket, \num{7496} match no basket family, 566 are derived products and 71 are duplicates of a product already kept. Every excluded row is written to a separate file with its reason. The rules are heuristic and some unrelated products remain, mainly in Romania.
+\textbf{Basket filter.} \texttt{02\_filter\_basket.py} assigns rows to basket lines. Each of the 22 lines has one inclusion pattern per language, applied to the normalised name (lower case, accents removed), and one exclusion pattern for derived products of another family (for example sauces, frozen fries, flavoured water or pet food). For Italy the site category can replace the inclusion pattern. The rules only remove other product families; variants such as organic or wholegrain products are kept for the matching step. Of the \num{10343} rows, \num{2210} are assigned to the basket, \num{7496} match no basket family, 566 are derived products and 71 are duplicates of a product already kept. Every excluded row is written to a separate file with its reason. The rules are heuristic and some unrelated products remain, mainly in Romania.\\
 
 \textbf{Review flags.} Besides the flags above, 74 basket products are marked as sold by variable weight and 70 have a unit price more than four times above or below the median of their basket line and country. Flagged rows are kept, not deleted.
 
@@ -183,33 +277,361 @@ Only 23 valid barcodes of the basket products appear in more than one country (t
     \item \textbf{Private label}: the basic Carrefour own-brand product (lines such as Classic or Simpl before organic or premium lines); if there is none, the cheapest basic product of another brand, marked as a fallback.
     \item \textbf{Leading brand}: the brand that offers the basic variant in most countries; if no brand is shared, the local brand with the largest basic assortment. In Romania, which has no brand field, a brand is recognised only when a brand known from the other countries appears in the name. This profile is not generated for the four unbranded fresh lines, nor is a private-label profile for Coca-Cola and Nutella.
 \end{itemize}
-For each line and profile the script chooses one common format, the unit size that the basic products of most countries share, and ranks candidates by closeness to that format, by whether they are the basic variant, by own-brand tier and by a bonus for a barcode shared with another country; multipacks are penalised when the common format is a single unit. Basic variants always rank before special ones.
+For each line and profile the script chooses one common format, the unit size that the basic products of most countries share, and ranks candidates by closeness to that format, by whether they are the basic variant, by own-brand tier and by a bonus for a barcode shared with another country; multipacks are penalised when the common format is a single unit. Basic variants always rank before special ones.\\
 
-Every candidate receives a suggested label. \emph{Identical} requires the same valid barcode in another country and the same parsed format, so it is never suggested for Romania. \emph{Equivalent} is suggested for a basic variant with a comparable format and a known unit price. \emph{Unmatched} is suggested otherwise, including when no candidate exists; doubtful matches are not merged. The output is a review workbook with 564 candidate rows for 160 combinations of line, profile and country (the suggested product and up to three alternatives), the alert flags and empty columns for the reviewer's choice, label, confidence and notes. Before manual review the first-ranked suggestions are 12 identical, 126 equivalent and 22 unmatched, 13 of the latter because no candidate exists. \todo{Etiquetas finales tras la revisión manual (ver la sección Annotation).}
+Every candidate receives a suggested label: 
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Identical} requires the same valid barcode in another country and the same parsed format, so it is never suggested for Romania. 
+    \item \textbf{Equivalent} is suggested for a basic variant with a comparable format and a known unit price. 
+    \item \textbf{Unmatched} is suggested otherwise, including when no candidate exists; doubtful matches are not merged. 
+\end{itemize}
+The output is a review workbook with 564 candidate rows for 160 combinations of line, profile and country (the suggested product and up to three alternatives), the alert flags and empty columns for the reviewer's choice, label, confidence and notes. Before manual review the first-ranked suggestions are 12 identical, 126 equivalent and 22 unmatched, 13 of the latter because no candidate exists. \todo{Etiquetas finales tras la revisión manual (ver la sección Annotation).}
 
 % ---------------------------------------------------------------------------
+\subsection{Basket inclusion and exclusions}
+\label{sec:basket-exclusions}
+A basket item enters a country's comparison only when it has an accepted
+identical or equivalent match and a usable unit price on the required basis.
+For the common basket, these conditions must hold in all four countries;
+otherwise the item is excluded from every country's total. No missing price
+is imputed. The final coverage is shown in \Cref{fig:coverage}.
+
+The following items are excluded from the common comparison:
+\begin{itemize}
+    \item \textbf{Extra virgin olive oil:} the collected Italian products do
+    not establish the required extra virgin specification.
+    \item \textbf{White sugar:} the collected Romanian candidates do not
+    establish the required loose granulated format; they include sticks,
+    sachets and cubes.
+    \item \textbf{Still water:} the Italian extract contains sparkling or
+    effervescent water, rather than the required still water.
+    \item \textbf{Fresh tomatoes:} an Italian equivalent is accepted, but
+    its historical kilogram price cannot be verified from the collected fields.
+    A later product-page weight is not substituted into the main calculation.
+    \item \textbf{Bananas:} accepted Italian and Romanian matches lack verified
+    historical kilogram prices. Later listings or assumed piece weights cannot
+    establish the missing collection-time price basis.
+    \item \textbf{Eggs:} the French candidates are free-range or organic,
+    whereas the Spanish reference requires barn-reared eggs. Rearing system
+    is a required matching attribute.
+    \item \textbf{Corn flakes (economy profile only):} no collected Italian
+    candidate satisfies the conventional seed's requirements. Accepted organic
+    alternatives qualify for the brand profile, whose reference seed is organic.
+\end{itemize}
+
+These rules leave 15 common economy items and 16 common brand items. The direct
+profile comparison uses the intersection of 15 items. Exclusions reflect
+the collected evidence, not proof that products are unavailable nationally.
+
 \section{Annotation}
 % Los tres ejemplos anotan datos a mano y miden el acuerdo entre anotadores.
-\todo{Qué se anota (p. ej. qué producto corresponde a cada línea de la cesta), guía de anotación y acuerdo entre anotadores \cite{cohen1960}.}
+\todo{CRIS-JAVI!!! Qué se anota (p. ej. qué producto corresponde a cada línea de la cesta), guía de anotación y acuerdo entre anotadores \cite{cohen1960}.}
 
 % ---------------------------------------------------------------------------
 \section{Results and discussion}
 % En 2025: análisis exploratorio con muchas figuras; en 2021/2022: resultados y discusión separados.
 
 \subsection{Exploratory data analysis}
-\todo{Distribución de precios, cobertura de la cesta por país.}
+The inclusion rules and reasons for exclusions are defined in
+\Cref{sec:basket-exclusions}.
+\Cref{fig:coverage} distinguishes whether an intended basket item has a
+comparable product and usable unit price, rather than merely appearing among
+the collected search results. The rows follow the original 22-item basket
+order; the four country columns are repeated in economy and brand panels so
+the same positions can be compared directly. Discrete colours encode categories,
+and the letters C, N and P repeat their meaning.
 
-% figure ocupa una columna; figure* (o table*) ocupa las dos y va arriba de una página
-\begin{figure}[ht]
+\textit{C} denotes a reference seed or accepted identical/equivalent match with a usable
+unit price on the required basis. \textit{N} denotes no accepted match among the collected candidates. \textit{P} denotes an accepted match whose historical unit price or quantity basis is missing or unverified. A blue C does not imply identical barcodes. Neither N nor P establishes that a product is absent from the country or from Carrefour's full catalogue.
+
+In \Cref{fig:coverage}, Spain, France, Italy and Romania have 22, 21, 17 and
+20 individually comparable lines, respectively; the brand counts are 22, 21,
+18 and 20. The common baskets are smaller because a row must have C in
+all four countries: 15 economy lines and 16 brand lines. Italian fresh
+tomatoes and Italian/Romanian bananas show P in both panels, separating price
+evidence gaps from unmatched products. Corn flakes are the only coverage
+difference between profiles: they enter the brand basket in all four countries,
+while Italy has no accepted match for the economy seed. 
+
+\begin{figure*}[ht]
     \centering
-    % \includegraphics[width=\linewidth]{precios_por_pais.pdf}
-    \framebox[\linewidth]{\rule{0pt}{4cm}\todo{figura}}
-    \caption{\todo{Pie de figura.}}
-    \label{fig:prices}
-\end{figure}
+    \includegraphics[width=\textwidth]{figures/coverage_matrix.png}
+    \caption{Price-comparison coverage of the 22 intended basket items.
+    \textit{C}: accepted match or Spanish reference product with usable unit price; \textit{N}: no accepted match in collected candidates; \textit{P}: accepted match with missing/unverified unit price or incompatible quantity basis.
+    Country headers count C cells. A row enters a profile's common basket only
+    when all four cells are C. Spain supplies the reference products; different seeds and variant requirements can produce different coverage across profiles.}
+    \label{fig:coverage}
+\end{figure*}
+
+\subsection{Item-level price differences}
+\Cref{fig:item-prices} shows the same 15 items comparable in both profiles
+and all four countries. For item $i$, profile $b$ and country $c$, let $p_{ibc}$
+denote the selected unit price in euros on a common item-specific basis
+(kg, litre or unit). We calculate the reference
+$g_{ib}=(\prod_c p_{ibc})^{1/4}$, the four-country geometric mean, and display
+$100(p_{ibc}/g_{ib}-1)$. We use the geometric mean because the comparison concerns proportional price differences: it gives each country equal weight and treats reciprocal price ratios symmetrically. This choice is also
+consistent with the geometric price index used in the basket analysis. 
+
+The pattern in \Cref{fig:item-prices} is heterogeneous rather than uniformly cheaper or more expensive
+in one country. For example, the selected Romanian economy yogurt costs
+EUR 3.52/kg, 80.08\,\% above its four-country reference.
+Spanish brand-profile tuna is 62.79\,\% above its reference, while Romanian
+brand-profile flour is 53.94\,\% below its reference. These comparisons concern
+the selected products and stores, including accepted equivalent alternatives,
+not nationally representative average prices. 
+
+References are calculated separately for each item and profile; a colour
+difference between panels is not a direct measure of the economy-to-brand
+premium. Likewise, a large percentage gap is not necessarily a large contributor
+to the basket total: its monetary contribution also depends on the item's
+reference price and assumed quantity. 
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/item_price_comparison.png}
+    \caption{Unit-price differences for the same 15 items in both profiles.
+    Each cell shows the selected country's price relative to the four-country
+    geometric mean for that item and profile: zero is the reference, blue is
+    lower and red is higher. The prices are November 2026 commit-date
+    proxies, and accepted equivalents need not be identical products. References
+    differ by profile, so the cells do not directly measure brand premiums.}
+    \label{fig:item-prices}
+\end{figure*}
 
 \subsection{Basket price comparison}
-\todo{Respuesta a RQ1 (ver \cref{fig:prices}).}
+The quantities define a revised illustrative fixed basket. They were selected after comparison with MAPA's 2024 Spanish household-purchase
+averages, but are not direct estimates or uniform roundings of those averages
+\cite{mapa2024purchases,mapa2026definitions}. For example, the scenario assigns
+0.25 kg each to spaghetti and rice, 0.2 kg to chicken breast, 0.5 litres to whole
+milk and 0.05 kg to butter. The full vector is listed in \Cref{tab:quantities}.
+Quantities are identical across countries and profiles. These are assumptions
+for a partial basket, not validated adult-equivalent needs, a nutritional
+recommendation or a complete weekly food budget. Income ratios are illustrative
+benchmarks rather than measured household affordability.
+
+
+\begin{table*}[ht]
+    \centering
+    \small
+    \begin{tabular}{lrlr}
+        \toprule
+        Item & Weekly quantity & Item & Weekly quantity \\
+        \midrule
+        Spaghetti & 250 g & Corn flakes & 100 g \\
+        Rice & 250 g & Still bottled water & 6 L \\
+        Extra virgin olive oil & 100 ml & Chicken breast & 200 g \\
+        Wheat flour & 100 g & Fresh tomatoes & 250 g \\
+        White sugar & 50 g & Fresh potatoes & 500 g \\
+        Ground coffee & 50 g & Apples & 250 g \\
+        Crushed tomato & 75 g & Bananas & 250 g \\
+        Tuna in oil & 100 g & Eggs & 6 units \\
+        Whole milk & 0.5 L & Sliced bread & 200 g \\
+        Plain yogurt & 200 g & Coca-Cola & 500 ml \\
+        Unsalted butter & 50 g & Nutella & 25 g \\
+        \bottomrule
+    \end{tabular}
+    \caption{Analyst-selected quantities for all 22 intended basket items.
+    Only the 15 items comparable in both profiles and all four countries enter
+    the main cost comparison; assigning a quantity does not resolve a coverage gap.}
+    \label{tab:quantities}
+\end{table*}
+
+Weekly cost is the sum of each unit price multiplied by its assumed weekly
+quantity. It permits fractional packs and measures the cost of the assumed
+quantities, rather than a checkout bill for whole packages. Annualised cost
+multiplies this figure by 52 and assumes identical prices and quantities in
+every week. The separate price index is
+an unweighted geometric mean of item-level price relatives to the four-country
+geometric mean. 
+
+As shown in \Cref{fig:coverage}, the economy profile has 15 comparable lines
+and the brand profile has 16.
+These profile-specific totals describe coverage, but cannot directly measure
+the additional cost of choosing the brand profile. We therefore also calculate
+the intersection of items comparable in \emph{both} profiles and all four
+countries. The resulting comparison uses the same 15 items and quantities;
+corn flakes, available only in the brand profile, are omitted from this view.
+No missing product or price is imputed.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \begin{tabular}{lrrr}
+        \toprule
+        Country & Economy & Brand & Extra (\%) \\
+        \midrule
+        Spain   & 8.63 & 14.53 & 68.40 \\
+        France  & 11.70 & 13.48 & 15.19 \\
+        Italy   & 9.73 & 10.68 & 9.81 \\
+        Romania & 8.40 & 11.53 & 37.30 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Weekly cost in EUR of the 15-item basket.
+    Extra cost is calculated from unrounded totals. Profiles include the
+    documented brand and fresh-product exceptions; they are not guaranteed
+    cheapest and most expensive products.}
+    \label{tab:same-items}
+\end{table}
+
+\Cref{tab:same-items,fig:basket-cost} show that Romania has the lowest economy
+cost (EUR 8.40), followed closely by Spain
+(EUR 8.63). Italy has the lowest brand cost (EUR 10.68). The brand premium
+ranges from 9.81\,\% in Italy to 68.40\,\% in Spain. These rankings are
+conditional on the selected products and assumed quantities.\\
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/basket_cost.png}
+    \caption{Same-item profile comparison. The income ratios use November 2026
+    price proxies and 2024 median equivalised income without inflation
+    adjustment; they are cross-period benchmarks.}
+    \label{fig:basket-cost}
+\end{figure*}
+
+\textbf{Income reference and date alignment.}
+We compare annualised basket costs with Eurostat's median equivalised annual
+income: EUR 20,367 for Spain, EUR 26,459 for France, EUR 22,062 for Italy and
+EUR 8,187 for Romania. Equivalisation adjusts household income for household size and composition, making incomes more comparable across different households.
+These figures describe income, not average salaries. They cover the total
+population, both sexes, and are expressed in euros \cite{eurostat2026income}.
+
+Although the data belong to the EU-SILC 2025 survey, the reported income was
+earned in 2024 \cite{eurostat2026silcmetadata}. The unadjusted ratios in
+\Cref{fig:basket-cost} therefore divide annualised basket costs at November
+2026 price proxies by 2024 annual income. They are reference comparisons
+between different years, not measurements of actual 2026 affordability.
+
+For Romania, converting income and basket costs from RON to euros using
+exchange rates from different periods can also affect the ratio. The next
+section therefore shows a comparison directly in RON and a separate inflation
+adjustment. That adjustment expresses basket costs at estimated 2024 food-price levels
+while keeping observed 2024 income unchanged.
+The unadjusted ratios are retained alongside these food-price-adjusted comparisons.
+\subsection{Basket costs at 2024 food-price levels}
+Our product prices refer approximately to November 2026, whereas the income
+benchmark refers to 2024. To compare them on a food-price basis, we estimate
+what the selected basket would cost at average 2024 food-price levels, keeping
+the observed 2024 income unchanged. The observed 2026 basket costs in
+\Cref{tab:same-items,fig:basket-cost} remain the main cross-country price comparison.
+The monthly food-price indices underlying the adjustment are documented in
+Appendix~\ref{app:food-price-trends} (\Cref{fig:inflation-trends}).
+
+We use Eurostat's HICP for food and non-alcoholic beverages, which covers the
+food, coffee and soft drinks in our basket \cite{eurostat2026hicp}. The saved
+snapshot was downloaded on 16 December 2026. October 2026 is the latest common
+month at or before collection without estimated, forecast or provisional
+observations. The one-month gap from our November price proxies is a limitation;
+no missing values are filled in. The series is \texttt{prc\_hicp\_minr},
+ECOICOP version 2, category \texttt{CP01}, on a consistent 2025=100 scale.
+
+For country $c$, let $\bar H^{F}_{c,2024}$ be the average food-price index over
+all twelve months of 2024. We calculate
+\[
+ f_c=\frac{H^{F}_{c,\mathrm{Oct\,2026}}}{\bar H^{F}_{c,2024}},
+ \qquad C^{2024F}_{bc}=\frac{C^{2026}_{bc}}{f_c},
+\]
+where $C^{2026}_{bc}$ is the observed weekly-equivalent basket cost for profile
+$b$ and $C^{2024F}_{bc}$ is its estimated cost at 2024 food-price levels.
+The adjusted income share is $100(52 C^{2024F}_{bc})/Y_{c,2024}$.
+Prices and income are in the same local currency for this ratio. For Romania,
+we use original RON product prices and observed annual income of 40,725 RON,
+avoiding euro conversions from different periods. Adjusted EUR costs in
+\Cref{tab:inflation} use the collection-date exchange rate for display only;
+they are not reconstructed historical euro prices.
+
+\Cref{tab:inflation} reports both the adjusted costs and their shares of
+observed 2024 income. These are national-category approximations: the food
+index does not track our exact Carrefour products or their basket weights.
+They are neither observed 2024 basket prices nor actual 2026 affordability.
+
+\begin{table}[ht]
+    \centering
+    \small
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabular}{@{}lrrrr@{}}
+        \toprule
+        & \multicolumn{2}{c}{Economy} & \multicolumn{2}{c}{Brand} \\
+        Country & \shortstack{Cost\\(EUR)} & \shortstack{Income\\(\%)}
+        & \shortstack{Cost\\(EUR)} & \shortstack{Income\\(\%)} \\
+        \midrule
+        Spain & 8.16 & 2.08 & 13.74 & 3.51 \\
+        France & 11.37 & 2.24 & 13.10 & 2.57 \\
+        Italy & 9.14 & 2.15 & 10.04 & 2.37 \\
+        Romania & 7.50 & 5.12 & 10.30 & 7.04 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Estimated weekly-equivalent cost at 2024 food-price levels and
+    annualised cost as a share of observed 2024 income, for the same 15 items.
+    Romanian EUR costs use collection-date FX for display; income shares use RON.}
+    \label{tab:inflation}
+\end{table}
+
+\Cref{fig:inflation-benchmark} compares shares before deflation (blue) and
+after expressing costs at 2024 food-price levels (orange). For example,
+Romania's economy basket costs approximately 44.93 RON per week at the
+collected prices. Dividing by its food-price factor of approximately 1.1195
+gives 40.13 RON at 2024 food-price levels. Repeating this amount for 52 weeks
+and dividing by the observed 2024 income of 40,725 RON gives approximately
+5.12\,\%, the orange economy bar. The corresponding unadjusted share is
+5.74\,\%. The decrease reflects expressing costs at earlier food-price levels,
+not an observed fall in prices or improvement in household finances.
+Romania remains the highest basket-to-income share in both profiles.
+The selected 15 items are only a partial food basket, not a complete food budget.
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/inflation_benchmark.png}
+    \caption{Annualised basket cost divided by observed 2024 income, using
+    collected 2026 costs (blue) or estimated costs at 2024 food-price levels
+    (orange). Local currency is used throughout. The adjustment changes costs,
+    not income; it does not measure actual 2026 affordability.}
+    \label{fig:inflation-benchmark}
+\end{figure*}
+
+\subsection{Estimated basket costs at earlier food-price levels}
+\Cref{fig:basket-history} extends the food-price adjustment to 2020--2026.
+For each country and profile, we multiply the collected 2026 weekly basket
+cost by the ratio of the annual-average food HICP in year $y$ to the October
+2026 food HICP:
+\[
+ \widehat C_{bc,y}=C^{2026}_{bc}
+ \frac{\bar H^{F}_{c,y}}{H^{F}_{c,\mathrm{Oct\,2026}}},
+ \qquad y=2020,\ldots,2025.
+\]
+All twelve monthly observations are required for each annual average. The
+extended Eurostat snapshot uses the same category, index basis and country
+selection as the 2024 adjustment \cite{eurostat2026hicp}. The 2024 estimates
+therefore agree with \Cref{tab:inflation} before rounding.
+
+Hollow points in \Cref{fig:basket-history} are estimates, not historical
+Carrefour price observations. Filled points are the collected November 2026
+price proxies. The 2026 endpoint is not a full-year mean: its food-index anchor
+is October, the latest common non-estimated month available in the snapshot.
+Dashed lines connect the reference points for readability and do not establish
+observed year-to-year product-price changes.
+
+For example, the Spanish economy basket is estimated at EUR 6.21 at 2020
+food-price levels, compared with its collected cost of EUR 8.63 in 2026.
+Romania's corresponding amounts are EUR 5.32 and EUR 8.40. These differences
+are implied by national food-price movements, not independently collected
+basket histories. The same 15 selected items and revised quantities are held
+fixed throughout; Romanian EUR values also hold the collection-date exchange
+rate fixed, isolating the food-index adjustment from exchange-rate movements.
+The further back the estimate, the stronger the assumption that this fixed
+basket followed the national category index.
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/basket_history.png}
+    \caption{Fixed-basket cost at estimated 2020--2025 annual food-price levels
+    (hollow points) and collected November 2026 price proxies (filled points).
+    Earlier values are reconstructed from national food and non-alcoholic
+    beverage HICP, not observed historical Carrefour prices. The 2026 point
+    is not an annual average; its index anchor is October 2026. Dashed lines
+    guide the eye. Basket quantities and the Romanian collection-date exchange
+    rate are held fixed.}
+    \label{fig:basket-history}
+\end{figure*}
 
 \subsection{Shared products}
 \todo{Respuesta a RQ2.}
@@ -228,6 +650,56 @@ Every candidate receives a suggested label. \emph{Identical} requires the same v
 % ---------------------------------------------------------------------------
 \appendix
 \section{Appendix}
+
+\subsection{Food-price trends}
+\label{app:food-price-trends}
+\Cref{fig:inflation-trends} places the inflation adjustment in its monthly
+context. It uses the same saved Eurostat food and non-alcoholic beverages HICP series and target month
+as step 08. Each national monthly index is divided by that country's arithmetic
+mean of the twelve 2024 monthly indices and multiplied by 100. The source's
+2025=100 reference is therefore re-expressed as each country's 2024 average=100;
+this rescales the series without changing its price relatives. January 2024
+need not equal 100.
+
+The figure contains 34 monthly observations per country, January 2024 to
+October 2026, with four panels using identical horizontal and vertical scales.
+Dots identify actual monthly observations and straight segments connect
+consecutive observations, without smoothing. Missing or estimated intermediate
+points would be left as gaps; all 136 plotted observations in this snapshot
+are present and non-estimated. Grey shading identifies the 2024 reference year,
+and the dashed line at 100 identifies its average. Country titles and direct
+endpoint labels avoid a separate, repeated legend.
+
+The endpoints in \Cref{fig:inflation-trends} show that, by October 2026,
+the normalised indices are 105.70 for Spain, 102.86 for France,
+106.42 for Italy and 111.95 for Romania, corresponding to increases of
+5.70\,\%, 2.86\,\%, 6.42\,\% and 11.95\,\% relative to each country's
+2024 annual average. Romania shows the largest cumulative rise and France
+the smallest among these four series. The endpoints agree with the factors
+used to deflate the basket costs. November remains excluded
+because a comparable non-estimated observation is not available for all four
+countries in the saved snapshot.
+
+These curves describe food and non-alcoholic beverage price changes, not
+Carrefour-specific basket price histories or actual income growth. Independently
+normalised national indices compare changes rather than absolute price levels:
+Romania's higher endpoint does not imply a higher absolute price level than
+the other countries. The plotted paths alone do not identify the causes of
+their differences.
+
+\begin{figure*}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{figures/inflation_trends.png}
+    \caption{Monthly food and non-alcoholic beverage price trends, January 2024 to October
+    2026. Each country's 2024 annual-average HICP is normalised to 100 (dashed
+    line); the reference year is shaded. Panels share the same axes. Points
+    are monthly observations, with no smoothing or imputation. Endpoint
+    percentages are cumulative differences from the country's 2024 average,
+    not year-on-year rates or cross-country price-level differences.
+    Source: Eurostat food and non-alcoholic beverages HICP
+    \cite{eurostat2026hicp}.}
+    \label{fig:inflation-trends}
+\end{figure*}
 
 \subsection{GitHub}
 \label{app:github}

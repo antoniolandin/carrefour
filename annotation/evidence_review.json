@@ -1,0 +1,805 @@
+{
+  "review_date": "2026-12-15",
+  "scope": "Applied supplementary final-match review. Original annotator workbooks, adjudication workbook and agreement remain unchanged. Steps 05 and 06 read this ledger; subsequent results include supported changes. Later prices and reconstructed Italian quantities are not used in the main historical comparison.",
+  "methodology": "Original annotation used only the sheets. These later web checks are a separate evidence-enrichment stage, not independent annotations or a human consensus meeting. Preserve all original row IDs and prices. Do not mix later prices or inferred variable weights silently into the historical comparison.",
+  "sources": {
+    "it_tomato": "https://www.carrefour.it/p/pomodoro-tondo-grappolo-i-categoria-italia-calibro-47-77/2033750000000.html",
+    "it_banana": "https://www.carrefour.it/p/banane-chiquita-sfuse/2131100000000.html",
+    "ro_banana": "https://www.bringo.ro/ro/stores/carrefour_hipermarket/fructe-proaspete-26",
+    "it_butter": "https://www.carrefour.it/p/latteria-soresina-burro-soresina-250-g/8004673220149.html",
+    "ecocesta": "https://www.carrefour.es/supermercado/copos-de-maiz-tostado-sin-azucar-anadido-ecocesta-400-g/R-590205661/p",
+    "pronat": "https://www.bringo.ro/ro/stores/carrefour-market/bacanie-bio-9/products/fulgi-de-porumb-natur-bio-250g-pronat-vendor-5-14528426/10263285",
+    "barnhouse": "https://www.carrefour.fr/p/barnhouse-136220-cereales-pour-petit-dejeuner-375-g-corn-flakes-4021234402336"
+  },
+  "recommendations": [
+    {
+      "row_id": "it-00534",
+      "name": "Pomodoro tondo grappolo I categoria Italia calibro 47-77",
+      "units": [
+        "U086",
+        "U089"
+      ],
+      "original_letters": {
+        "U086": null,
+        "U089": null
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Standard vine tomato. Exact product page confirms a 1 kg reference listing; applying that quantity to the saved EUR 2.99 is a reconstruction, not an observed historical unit price.",
+      "collected_price_local": "2.99",
+      "currency": "EUR",
+      "collected_unit_price_eur": "",
+      "source_url": "",
+      "confidence": "medium",
+      "final_comment": "Standard vine tomatoes meet the size rule. Added from the wider dataset. The original extract omitted the reference weight, so the historical unit price remains blank; the later 1 kg listing is documented separately.",
+      "previous_final_decisions": {
+        "U086": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "medium",
+          "note": "No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify. | No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify.",
+          "match_row_id": ""
+        },
+        "U089": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "medium",
+          "note": "No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify. | No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify.",
+          "match_row_id": ""
+        }
+      }
+    },
+    {
+      "row_id": "ro-01395",
+      "name": "Rosii Vrac Import Per Kg",
+      "units": [
+        "U087",
+        "U090"
+      ],
+      "original_letters": {
+        "U087": null,
+        "U090": null
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Ordinary loose tomatoes explicitly sold per kg in the saved name. Collected 11.99 RON/kg; parser missed the basis. Review variety preference against the seed before final selection.",
+      "collected_price_local": "11.99",
+      "currency": "RON",
+      "collected_unit_price_eur": "",
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-vrac-import-per-kg-27000991-2-ro/874461",
+      "confidence": "medium",
+      "final_comment": "Ordinary loose tomatoes meet the standard-tomato specification. No qualifying plum tomato was collected; chose the lowest-priced standard alternative. Added from the wider dataset. The original name explicitly says per kg, so the saved 11.99 RON is a kilogram price.",
+      "previous_final_decisions": {
+        "U087": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "medium",
+          "note": "No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify. | No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify.",
+          "match_row_id": ""
+        },
+        "U090": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "medium",
+          "note": "No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify. | No clear match was selected. Standard fresh tomatoes are required; cherry, cocktail and small specialty types do not qualify.",
+          "match_row_id": ""
+        }
+      }
+    },
+    {
+      "row_id": "ro-01389",
+      "name": "Rosii Roz Per Kg",
+      "units": [
+        "U087",
+        "U090"
+      ],
+      "original_letters": {
+        "U087": null,
+        "U090": null
+      },
+      "recommended_label": "equivalent",
+      "status": "alternative",
+      "reason": "Pink standard tomato, explicit per-kg basis in saved name; alternative subject to variety tie-break.",
+      "collected_price_local": "15.99",
+      "currency": "RON",
+      "collected_unit_price_eur": "",
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/326341-ro/8923533"
+    },
+    {
+      "row_id": "ro-01538",
+      "name": "Rosii Crete per kg",
+      "units": [
+        "U087",
+        "U090"
+      ],
+      "original_letters": {
+        "U087": null,
+        "U090": null
+      },
+      "recommended_label": "equivalent",
+      "status": "alternative",
+      "reason": "Ribbed standard tomato, explicit per-kg basis in saved name; alternative subject to variety tie-break.",
+      "collected_price_local": "19.99",
+      "currency": "RON",
+      "collected_unit_price_eur": "",
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/ROSII-INDIGO-ROZE-RO-22500984-2-ro/34731236"
+    },
+    {
+      "row_id": "it-00618",
+      "name": "Banane Chiquita Sfuse",
+      "units": [
+        "U104",
+        "U107"
+      ],
+      "original_letters": {
+        "U104": "A",
+        "U107": "B"
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Conventional Cavendish dessert banana. Origin is only a preference. Exact later page shows EUR 1.98/kg, 0.85 kg reference and EUR 1.68 estimated total; original saved total is EUR 1.68. Generic banana it-00617 may win brand-type preference but has unresolved quantity.",
+      "collected_price_local": "1.68",
+      "currency": "EUR",
+      "collected_unit_price_eur": "",
+      "source_url": "",
+      "confidence": "medium",
+      "final_comment": "Conventional dessert bananas qualify; Canary origin is a preference. Kept the same verified Chiquita alternative used for the other banana seed. Generic Italian bananas still need a price-basis check. The original kilogram price remains unverified and is excluded from historical costs.",
+      "previous_final_decisions": {
+        "U104": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "low",
+          "note": "No clear match was selected. Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison. | No clear match was selected. Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison.",
+          "match_row_id": ""
+        },
+        "U107": {
+          "label": "equivalent",
+          "source": "agreed",
+          "confidence": "high",
+          "note": "Selected B: Banane Chiquita Sfuse (unknown). Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison. | Selected B: Banane Chiquita Sfuse (unknown). Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison.",
+          "match_row_id": "it-00618"
+        }
+      }
+    },
+    {
+      "row_id": "ro-02351",
+      "name": "W Banane Vrac Per Bucata",
+      "units": [
+        "U105",
+        "U108"
+      ],
+      "original_letters": {
+        "U105": "B",
+        "U108": "A"
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Conventional dessert banana. Saved 1.39 RON is estimated per piece, not per kg. Later general Carrefour listing shows 6.99 RON/kg; historical Orhideea rate remains unverified.",
+      "collected_price_local": "1.39",
+      "currency": "RON",
+      "collected_unit_price_eur": "",
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Banane-vrac-per-bucata-27000920-2-ro/886785",
+      "confidence": "medium",
+      "final_comment": "Conventional dessert bananas qualify; Canary origin is a preference. Baby and organic bananas do not match this seed. The saved 1.39 RON is an estimated piece price; no historical kilogram price is substituted.",
+      "previous_final_decisions": {
+        "U105": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "low",
+          "note": "No clear match was selected. Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison. | No clear match was selected. Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison.",
+          "match_row_id": ""
+        },
+        "U108": {
+          "label": "equivalent",
+          "source": "agreed",
+          "confidence": "high",
+          "note": "Selected A: W Banane Vrac Per Bucata (unknown). Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison. | Selected A: W Banane Vrac Per Bucata (unknown). Dessert bananas can qualify across origins; missing weight prevents a price-per-kg comparison.",
+          "match_row_id": "ro-02351"
+        }
+      }
+    },
+    {
+      "row_id": "it-00433",
+      "name": "Latteria Soresina Burro Soresina 250 g",
+      "units": [
+        "U062",
+        "U065"
+      ],
+      "original_letters": {
+        "U062": "A",
+        "U065": "E"
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Exact EAN page establishes no added salt and 83% fat. Retain collected EUR 2.35/250g = EUR 9.40/kg. Other unverified butter candidates remain unverified.",
+      "collected_price_local": "2.35",
+      "currency": "EUR",
+      "collected_unit_price_eur": "9.4",
+      "source_url": "",
+      "confidence": "medium",
+      "final_comment": "The exact product information confirms no added salt and about 82% fat. Selected the verified standard 250 g butter. Kept the collected price of EUR 2.35, equivalent to EUR 9.40/kg.",
+      "previous_final_decisions": {
+        "U062": {
+          "label": "unmatched",
+          "source": "adjudicated",
+          "confidence": "",
+          "note": "None of the offered butter names or supplied fields confirms the required unsalted status. A confident equivalent cannot be established.",
+          "match_row_id": ""
+        },
+        "U065": {
+          "label": "unmatched",
+          "source": "adjudicated",
+          "confidence": "",
+          "note": "No candidate explicitly confirms unsalted butter in the supplied information. Brand or price alone cannot establish this required attribute.",
+          "match_row_id": ""
+        }
+      }
+    },
+    {
+      "row_id": "fr-00249",
+      "name": "Corn Flakes Bio En Vrac 500g VRACBIO",
+      "units": [
+        "U070"
+      ],
+      "original_letters": {
+        "U070": "A"
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Organic plain corn flakes 500g, national brand. Ecocesta is confirmed organic. Barnhouse 375g could win on size if its organic status is confirmed.",
+      "collected_price_local": "6.84",
+      "currency": "EUR",
+      "collected_unit_price_eur": "13.68",
+      "source_url": "https://www.carrefour.fr/p/corn-flakes-bio-en-vrac-500g-9638159074538?s=2338",
+      "confidence": "medium",
+      "final_comment": "Ecocesta is organic, so selected verified organic plain corn flakes. Of the verified national-brand alternatives, 500 g is closest to the 400 g seed. Barnhouse 375 g remains unverified for organic status and may change this choice if confirmed.",
+      "previous_final_decisions": {
+        "U070": {
+          "label": "unmatched",
+          "source": "adjudicated",
+          "confidence": "",
+          "note": "The seed organic status is not explicit, while several candidates are organic. The available information does not establish a safe equivalent.",
+          "match_row_id": ""
+        }
+      }
+    },
+    {
+      "row_id": "it-00465",
+      "name": "Carrefour Bio Corn Flakes Fiocchi tostati a base di mais 300 g",
+      "units": [
+        "U071"
+      ],
+      "original_letters": {
+        "U071": "D"
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Plain organic corn flakes 300g, within the accepted 200-800g range. Other grain mixtures are excluded.",
+      "collected_price_local": "1.55",
+      "currency": "EUR",
+      "collected_unit_price_eur": "5.1667",
+      "source_url": "",
+      "confidence": "medium",
+      "final_comment": "Ecocesta is organic. Selected plain organic corn flakes, 300 g, within the accepted size range. Quinoa and buckwheat mixtures do not qualify. Kept the original collected price.",
+      "previous_final_decisions": {
+        "U071": {
+          "label": "unmatched",
+          "source": "agreed",
+          "confidence": "low",
+          "note": "The Ecocesta seed's organic status is not explicit. This needs discussion before a confident match. | The Ecocesta seed's organic status is not explicit. This needs discussion before a confident match.",
+          "match_row_id": ""
+        }
+      }
+    },
+    {
+      "row_id": "ro-00740",
+      "name": "Fulgi De Porumb Natur Bio 250G Pronat",
+      "units": [
+        "U072"
+      ],
+      "original_letters": {
+        "U072": null
+      },
+      "recommended_label": "equivalent",
+      "status": "applied",
+      "reason": "Organic plain corn flakes 250g. National-brand preference over Carrefour Bio; same size as Pirifan Bio, lower collected unit price: 7.3204 versus 7.7392 EUR/kg. Supplemental candidate outside original shortlist.",
+      "collected_price_local": "9.79",
+      "currency": "RON",
+      "collected_unit_price_eur": "7.3204",
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/fulgi-de-porumb-natur-bio-250g-pronat-vendor-2-14528426/27616910",
+      "confidence": "medium",
+      "final_comment": "Ecocesta is organic. Added Pronat Bio 250 g from the wider dataset. Preferred a national brand; Pronat and Pirifan have the same size, and Pronat has the lower collected unit price. Kept the original Orhideea price of 9.79 RON.",
+      "previous_final_decisions": {
+        "U072": {
+          "label": "unmatched",
+          "source": "adjudicated",
+          "confidence": "",
+          "note": "The seed organic status is unclear, and candidate sugar/organic details do not resolve it. Use unmatched for a doubtful comparison.",
+          "match_row_id": ""
+        }
+      }
+    }
+  ],
+  "tomato_candidate_audit": [
+    {
+      "row_id": "it-00544",
+      "name": "Pomodori Ciliegino Senza Nichel 300 g",
+      "collected_price_local": "3.38",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "11.2667",
+      "offered_in_annotation": [
+        {
+          "unit": "U086",
+          "letter": "B"
+        },
+        {
+          "unit": "U089",
+          "letter": "D"
+        }
+      ],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00539",
+      "name": "Pomodori mix colorati",
+      "collected_price_local": "2.98",
+      "currency": "EUR",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00535",
+      "name": "POMODORO CILIEGINO 500 gr",
+      "collected_price_local": "3.88",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "7.76",
+      "offered_in_annotation": [
+        {
+          "unit": "U086",
+          "letter": "D"
+        },
+        {
+          "unit": "U089",
+          "letter": "B"
+        }
+      ],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00540",
+      "name": "Pomodoro Costoluto Senza Nichel",
+      "collected_price_local": "3.98",
+      "currency": "EUR",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00533",
+      "name": "Pomodoro Datterino 250 gr.",
+      "collected_price_local": "2.38",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "9.52",
+      "offered_in_annotation": [
+        {
+          "unit": "U086",
+          "letter": "A"
+        },
+        {
+          "unit": "U089",
+          "letter": "E"
+        }
+      ],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00543",
+      "name": "Pomodoro Datterino Rosso",
+      "collected_price_local": "2.98",
+      "currency": "EUR",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00537",
+      "name": "Pomodoro datterino senza nickel 250 g",
+      "collected_price_local": "2.98",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "11.92",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00542",
+      "name": "Pomodoro Kamarino 250 g",
+      "collected_price_local": "2.68",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "10.72",
+      "offered_in_annotation": [
+        {
+          "unit": "U086",
+          "letter": "E"
+        },
+        {
+          "unit": "U089",
+          "letter": "A"
+        }
+      ],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00545",
+      "name": "Pomodoro Marzanino 300 g",
+      "collected_price_local": "2.58",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "8.6",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00536",
+      "name": "Pomodoro Piccadilly 500 gr.",
+      "collected_price_local": "3.88",
+      "currency": "EUR",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "7.76",
+      "offered_in_annotation": [
+        {
+          "unit": "U086",
+          "letter": "C"
+        },
+        {
+          "unit": "U089",
+          "letter": "C"
+        }
+      ],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00541",
+      "name": "Pomodoro Superiore senza nickel",
+      "collected_price_local": "3.98",
+      "currency": "EUR",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "it-00534",
+      "name": "Pomodoro tondo grappolo I categoria Italia calibro 47-77",
+      "collected_price_local": "2.99",
+      "currency": "EUR",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": ""
+    },
+    {
+      "row_id": "ro-01387",
+      "name": "Rosii Cherry Ciorchine Carrefour La Piata 300G",
+      "collected_price_local": "15.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "9.9637",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-ciorchine-Carrefour-la-Piata-300G-22503192-2-ro/9019375"
+    },
+    {
+      "row_id": "ro-01397",
+      "name": "Rosii Cherry Cocktail, Carrefour Bio 500G, Calitatea I, Calibru 30Mm+",
+      "collected_price_local": "22.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "8.5954",
+      "offered_in_annotation": [
+        {
+          "unit": "U087",
+          "letter": "C"
+        },
+        {
+          "unit": "U090",
+          "letter": "B"
+        }
+      ],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-cocktail-Carrefour-Bio-500g-calitatea-I-calibru-30mm-22503068-2-ro/10579568"
+    },
+    {
+      "row_id": "ro-01393",
+      "name": "Rosii Cherry Ecologice, Romania, Carrefour Bio 250G",
+      "collected_price_local": "13.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "10.4608",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-ecologice-Romania-Carrefour-Bio-250g-22502572-2-ro/6582458"
+    },
+    {
+      "row_id": "ro-01388",
+      "name": "Rosii Cherry Import Caserola 500G",
+      "collected_price_local": "12.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "4.8566",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-import-casoleta-500g-27001945-2-ro/275680"
+    },
+    {
+      "row_id": "ro-01384",
+      "name": "Rosii Cherry La Galetusa 500G",
+      "collected_price_local": "14.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "5.6044",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/293249-ro/7287284"
+    },
+    {
+      "row_id": "ro-01398",
+      "name": "Rosii Cherry Lungi Caserola 250G",
+      "collected_price_local": "10.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "8.2176",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-lungi-casoleta-250-gr-22500101-2-ro/809485"
+    },
+    {
+      "row_id": "ro-01390",
+      "name": "Rosii Cherry Lungi Romania Carrefour La Piata 250G",
+      "collected_price_local": "11.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "8.9656",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-lungi-Romania-Carrefour-La-Piata-250g-22503087-2-ro/9019371"
+    },
+    {
+      "row_id": "ro-01391",
+      "name": "Rosii Cherry Romania Carrefour La Piata 250G",
+      "collected_price_local": "10.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "8.2176",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cherry-Romania-Carrefour-La-Piata-250g-22503085-2-ro/9019372"
+    },
+    {
+      "row_id": "ro-01385",
+      "name": "Rosii Cocktail Romania Carrefour La Piata 500G",
+      "collected_price_local": "16.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "6.3522",
+      "offered_in_annotation": [
+        {
+          "unit": "U087",
+          "letter": "A"
+        },
+        {
+          "unit": "U090",
+          "letter": "C"
+        }
+      ],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-cocktail-Romania-Carrefour-La-Piata-500g-22503089-2-ro/9019369"
+    },
+    {
+      "row_id": "ro-01538",
+      "name": "Rosii Crete per kg",
+      "collected_price_local": "19.99",
+      "currency": "RON",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/ROSII-INDIGO-ROZE-RO-22500984-2-ro/34731236"
+    },
+    {
+      "row_id": "ro-00889",
+      "name": "Rosii Mini Sanmarzano Romania Carrefour La Piata 300G",
+      "collected_price_local": "15.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "9.9637",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-mini-Sanmarzano-Romania-Carrefour-La-Piata-300g-22503366-2-ro/10282420"
+    },
+    {
+      "row_id": "ro-01449",
+      "name": "Rosii Pasate 12/500G Giana",
+      "collected_price_local": "6.69",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "2.5012",
+      "offered_in_annotation": [
+        {
+          "unit": "U087",
+          "letter": "E"
+        },
+        {
+          "unit": "U090",
+          "letter": "D"
+        }
+      ],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/rosii-pasate-500g-giana-vendor-2-14012000/20987525"
+    },
+    {
+      "row_id": "ro-01446",
+      "name": "Rosii Pasate 350G Valfrutta Bio",
+      "collected_price_local": "8.85",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "4.7269",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/passata-bio-valfrutta350g-vendor-2-14527737/26451284"
+    },
+    {
+      "row_id": "ro-01403",
+      "name": "Rosii Pasate 700G Drag De Romania",
+      "collected_price_local": "8.19",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "2.1871",
+      "offered_in_annotation": [
+        {
+          "unit": "U087",
+          "letter": "B"
+        },
+        {
+          "unit": "U090",
+          "letter": "E"
+        }
+      ],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/248594-ro/7174265"
+    },
+    {
+      "row_id": "ro-01533",
+      "name": "Rosii Pasate Rust.680Gr Cirio",
+      "collected_price_local": "18.49",
+      "currency": "RON",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/41434-ro/51732"
+    },
+    {
+      "row_id": "ro-01469",
+      "name": "Rosii Pasate Rustic 2X350G Cirio",
+      "collected_price_local": "21.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "5.8724",
+      "offered_in_annotation": [
+        {
+          "unit": "U087",
+          "letter": "D"
+        },
+        {
+          "unit": "U090",
+          "letter": "A"
+        }
+      ],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/rosii-pasate-rustic-2x350g-cirio-vendor-2-14535576/35280189"
+    },
+    {
+      "row_id": "ro-01424",
+      "name": "Rosii Prunisoare Bio, 500G,Mania",
+      "collected_price_local": "24.99",
+      "currency": "RON",
+      "original_qty_basis": "kg",
+      "original_unit_price_eur": "9.3432",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-prunisoare-bio-500g-Romania-22503270-2-ro/10834347"
+    },
+    {
+      "row_id": "ro-01389",
+      "name": "Rosii Roz Per Kg",
+      "collected_price_local": "15.99",
+      "currency": "RON",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/326341-ro/8923533"
+    },
+    {
+      "row_id": "ro-01395",
+      "name": "Rosii Vrac Import Per Kg",
+      "collected_price_local": "11.99",
+      "currency": "RON",
+      "original_qty_basis": "",
+      "original_unit_price_eur": "",
+      "offered_in_annotation": [],
+      "source_url": "https://www.bringo.ro/ro/carrefour_orhideea/products/Rosii-vrac-import-per-kg-27000991-2-ro/874461"
+    }
+  ],
+  "recovered_price_evidence": [
+    {
+      "row_id": "it-00618",
+      "source": "it_banana",
+      "displayed_unit_price": 1.98,
+      "currency": "EUR",
+      "basis": "kg",
+      "reference_weight_kg": 0.85,
+      "displayed_estimated_total": 1.68,
+      "reconstructed_from_saved_total": 1.9765,
+      "historical_status": "Later exact-product metadata; reference-weight stability at collection not independently established."
+    },
+    {
+      "row_id": "ro-02351",
+      "source": "ro_banana",
+      "displayed_unit_price": 6.99,
+      "currency": "RON",
+      "basis": "kg",
+      "displayed_estimated_piece_price": 1.39,
+      "historical_status": "Later generic Carrefour store listing; not confirmed for original Orhideea store/date. No exact piece weight inferred."
+    },
+    {
+      "row_id": "it-00534",
+      "source": "it_tomato",
+      "reference_weight_kg": 1.0,
+      "reconstructed_saved_price_per_kg": 2.99,
+      "currency": "EUR",
+      "historical_status": "Later exact-product reference weight; original extract omitted it."
+    },
+    {
+      "row_id": "ro-01395",
+      "source": "original saved product name explicitly says per kg",
+      "collected_price_per_kg": 11.99,
+      "currency": "RON",
+      "basis": "kg",
+      "recovered_eur_per_kg": "2.2414",
+      "historical_status": "Basis recovery from original data, not a later price substitution."
+    },
+    {
+      "row_id": "ro-01389",
+      "source": "original saved product name explicitly says per kg",
+      "collected_price_per_kg": 15.99,
+      "currency": "RON",
+      "basis": "kg",
+      "recovered_eur_per_kg": "2.9891",
+      "historical_status": "Basis recovery from original data, not a later price substitution."
+    },
+    {
+      "row_id": "ro-01538",
+      "source": "original saved product name explicitly says per kg",
+      "collected_price_per_kg": 19.99,
+      "currency": "RON",
+      "basis": "kg",
+      "recovered_eur_per_kg": "3.7369",
+      "historical_status": "Basis recovery from original data, not a later price substitution."
+    }
+  ],
+  "open_questions": [
+    "Historical unit-price confirmation for Romanian bananas at Orhideea.",
+    "Historical reference quantities for Italian variable-weight bananas and tomatoes.",
+    "Price basis and preference of generic Italian bananas it-00617.",
+    "Organic status of Barnhouse 375g before final French corn-flake tie-break."
+  ],
+  "applied_product_updates": [
+    {
+      "row_id": "ro-01395",
+      "expected_name": "Rosii Vrac Import Per Kg",
+      "basis_source": "Original collected name explicitly says per kg"
+    },
+    {
+      "row_id": "ro-01389",
+      "expected_name": "Rosii Roz Per Kg",
+      "basis_source": "Original collected name explicitly says per kg"
+    },
+    {
+      "row_id": "ro-01538",
+      "expected_name": "Rosii Crete per kg",
+      "basis_source": "Original collected name explicitly says per kg"
+    }
+  ]
+}

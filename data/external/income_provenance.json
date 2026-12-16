@@ -1,0 +1,38 @@
+{
+  "dataset": "ilc_di03",
+  "publisher": "Eurostat",
+  "retrieved_date": "2026-12-15",
+  "snapshot": "data/external/ilc_di03_income_2025.json",
+  "api_url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=EN&freq=A&statinfo=MED_EI&unit=EUR&age=TOTAL&sex=T&geo=ES&geo=FR&geo=IT&geo=RO&time=2025",
+  "metadata_url": "https://ec.europa.eu/eurostat/cache/metadata/en/ilc_sieusilc.htm",
+  "filters": {
+    "freq": "A",
+    "statinfo": "MED_EI",
+    "unit": "EUR",
+    "age": "TOTAL",
+    "sex": "T",
+    "time": "2025",
+    "geo": [
+      "ES",
+      "FR",
+      "IT",
+      "RO"
+    ]
+  },
+  "survey_year": 2025,
+  "income_reference_year": 2024,
+  "verified_values_eur_per_year": {
+    "es": 20367,
+    "fr": 26459,
+    "it": 22062,
+    "ro": 8187
+  },
+  "meaning": "Median equivalised annual income of the total population; not average wages or household income. Eurostat EUR values, not purchasing power standards.",
+  "verification_result": "All four existing figures match the direct Eurostat response; no numeric income revision was needed.",
+  "limitations": [
+    "The basket prices are from November 2026 commit-date proxies, while income refers to 2024. The unadjusted ratio is a cross-period benchmark, not measured 2026 affordability.",
+    "Eurostat's euro conversion of Romanian annual income and the project's November 2026 RON-to-EUR conversion of basket prices use different periods. Exchange-rate effects remain in the unadjusted benchmark; a future same-period analysis should work in local currency before conversion.",
+    "Step 07 remains unadjusted. Step 08 separately indexes 2024 local income using HICP; it does not project observed nominal income."
+  ],
+  "snapshot_sha256": "b58222cdf09b43f4e25044f2db7bb77b2a21c82280d5c3123fdd18ee1d373f5c"
+}

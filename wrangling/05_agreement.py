@@ -18,6 +18,7 @@ Exit code 1 when an annotation has errors (agreement is still computed on valid 
 import argparse
 import csv
 import sys
+from evidence_review import apply_decisions, enrich_products, load_review
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -249,6 +250,9 @@ def build_gold(folder, units, candidates, valid, products, out):
                          match_price_eur=match["price_eur"] if match else "",
                          match_unit_price_eur=match["unit_price_eur"] if match else "",
                          unit_price_ratio_to_seed=ratio))
+    review = load_review(folder)
+    enrich_products(products, review)
+    rows = apply_decisions(rows, products, review)
     with open(out, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.DictWriter(f, list(rows[0].keys()), lineterminator="\n")
         w.writeheader()

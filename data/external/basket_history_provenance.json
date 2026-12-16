@@ -1,0 +1,14 @@
+{
+  "retrieved_date": "2026-12-16",
+  "source_file": "data/external/hicp_food_2020_2026.json",
+  "sha256": "c872e493060f0daf8067f33914c39a6a32833641a1a099b174a48ee13ea3ad84",
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_minr?lang=EN&freq=M&coicop18=CP01&unit=I25&geo=ES&geo=FR&geo=IT&geo=RO&sinceTimePeriod=2020-01&untilTimePeriod=2026-11",
+  "anchor_month": "2026-10",
+  "formula": "2026 observed weekly cost * annual-average food HICP in year y / anchor food HICP; 2026 point is observed proxy, not annual mean",
+  "limitations": [
+    "National category proxy, not historical product observations",
+    "Fixed 2026 composition and quantities",
+    "Collection-date Romanian FX held fixed, not historical euro expenditure",
+    "Earlier years do not have associated income estimates"
+  ]
+}

@@ -1,0 +1,9 @@
+﻿basket,country,total_items,comparable,no_accepted_match,price_or_basis_gap,common_in_four_countries,same_items_both_profiles
+economy,es,22,22,0,0,15,15
+economy,fr,22,21,1,0,15,15
+economy,it,22,17,3,2,15,15
+economy,ro,22,20,1,1,15,15
+brand,es,22,22,0,0,16,15
+brand,fr,22,21,1,0,16,15
+brand,it,22,18,2,2,16,15
+brand,ro,22,20,1,1,16,15

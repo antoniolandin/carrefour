@@ -1,0 +1,387 @@
+{
+  "reference_year": 2024,
+  "population": "Spanish national household population, per person; all ages, not adult equivalents",
+  "scope": "Purchases/food entering homes for consumption at home; excludes eating out; not a complete food budget",
+  "conversion": "Annual per-capita quantity / 52; same vector applied to all four countries and both profiles",
+  "retrieved_date": "2026-12-16",
+  "workbook": "data/external/mapa_household_purchases_2024.xlsx",
+  "workbook_sha256": "c0b7449bae87bcf6baf636470fdaaa7cae1209d7329e4f33ac8b309763c74bf4",
+  "dictionary": "data/external/mapa_category_definitions_nov2026.xlsx",
+  "dictionary_sha256": "35d321fcd0d25117850151b861c7caa1ccb3e0f9dfe43c3827873067d5bf815d",
+  "sheet": "CONSUMOXCÁPITA",
+  "column": "B: T.ESPAÑA",
+  "source_url": "https://www.mapa.gob.es/es/alimentacion/temas/consumo-tendencias/panel-de-consumo-alimentario/series-anuales/",
+  "workbook_url": "https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/temas/consumo-y-tendencias-en-alimentacion/panel-de-consumo-alimentario/series-anuales/anuales/2024-datos-anuales-panel-consumo-hogares-base2021_v2.xlsx",
+  "definitions_url": "https://www.mapa.gob.es/dam/mapa/contenido/alimentacion/temas/consumo-y-tendencias-en-alimentacion/panel-de-consumo-alimentario/metodologia/definiciones-y-clasificaciones-panel-hogares-rev-noviembre2026.xlsx",
+  "limitations": [
+    "Spanish quantities are not representative of the other countries' diets.",
+    "National per-person purchase averages are not adult-equivalent consumption or nutritional recommendations.",
+    "Broad categories are priced using representative basket items; the resulting basket is a source-informed scenario, not an observed exact-product basket.",
+    "The equivalised-income ratios remain illustrative benchmarks; numerator and denominator populations are not matched.",
+    "The November 2026 category dictionary is used to clarify labels in the 2024 workbook; its version is retained explicitly."
+  ],
+  "quantities": [
+    {
+      "basket_item": "spaghetti",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "All dry pasta shapes are represented by selected spaghetti; not measured spaghetti purchases.",
+      "annual_quantity_per_person": 3.7757227244028213,
+      "weekly_quantity": 0.07261005239236194,
+      "illustrative_weekly_quantity": 0.5,
+      "inputs": [
+        {
+          "source_label": "PASTA ALIM.SECA",
+          "cell": "B322",
+          "annual_quantity": 3.7757227244028213
+        }
+      ]
+    },
+    {
+      "basket_item": "rice",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Normal non-parboiled round rice; narrower than all rice, avoids aromatic and prepared categories.",
+      "annual_quantity_per_person": 1.6823641130625124,
+      "weekly_quantity": 0.032353156020432934,
+      "illustrative_weekly_quantity": 0.5,
+      "inputs": [
+        {
+          "source_label": "NORMAL",
+          "cell": "B314",
+          "annual_quantity": 1.6823641130625124
+        }
+      ]
+    },
+    {
+      "basket_item": "olive_oil",
+      "basis": "l",
+      "mapping_type": "close_category",
+      "mapping_note": "Extra virgin olive oil category; all brands.",
+      "annual_quantity_per_person": 2.2006932544398357,
+      "weekly_quantity": 0.04232102412384299,
+      "illustrative_weekly_quantity": 0.25,
+      "inputs": [
+        {
+          "source_label": "A.O VIRGEN EXTRA",
+          "cell": "B345",
+          "annual_quantity": 2.2006932544398357
+        }
+      ]
+    },
+    {
+      "basket_item": "wheat_flour",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Includes semolina, starches and other flour/preparation types; represented by white wheat flour.",
+      "annual_quantity_per_person": 2.0632393501412265,
+      "weekly_quantity": 0.0396776798104082,
+      "illustrative_weekly_quantity": 0.25,
+      "inputs": [
+        {
+          "source_label": "HARINAS Y SEMOLAS",
+          "cell": "B628",
+          "annual_quantity": 2.0632393501412265
+        }
+      ]
+    },
+    {
+      "basket_item": "white_sugar",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "All sugar types and formats are represented by white granulated sugar.",
+      "annual_quantity_per_person": 2.4729239778256344,
+      "weekly_quantity": 0.04755623034280066,
+      "illustrative_weekly_quantity": 0.25,
+      "inputs": [
+        {
+          "source_label": "AZUCAR",
+          "cell": "B327",
+          "annual_quantity": 2.4729239778256344
+        }
+      ]
+    },
+    {
+      "basket_item": "ground_coffee",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Sum non-decaffeinated bean-or-ground coffee roast categories; excludes soluble, capsules and decaf; beans represented by ground coffee.",
+      "annual_quantity_per_person": 1.0931539924392506,
+      "weekly_quantity": 0.02102219216229328,
+      "illustrative_weekly_quantity": 0.1,
+      "inputs": [
+        {
+          "source_label": "CAFE G. O M.TORREFAC",
+          "cell": "B581",
+          "annual_quantity": 0.024743732526172717
+        },
+        {
+          "source_label": "CAFE G. O M.NATURAL",
+          "cell": "B582",
+          "annual_quantity": 0.754754481825623
+        },
+        {
+          "source_label": "CAFE G. O M.MEZCLA",
+          "cell": "B583",
+          "annual_quantity": 0.313655778087455
+        }
+      ]
+    },
+    {
+      "basket_item": "crushed_tomato",
+      "basis": "kg",
+      "mapping_type": "close_category",
+      "mapping_note": "Preserved crushed tomato category.",
+      "annual_quantity_per_person": 1.214244943298491,
+      "weekly_quantity": 0.02335086429420175,
+      "illustrative_weekly_quantity": 0.4,
+      "inputs": [
+        {
+          "source_label": "TOMATE N.TRITUR.",
+          "cell": "B542",
+          "annual_quantity": 1.214244943298491
+        }
+      ]
+    },
+    {
+      "basket_item": "tuna_in_oil",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Canned tuna includes other packing media; represented by selected tuna in olive oil.",
+      "annual_quantity_per_person": 1.9549383461355343,
+      "weekly_quantity": 0.03759496819491412,
+      "illustrative_weekly_quantity": 0.16,
+      "inputs": [
+        {
+          "source_label": "ATUN",
+          "cell": "B168",
+          "annual_quantity": 1.9549383461355343
+        }
+      ]
+    },
+    {
+      "basket_item": "whole_milk",
+      "basis": "l",
+      "mapping_type": "close_category",
+      "mapping_note": "Whole milk across brands and treatments; not consumption of the selected SKU.",
+      "annual_quantity_per_person": 18.33264114206658,
+      "weekly_quantity": 0.3525507911935881,
+      "illustrative_weekly_quantity": 2.0,
+      "inputs": [
+        {
+          "source_label": "LECHE ENTERA",
+          "cell": "B192",
+          "annual_quantity": 18.33264114206658
+        }
+      ]
+    },
+    {
+      "basket_item": "plain_yogurt",
+      "basis": "kg",
+      "mapping_type": "close_category",
+      "mapping_note": "Natural yogurt category does not isolate every selected product attribute.",
+      "annual_quantity_per_person": 2.1847909609686913,
+      "weekly_quantity": 0.04201521078785945,
+      "illustrative_weekly_quantity": 0.5,
+      "inputs": [
+        {
+          "source_label": "YOGURT NATURAL",
+          "cell": "B217",
+          "annual_quantity": 2.1847909609686913
+        }
+      ]
+    },
+    {
+      "basket_item": "butter",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Standard packaged butter, including flavoured/salted variants; represented by unsalted butter, light excluded.",
+      "annual_quantity_per_person": 0.33743203097650903,
+      "weekly_quantity": 0.00648907751877902,
+      "illustrative_weekly_quantity": 0.1,
+      "inputs": [
+        {
+          "source_label": "MANTEQ.ENV.NORMAL",
+          "cell": "B229",
+          "annual_quantity": 0.33743203097650903
+        }
+      ]
+    },
+    {
+      "basket_item": "corn_flakes",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "All packaged breakfast cereals, not only plain corn flakes.",
+      "annual_quantity_per_person": 1.5059494330178436,
+      "weekly_quantity": 0.028960566019573915,
+      "illustrative_weekly_quantity": 0.25,
+      "inputs": [
+        {
+          "source_label": "CEREALES DESAY.ENV.",
+          "cell": "B290",
+          "annual_quantity": 1.5059494330178436
+        }
+      ]
+    },
+    {
+      "basket_item": "mineral_water",
+      "basis": "l",
+      "mapping_type": "close_category",
+      "mapping_note": "Still bottled water.",
+      "annual_quantity_per_person": 60.86248467091453,
+      "weekly_quantity": 1.1704323975175872,
+      "illustrative_weekly_quantity": 6.0,
+      "inputs": [
+        {
+          "source_label": "AGUA DE BEB.SIN GAS",
+          "cell": "B609",
+          "annual_quantity": 60.86248467091453
+        }
+      ]
+    },
+    {
+      "basket_item": "chicken_breast",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Fresh chicken fillets, not necessarily breast; avoids allocating whole birds and other chicken cuts.",
+      "annual_quantity_per_person": 1.735595895122767,
+      "weekly_quantity": 0.03337684413697629,
+      "illustrative_weekly_quantity": 0.5,
+      "inputs": [
+        {
+          "source_label": "POLLO FILETES",
+          "cell": "B22",
+          "annual_quantity": 1.735595895122767
+        }
+      ]
+    },
+    {
+      "basket_item": "tomato",
+      "basis": "kg",
+      "mapping_type": "close_category",
+      "mapping_note": "Fresh tomatoes across varieties; represented by the accepted standard tomato.",
+      "annual_quantity_per_person": 11.845913863798632,
+      "weekly_quantity": 0.22780603584228137,
+      "illustrative_weekly_quantity": 1.0,
+      "inputs": [
+        {
+          "source_label": "TOMATES",
+          "cell": "B445",
+          "annual_quantity": 11.845913863798632
+        }
+      ]
+    },
+    {
+      "basket_item": "potato",
+      "basis": "kg",
+      "mapping_type": "close_category",
+      "mapping_note": "Fresh potatoes; frozen/processed categories excluded.",
+      "annual_quantity_per_person": 17.605825355724992,
+      "weekly_quantity": 0.33857356453317294,
+      "illustrative_weekly_quantity": 1.0,
+      "inputs": [
+        {
+          "source_label": "PATATAS FRESCAS",
+          "cell": "B440",
+          "annual_quantity": 17.605825355724992
+        }
+      ]
+    },
+    {
+      "basket_item": "apple",
+      "basis": "kg",
+      "mapping_type": "close_category",
+      "mapping_note": "Fresh apples across varieties.",
+      "annual_quantity_per_person": 7.980167631583715,
+      "weekly_quantity": 0.15346476214584068,
+      "illustrative_weekly_quantity": 1.0,
+      "inputs": [
+        {
+          "source_label": "MANZANAS",
+          "cell": "B478",
+          "annual_quantity": 7.980167631583715
+        }
+      ]
+    },
+    {
+      "basket_item": "banana",
+      "basis": "kg",
+      "mapping_type": "close_category",
+      "mapping_note": "Fresh bananas and plantanos in the published category.",
+      "annual_quantity_per_person": 13.025103843974856,
+      "weekly_quantity": 0.2504827662302857,
+      "illustrative_weekly_quantity": 0.5,
+      "inputs": [
+        {
+          "source_label": "PLATANOS",
+          "cell": "B477",
+          "annual_quantity": 13.025103843974856
+        }
+      ]
+    },
+    {
+      "basket_item": "eggs",
+      "basis": "unit",
+      "mapping_type": "close_category",
+      "mapping_note": "Hen eggs in units across rearing systems; quantity represented by the selected barn egg.",
+      "annual_quantity_per_person": 139.3169261443574,
+      "weekly_quantity": 2.679171656622258,
+      "illustrative_weekly_quantity": 6,
+      "inputs": [
+        {
+          "source_label": "TOTAL HUEVOS GALLINA",
+          "cell": "B7",
+          "annual_quantity": 139.3169261443574
+        }
+      ]
+    },
+    {
+      "basket_item": "sliced_bread",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Standard fresh industrial bread, not isolated white sliced sandwich bread.",
+      "annual_quantity_per_person": 3.3524024809636166,
+      "weekly_quantity": 0.06446927848006954,
+      "illustrative_weekly_quantity": 0.5,
+      "inputs": [
+        {
+          "source_label": "PAN IND.F.NORMAL",
+          "cell": "B271",
+          "annual_quantity": 3.3524024809636166
+        }
+      ]
+    },
+    {
+      "basket_item": "coca_cola",
+      "basis": "l",
+      "mapping_type": "proxy",
+      "mapping_note": "Standard caffeinated cola across brands, represented by Coca-Cola Original.",
+      "annual_quantity_per_person": 5.905213445271018,
+      "weekly_quantity": 0.11356179702444266,
+      "illustrative_weekly_quantity": 1.0,
+      "inputs": [
+        {
+          "source_label": "COLA NORMAL",
+          "cell": "B616",
+          "annual_quantity": 5.905213445271018
+        }
+      ]
+    },
+    {
+      "basket_item": "nutella",
+      "basis": "kg",
+      "mapping_type": "proxy",
+      "mapping_note": "Cocoa spreads across brands, including Nocilla and Nutella; represented by Nutella.",
+      "annual_quantity_per_person": 0.34686315042988847,
+      "weekly_quantity": 0.006670445200574778,
+      "illustrative_weekly_quantity": 0.1,
+      "inputs": [
+        {
+          "source_label": "CREMA CACAO UNTAR",
+          "cell": "B311",
+          "annual_quantity": 0.34686315042988847
+        }
+      ]
+    }
+  ]
+}
